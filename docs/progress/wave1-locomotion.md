@@ -18,7 +18,15 @@ A reproducible pipeline that trains a velocity-tracking walking policy for a bip
 
 ## Next
 
-- [ ] GPU run. User said go on 1x L40S ($1.09/h, 3 h cap) on 2026-12-14. At create time L40S, RTX 6000 Ada and L40 Secure stock were NONE; RTX 4090 Secure was LOW in EU-RO-1, US-IL-1, US-NC-1 at $0.89/h (below the approved price). The 20 GB network volume create (US-IL-1) was blocked by the session's auto-mode permission classifier, so **nothing was created and nothing bills**. To resume: the user allows `create-network-volume` and `create-pod` (or approves them when asked), then: volume `daedalus-locomotion`, 20 GB, US-IL-1 -> pod 1x RTX 4090 Secure, image `runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404`, volume at /workspace, no ports -> `nohup bash run_on_pod.sh > /workspace/train.log 2>&1 &` (CAP_HOURS=3). The script removes the pod when training ends or hits the cap, and a separate watchdog removes it at cap + 20 min even if nobody is watching.
+- [ ] **GPU run: QUEUED** (2026-12-14 20:30 UTC). User said go on L40S $1.09/h, 3 h cap; also allowed the creates.
+  - Queued pod `cmxnq8xun00b2z72a5vt6qj0j`: 1x **NVIDIA L40S**, Secure, **US-TX-3**, **$1.09/h**, image `runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404`, no ports. Runpod deploys it when an L40S frees up there; the queue **expires 2026-12-15 09:00 UTC** (nothing deploys after that).
+  - Network volume `zy8ijtdtk4` "daedalus-locomotion", 20 GB, US-TX-3, $0.09/GB/month (~$1.80/month) mounted at `/workspace`. **Bills until deleted.**
+  - On boot the container clones `wave2/locomotion` and runs `runpod/run_on_pod.sh` automatically (log: `/workspace/train.log`), so no session needs to be awake. A `/workspace/.run_started` flag stops a restarted container from training twice; delete it to run again.
+  - Billing stops by itself: training is under `timeout 3h`; the script stops the pod when it ends (any reason); a separate watchdog stops it at 3 h 20 min; the boot command stops it if the script exits. Tested: the pod's own key can `runpodctl stop pod` itself (not read it). A stopped pod with only a network volume bills nothing.
+  - Results land in `/workspace/runs/rp1-gpu-*/` (curves.png, tracking.png, rollout.mp4, frames.png, eval.json, policy params, ckpt/).
+  - **To collect:** start any cheap pod (or CPU pod) in US-TX-3 with volume `zy8ijtdtk4` at /workspace, copy `/workspace/runs` and `train.log` out (runpodctl send / exec), then delete the stopped training pod and, when done, the volume.
+  - **To cancel before it deploys:** delete queued pod `cmxnq8xun00b2z72a5vt6qj0j` and volume `zy8ijtdtk4`.
+  - History: an RTX 4090 pod (`aohcdc8kpbv493`, EU-RO-1, $0.89/h) ran ~3 min for the self-stop test, could not restart (host GPU taken) and was terminated. Two empty volumes (EU-RO-1 `kpilgqq39s`, US-IL-1 `pgl8lol5oe`) were created while chasing stock and deleted.
 - [ ] When `sim/biped/biped.xml` lands: `stand_test.py --robot robots/daedalus_biped.toml` until it passes (names, pose signs, gains)
 
 ## Wave 2 (E2 · Locomotion GPU run)
@@ -86,4 +94,6 @@ uv run stand_test.py --robot robots/daedalus_biped.toml  # exits 1 with 'MJCF no
 
 | Date | Resource | GPU | $/h | Hours | Cost |
 |---|---|---|---|---|---|
-| (none yet) | | | | | |
+| 2026-12-14 | pod aohcdc8kpbv493 (self-stop test) | RTX 4090 | 0.89 | ~0.05 | ~$0.05 |
+| 2026-12-14 | volume zy8ijtdtk4, 20 GB US-TX-3 | - | $1.80/month | until deleted | |
+| queued | pod cmxnq8xun00b2z72a5vt6qj0j | L40S | 1.09 | cap 3.3 | at most ~$3.63 |
