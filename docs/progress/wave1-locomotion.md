@@ -12,12 +12,14 @@ A reproducible pipeline that trains a velocity-tracking walking policy for a bip
 - [x] `training/locomotion/.gitignore` keeps `third_party/`, `runs/`, `outputs/` out of git
 - [x] `robot.py` + `robots/rp1.toml`: fetch at a pinned commit, build a training model (feet-only contacts, motors on all 24 hinges, home pose on the floor)
 - [x] `stand_test.py`: RP1 stands 5 s under gravity with PD only, no torque saturation, survives a 60 N x 0.1 s push (all pass, 2026-12-13)
+- [x] `env.py`: MJX joystick env (vx, vy, wz commands), asymmetric actor/critic obs, DR: friction, link mass + payload, motor strength, pushes, 0-1 step latency, joint friction/armature, obs noise
+- [x] `train.py` (Brax PPO, presets smoke/gpu) + `evaluate.py` (curves.png, tracking.png, rollout.mp4, frames.png, eval.json)
+- [x] CPU smoke run passes end to end in ~1 min (train, checkpoints, params, eval, video); untrained policy falls, as expected
 
 ## Next
 
-- [ ] Velocity-tracking walking env (MJX) with domain randomisation
-- [ ] Brax PPO training script with checkpoints, metrics, plots and rollout video
-- [ ] CPU smoke test of the training loop
+- [ ] README for `training/locomotion/`
+- [ ] Test `--restore` resume from `ckpt/<step>`
 - [ ] Runpod GPU plan from a live catalog read (price, hours, cap)
 - [ ] GPU run (only after the user says go)
 
@@ -38,13 +40,20 @@ A reproducible pipeline that trains a velocity-tracking walking policy for a bip
 - PD gains: a PD-only stand of the 39 kg RP1 needs knee kp ~300 and ankle kp ~200 (with kp 40-120 it slowly sits back and topples; the knee is the softest mode). Gains live in `robots/rp1.toml`.
 - Contacts in training: only the 14 foot capsules touch the floor; falls are detected from root height. Keeps MJX fast.
 
+- Stack: MJX (jax impl) + Brax PPO, written directly against `mujoco.mjx` and `brax` (Playground 1.x dropped its MJX locomotion envs). Same MJCF in sim and training, no USD conversion, any CUDA GPU, so Wave 2 swap is `--robot robots/daedalus_biped.toml`.
+- Pins: mujoco/mujoco-mjx 4.1.0, jax 0.12.1 (cuda12 on Linux), brax at git `e92ec419b7c0` (0.14.2 on PyPI calls `jax.device_put_replicated`, removed in jax 0.12).
+
 ## Open questions
 
 - See licence note above (no LICENSE in `rp1_description`).
 
 ## How to verify
 
-(filled in as the pipeline lands)
+```bash
+cd training/locomotion
+uv run stand_test.py --png outputs/stand.png   # ALL PASS
+uv run train.py --preset smoke --name smoke     # ~1 min on CPU, writes runs/smoke/
+```
 
 ## Cost log
 
