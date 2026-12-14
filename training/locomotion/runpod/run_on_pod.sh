@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run the GPU training on a Runpod pod, with a hard time cap, then remove the pod.
+# Run the GPU training on a Runpod pod, with a hard time cap, then stop the pod.
 #
 # Expects a network volume mounted at /workspace (checkpoints and outputs land there and
 # outlive the pod). Start it detached so it survives the exec call that launched it:
@@ -25,23 +25,24 @@ REPO="$WS/Daedalus"
 finish() {
   echo "[run_on_pod] finished with status $1 at $(date -u +%FT%TZ)"
   if [[ "${KEEP_POD:-0}" != "1" && -n "${RUNPOD_POD_ID:-}" ]]; then
-    # Pods with a network volume cannot be stopped, only removed; the volume (and every
-    # checkpoint on it) is kept.
-    echo "[run_on_pod] removing pod $RUNPOD_POD_ID"
-    runpodctl remove pod "$RUNPOD_POD_ID" || runpodctl stop pod "$RUNPOD_POD_ID"
+    # Stop (tested 2026-12-14: the pod's injected key may stop its own pod, though it may not
+    # read it). A stopped pod with only a network volume bills nothing; the volume keeps
+    # every checkpoint. Delete the pod later from the console or the MCP tools.
+    echo "[run_on_pod] stopping pod $RUNPOD_POD_ID"
+    runpodctl stop pod "$RUNPOD_POD_ID" || runpodctl remove pod "$RUNPOD_POD_ID"
   fi
 }
 trap 'finish $?' EXIT
 
 echo "[run_on_pod] start $(date -u +%FT%TZ), cap ${CAP_HOURS} h, branch $BRANCH, robot $ROBOT"
 
-# Backstop, independent of this script: remove the pod CAP_HOURS + 20 min from now no matter
+# Backstop, independent of this script: stop the pod CAP_HOURS + 20 min from now no matter
 # what (setup hangs, the trap never runs, nobody is watching). Billing cannot outlive it.
 if [[ "${KEEP_POD:-0}" != "1" && -n "${RUNPOD_POD_ID:-}" ]]; then
   WATCHDOG_S=$(( ${CAP_HOURS%.*} * 3600 + 1200 ))
-  setsid nohup sh -c "sleep $WATCHDOG_S; echo '[watchdog] removing pod'; runpodctl remove pod $RUNPOD_POD_ID" \
+  setsid nohup sh -c "sleep $WATCHDOG_S; echo '[watchdog] stopping pod'; runpodctl stop pod $RUNPOD_POD_ID || runpodctl remove pod $RUNPOD_POD_ID" \
     > "$WS/watchdog.log" 2>&1 < /dev/null &
-  echo "[run_on_pod] watchdog armed: pod removed in $WATCHDOG_S s at the latest"
+  echo "[run_on_pod] watchdog armed: pod stopped in $WATCHDOG_S s at the latest"
 fi
 nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv
 
