@@ -1,0 +1,40 @@
+# Our own biped (workstream B), for Wave 2. Swapping RP1 for this robot is:
+#   uv run train.py --robot robots/daedalus_biped.toml
+# once spec/examples/biped.robot.json has "assets": {"mjcf": "..."} pointing at an exported MJCF.
+# Joint names follow docs/architecture.md: <joint>_<side>, e.g. hip_pitch_left.
+# TODO(Wave 2): check foot geom names, default pose signs and gains against the real MJCF.
+
+name = "daedalus_biped"
+
+[source]
+kind = "spec"
+spec = "spec/examples/biped.robot.json"  # repo-relative; its assets.mjcf is loaded
+licence = "MIT"
+
+[model]
+root_body = "pelvis"
+foot_bodies = ["foot_left", "foot_right"]
+foot_geoms = "^foot_"                    # all geoms on the feet
+timestep = 0.005
+ctrl_dt = 0.02
+fall_height = 0.35
+policy_joints = "(hip|knee|ankle)"
+
+[default_pose]
+hip_pitch_left = -0.25
+knee_left = 0.50
+ankle_pitch_left = -0.25
+hip_pitch_right = -0.25
+knee_right = 0.50
+ankle_pitch_right = -0.25
+
+[[pd]]
+match = "hip|knee"
+kp = 80.0
+kd = 2.0
+effort = 40.0                            # replace with the catalog actuator's peak torque
+[[pd]]
+match = "ankle"
+kp = 30.0
+kd = 1.0
+effort = 20.0

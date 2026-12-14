@@ -10,11 +10,11 @@ A reproducible pipeline that trains a velocity-tracking walking policy for a bip
 
 - [x] Licence check of RoboParty RP1 and its URDF/MJCF (see Decisions)
 - [x] `training/locomotion/.gitignore` keeps `third_party/`, `runs/`, `outputs/` out of git
+- [x] `robot.py` + `robots/rp1.toml`: fetch at a pinned commit, build a training model (feet-only contacts, motors on all 24 hinges, home pose on the floor)
+- [x] `stand_test.py`: RP1 stands 5 s under gravity with PD only, no torque saturation, survives a 60 N x 0.1 s push (all pass, 2026-12-13)
 
 ## Next
 
-- [ ] Fetch script: RP1 MJCF at a pinned commit into git-ignored `third_party/`
-- [ ] Robot config (TOML) + model builder; standing test under gravity with PD control (CPU)
 - [ ] Velocity-tracking walking env (MJX) with domain randomisation
 - [ ] Brax PPO training script with checkpoints, metrics, plots and rollout video
 - [ ] CPU smoke test of the training loop
@@ -32,6 +32,11 @@ A reproducible pipeline that trains a velocity-tracking walking policy for a bip
 - **Finding:** GPL-3.0 is copyleft. It allows private use and modification without conditions (internal training is fine), but anything RoboParty-derived must stay out of this MIT repo. So: the MJCF and meshes are fetched at run time into `training/locomotion/third_party/` (git-ignored), and our code only transforms them in memory. Policies trained on RP1 are our own outputs and stay internal; they are not shipped.
 - **Open:** the sub-repo itself carries no licence notice, so strictly it is "all rights reserved" if read on its own. Worth asking RoboParty to add a LICENSE to `rp1_description`. This does not change what we do (nothing committed, internal training only).
 - Pinned commit: `rp1_description@93cf6cd84316be6446e8f04e9013b4c0f6c40e45` (2026-12-09).
+
+### Pipeline
+
+- PD gains: a PD-only stand of the 39 kg RP1 needs knee kp ~300 and ankle kp ~200 (with kp 40-120 it slowly sits back and topples; the knee is the softest mode). Gains live in `robots/rp1.toml`.
+- Contacts in training: only the 14 foot capsules touch the floor; falls are detected from root height. Keeps MJX fast.
 
 ## Open questions
 

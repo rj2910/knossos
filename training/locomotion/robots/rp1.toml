@@ -1,0 +1,62 @@
+# RoboParty RP1, used as a stand-in biped until our own biped MJCF lands (Wave 2).
+# Licence: GPL-3.0 (RoboParty ship rp1_description under GPL-3.0 in roboparty_description's
+# debian/copyright). It is fetched at run time into third_party/ and never committed.
+
+name = "rp1"
+
+[source]
+kind = "github_tarball"                 # or "spec" (our own robot-spec JSON) or "local" (a path)
+repo = "Roboparty/rp1_description"
+commit = "93cf6cd84316be6446e8f04e9013b4c0f6c40e45"
+mjcf = "mjcf/robot_24dof.xml"           # path inside the repo
+licence = "GPL-3.0"
+
+[model]
+root_body = "base_link"                 # floating base; orientation, height and velocity come from here
+foot_bodies = ["left_ankle_roll_link", "right_ankle_roll_link"]
+foot_geoms = "_foot_.*_collision$"      # regex: the only geoms that touch the floor in training
+timestep = 0.005                        # physics step, s
+ctrl_dt = 0.02                          # policy step, s (50 Hz)
+fall_height = 0.45                      # episode ends if the root drops below this (m)
+
+# Joints the policy drives (regex over joint names). The rest are held at their default angle by PD.
+policy_joints = "(hip|knee|ankle)"
+
+# Default (standing) pose, rad. Joints not listed default to 0.
+# Left and right pitch axes are mirrored on RP1, so signs differ per side.
+[default_pose]
+left_hip_pitch_joint = -0.25
+left_knee_joint = -0.50
+left_ankle_pitch_joint = -0.25
+right_hip_pitch_joint = 0.25
+right_knee_joint = 0.50
+right_ankle_pitch_joint = -0.25
+left_shoulder_roll_joint = 0.15
+right_shoulder_roll_joint = -0.15
+
+# PD gains and torque limits, first matching regex wins. effort = torque limit (N m);
+# omit it to keep the MJCF's actuator ctrlrange.
+[[pd]]
+match = "knee"
+kp = 300.0                              # stand_test: the knee is the softest mode of a PD-only stand
+kd = 6.0
+[[pd]]
+match = "hip_(pitch|roll)"
+kp = 200.0
+kd = 5.0
+[[pd]]
+match = "hip_yaw"
+kp = 100.0
+kd = 3.0
+[[pd]]
+match = "ankle"
+kp = 200.0
+kd = 5.0
+[[pd]]
+match = "waist"
+kp = 200.0
+kd = 5.0
+[[pd]]
+match = "shoulder|elbow|wrist"
+kp = 30.0
+kd = 1.0
