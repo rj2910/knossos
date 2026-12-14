@@ -1,25 +1,30 @@
-# Our own biped (workstream B), for Wave 2. Swapping RP1 for this robot is:
-#   uv run train.py --robot robots/daedalus_biped.toml
-# once spec/examples/biped.robot.json has "assets": {"mjcf": "..."} pointing at an exported MJCF.
+# Our own biped (workstream B legs, MJCF exported by workstream S on wave2/sim-export).
+# Swapping RP1 for it is one flag:
+#   uv run stand_test.py --robot robots/daedalus_biped.toml
+#   uv run train.py --preset gpu --robot robots/daedalus_biped.toml
+# Until sim/biped/biped.xml exists, every script stops with a message saying so.
 # Joint names follow docs/architecture.md: <joint>_<side>, e.g. hip_pitch_left.
-# TODO(Wave 2): check foot geom names, default pose signs and gains against the real MJCF.
+# TODO(when the MJCF lands): check body/foot names, default-pose signs and gains with stand_test.py.
 
 name = "daedalus_biped"
 
 [source]
-kind = "spec"
-spec = "spec/examples/biped.robot.json"  # repo-relative; its assets.mjcf is loaded
+kind = "local"
+mjcf = "sim/biped/biped.xml"             # repo-relative, produced by the sim/ workstream
+spec = "spec/examples/biped.robot.json"  # the spec it was generated from (for reference)
 licence = "MIT"
 
 [model]
-root_body = "pelvis"
+root_body = "pelvis"                     # part labels from spec/examples/biped.robot.json
 foot_bodies = ["foot_left", "foot_right"]
-foot_geoms = "^foot_"                    # all geoms on the feet
+foot_geoms = "foot"                      # regex over geom names: only these touch the floor
 timestep = 0.005
 ctrl_dt = 0.02
-fall_height = 0.35
-policy_joints = "(hip|knee|ankle)"
+fall_height = 0.35                       # pelvis top is 837 mm in the built pose
+policy_joints = "^(hip|knee|ankle)"      # all 12 leg joints
 
+# Spec limits (deg): knee 0..135 (flexion positive), hip_pitch -110..30, ankle_pitch -40..40.
+# Signs below assume hip/ankle pitch flexion is negative; verify with stand_test.py.
 [default_pose]
 hip_pitch_left = -0.25
 knee_left = 0.50
@@ -28,13 +33,19 @@ hip_pitch_right = -0.25
 knee_right = 0.50
 ankle_pitch_right = -0.25
 
+# Torque limits = catalog peak torque (actuators/catalog.json) of the actuator each joint uses.
 [[pd]]
-match = "hip|knee"
-kp = 80.0
-kd = 2.0
-effort = 40.0                            # replace with the catalog actuator's peak torque
+match = "^(hip_pitch|knee)"              # myactuator-x12-320, peak 320 N m
+kp = 200.0
+kd = 5.0
+effort = 320.0
 [[pd]]
-match = "ankle"
-kp = 30.0
+match = "^(hip_yaw|hip_roll|ankle_pitch)" # myactuator-x8-120, peak 105 N m
+kp = 120.0
+kd = 3.0
+effort = 105.0
+[[pd]]
+match = "^ankle_roll"                    # myactuator-x4-36-l, peak 34 N m
+kp = 40.0
 kd = 1.0
-effort = 20.0
+effort = 34.0
