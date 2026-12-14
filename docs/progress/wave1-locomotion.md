@@ -18,7 +18,7 @@ A reproducible pipeline that trains a velocity-tracking walking policy for a bip
 
 ## Next
 
-- [ ] GPU run (only after the user says go on the price in the Wave 2 GPU plan below)
+- [ ] GPU run. User said go on 1x L40S ($1.09/h, 3 h cap) on 2026-12-14. At create time L40S, RTX 6000 Ada and L40 Secure stock were NONE; RTX 4090 Secure was LOW in EU-RO-1, US-IL-1, US-NC-1 at $0.89/h (below the approved price). The 20 GB network volume create (US-IL-1) was blocked by the session's auto-mode permission classifier, so **nothing was created and nothing bills**. To resume: the user allows `create-network-volume` and `create-pod` (or approves them when asked), then: volume `daedalus-locomotion`, 20 GB, US-IL-1 -> pod 1x RTX 4090 Secure, image `runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404`, volume at /workspace, no ports -> `nohup bash run_on_pod.sh > /workspace/train.log 2>&1 &` (CAP_HOURS=3). The script removes the pod when training ends or hits the cap, and a separate watchdog removes it at cap + 20 min even if nobody is watching.
 - [ ] When `sim/biped/biped.xml` lands: `stand_test.py --robot robots/daedalus_biped.toml` until it passes (names, pose signs, gains)
 
 ## Wave 2 (E2 · Locomotion GPU run)
@@ -43,7 +43,7 @@ Started 2026-12-14 after merging `origin/feat/portal-ui` (spec 0.2, `355784e`).
 | Auto-stop cap | 3 h -> at most **$3.27** compute | 3 h -> at most $6.57 |
 
 - **Hours are unmeasured.** Steps/s on a GPU cannot be measured without a billable create; the CPU smoke run (~150 steps/s at 16 envs) says nothing about GPU throughput. My estimate is 50k-150k env steps/s for this 31-dof, 14-foot-capsule model at 8192 envs, so 200M steps takes 0.4-1.1 h. `train.py` prints steps/s at every eval, so the first eval (~10M steps) tells us the real figure.
-- **Storage:** one 20 GB network volume in the pod's data center, $0.07/GB/month (Runpod docs, storage pricing) = ~$1.40/month, billed hourly; delete it after the results are downloaded. Container disk 30 GB at $0.10/GB/month while running (cents). The account has no network volumes today (`list-network-volumes`: empty).
+- **Storage:** one 20 GB network volume in the pod's data center, $0.09/GB/month (data-center read 2026-12-14; the general docs say $0.07) = ~$1.80/month, billed hourly; delete it after the results are downloaded. Container disk 30 GB at $0.10/GB/month while running (cents). The account has no network volumes today (`list-network-volumes`: empty).
 - **Image:** a stock Runpod PyTorch/CUDA image is enough (we only need a driver; `uv` installs `jax[cuda12]`). Hosts report CUDA 13.2 drivers, which run CUDA 12 wheels.
 - **Cap mechanics:** `run_on_pod.sh` wraps training in `timeout 3h` and removes the pod in an EXIT trap (pods with a network volume cannot be stopped, only removed; the volume keeps every checkpoint). I also watch the log from this session and remove the pod myself if the script misbehaves.
 - **Order on go:** create volume (20 GB, EU-NL-1 or EUR-IS-1 for L40S) -> create pod (1x L40S Secure, volume at /workspace) -> start `run_on_pod.sh` detached -> read steps/s at first eval and report -> results to the volume -> pod removed -> pull plots/video -> report and log cost here.
