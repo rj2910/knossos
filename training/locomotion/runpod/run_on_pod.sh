@@ -34,6 +34,15 @@ finish() {
 trap 'finish $?' EXIT
 
 echo "[run_on_pod] start $(date -u +%FT%TZ), cap ${CAP_HOURS} h, branch $BRANCH, robot $ROBOT"
+
+# Backstop, independent of this script: remove the pod CAP_HOURS + 20 min from now no matter
+# what (setup hangs, the trap never runs, nobody is watching). Billing cannot outlive it.
+if [[ "${KEEP_POD:-0}" != "1" && -n "${RUNPOD_POD_ID:-}" ]]; then
+  WATCHDOG_S=$(( ${CAP_HOURS%.*} * 3600 + 1200 ))
+  setsid nohup sh -c "sleep $WATCHDOG_S; echo '[watchdog] removing pod'; runpodctl remove pod $RUNPOD_POD_ID" \
+    > "$WS/watchdog.log" 2>&1 < /dev/null &
+  echo "[run_on_pod] watchdog armed: pod removed in $WATCHDOG_S s at the latest"
+fi
 nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv
 
 export DEBIAN_FRONTEND=noninteractive
