@@ -1,0 +1,136 @@
+{
+  "robot_config": "/workspace/Daedalus/training/locomotion/robots/rp1.toml",
+  "robot": "rp1",
+  "source": {
+    "kind": "github_tarball",
+    "repo": "Roboparty/rp1_description",
+    "commit": "93cf6cd84316be6446e8f04e9013b4c0f6c40e45",
+    "mjcf": "mjcf/robot_24dof.xml",
+    "licence": "GPL-3.0"
+  },
+  "preset": "gpu",
+  "ppo": {
+    "learning_rate": 0.0003,
+    "entropy_cost": 0.005,
+    "discounting": 0.97,
+    "clipping_epsilon": 0.2,
+    "reward_scaling": 1.0,
+    "max_grad_norm": 1.0,
+    "normalize_observations": true,
+    "gae_lambda": 0.95,
+    "num_timesteps": 200000000,
+    "num_envs": 8192,
+    "batch_size": 256,
+    "num_minibatches": 32,
+    "unroll_length": 20,
+    "num_updates_per_batch": 4,
+    "num_evals": 21,
+    "num_eval_envs": 128,
+    "episode_length": 1000,
+    "policy_hidden": [
+      512,
+      256,
+      128
+    ],
+    "value_hidden": [
+      512,
+      256,
+      128
+    ]
+  },
+  "task": {
+    "episode_length": 1000,
+    "action_scale": 0.25,
+    "vx": [
+      -0.5,
+      1.0
+    ],
+    "vy": [
+      -0.4,
+      0.4
+    ],
+    "wz": [
+      -1.0,
+      1.0
+    ],
+    "resample_s": 5.0,
+    "stand_prob": 0.1,
+    "tracking_sigma": 0.25,
+    "gait_hz": 1.5,
+    "swing_height": 0.08,
+    "air_time_target": 0.3,
+    "pose_joints": "hip_(roll|yaw)|ankle_roll",
+    "max_tilt_cos": 0.5,
+    "randomize": true,
+    "friction": [
+      0.4,
+      1.25
+    ],
+    "mass_scale": [
+      0.9,
+      1.1
+    ],
+    "payload_kg": [
+      -1.0,
+      3.0
+    ],
+    "joint_friction_scale": [
+      0.5,
+      2.0
+    ],
+    "armature_scale": [
+      1.0,
+      1.05
+    ],
+    "motor_strength": [
+      0.85,
+      1.15
+    ],
+    "max_delay_steps": 1,
+    "push_interval_s": [
+      5.0,
+      10.0
+    ],
+    "push_vel": 0.6,
+    "obs_noise": 1.0,
+    "rewards": {
+      "tracking_lin_vel": 1.5,
+      "tracking_ang_vel": 0.8,
+      "lin_vel_z": -2.0,
+      "ang_vel_xy": -0.05,
+      "orientation": -5.0,
+      "base_height": -10.0,
+      "torques": -2e-05,
+      "action_rate": -0.01,
+      "dof_pos_limits": -1.0,
+      "pose": -0.5,
+      "feet_slip": -0.25,
+      "feet_air_time": 2.0,
+      "gait_phase": 1.0,
+      "feet_clearance": -20.0,
+      "termination": -200.0,
+      "alive": 0.25
+    }
+  },
+  "impl": "jax",
+  "seed": 0,
+  "daedalus_commit": "c31c5c294331e11d16e398f88a16b3700a1d7ca4",
+  "devices": [
+    "cuda:0"
+  ],
+  "started": "20261214-203816",
+  "policy_joints": [
+    "left_hip_pitch_joint",
+    "left_hip_roll_joint",
+    "left_hip_yaw_joint",
+    "left_knee_joint",
+    "left_ankle_pitch_joint",
+    "left_ankle_roll_joint",
+    "right_hip_pitch_joint",
+    "right_hip_roll_joint",
+    "right_hip_yaw_joint",
+    "right_knee_joint",
+    "right_ankle_pitch_joint",
+    "right_ankle_roll_joint"
+  ]
+}

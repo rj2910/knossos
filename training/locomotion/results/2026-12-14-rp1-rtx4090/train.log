@@ -1,0 +1,57 @@
+[run_on_pod] start 2026-12-14T20:35:21Z, cap 3 h, branch wave2/locomotion, robot robots/rp1.toml
+[run_on_pod] watchdog armed: pod stopped in 12000 s at the latest
+name, driver_version, memory.total [MiB]
+NVIDIA GeForce RTX 4090, 595.112.13, 24564 MiB
+W: https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/InRelease: Key is stored in legacy trusted.gpg keyring (/etc/apt/trusted.gpg), see the DEPRECATION section in apt-key(8) for details.
+debconf: delaying package configuration, since apt-utils is not installed
+[run_on_pod] commit c31c5c2
+   Updating https://github.com/google/brax (e92ec419b7c03679733dd6d4f0a62ce9caa41125)
+    Updated https://github.com/google/brax (e92ec419b7c03679733dd6d4f0a62ce9caa41125)
+   Building brax @ git+https://github.com/google/brax@e92ec419b7c03679733dd6d4f0a62ce9caa41125
+      Built brax @ git+https://github.com/google/brax@e92ec419b7c03679733dd6d4f0a62ce9caa41125
+Installed 113 packages in 5.50s
+Failed to import warp: No module named 'warp'
+Failed to import mujoco_warp: No module named 'warp'
+run folder /workspace/runs/rp1-gpu-20261214-203816
+devices ['cuda:0']
+robot rp1: 12 policy joints, 39.1 kg
+W1214 20:38:43.245424    1038 cuda_timer.cc:88] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+[     93s] step           0  reward    -4.16  len     64  vel_err 0.717 m/s  sps nan
+[    250s] step  10,158,080  reward     0.06  len    289  vel_err 0.550 m/s  sps 89,487
+[    355s] step  20,316,160  reward    -2.72  len    204  vel_err 0.725 m/s  sps 103,213
+[    438s] step  30,474,240  reward    -3.44  len    216  vel_err 0.811 m/s  sps 134,606
+[    520s] step  40,632,320  reward    -3.56  len    179  vel_err 0.764 m/s  sps 134,626
+[    602s] step  50,790,400  reward    -3.20  len    182  vel_err 0.693 m/s  sps 134,606
+[    685s] step  60,948,480  reward    -3.47  len    199  vel_err 0.773 m/s  sps 134,622
+[    767s] step  71,106,560  reward    -3.45  len    187  vel_err 0.744 m/s  sps 134,599
+[    849s] step  81,264,640  reward    -4.05  len    155  vel_err 0.807 m/s  sps 134,610
+[    932s] step  91,422,720  reward    -3.81  len    174  vel_err 0.791 m/s  sps 134,602
+[   1014s] step 101,580,800  reward    -3.80  len    176  vel_err 0.807 m/s  sps 134,603
+[   1096s] step 111,738,880  reward    -4.02  len    158  vel_err 0.862 m/s  sps 134,606
+[   1178s] step 121,896,960  reward    -4.30  len    164  vel_err 0.933 m/s  sps 134,623
+[   1261s] step 132,055,040  reward    -4.01  len    143  vel_err 0.835 m/s  sps 134,615
+[   1343s] step 142,213,120  reward    -4.30  len    133  vel_err 0.916 m/s  sps 134,609
+[   1425s] step 152,371,200  reward    -3.90  len    178  vel_err 0.856 m/s  sps 134,609
+[   1508s] step 162,529,280  reward    -4.36  len    145  vel_err 0.907 m/s  sps 134,638
+[   1590s] step 172,687,360  reward    -4.08  len    192  vel_err 0.862 m/s  sps 134,609
+[   1672s] step 182,845,440  reward    -4.07  len    158  vel_err 0.837 m/s  sps 134,629
+[   1754s] step 193,003,520  reward    -4.31  len    126  vel_err 0.907 m/s  sps 134,600
+[   1837s] step 203,161,600  reward    -4.05  len    160  vel_err 0.837 m/s  sps 134,638
+training done in 1838 s
+/usr/lib/python3.12/subprocess.py:1885: RuntimeWarning: os.fork() was called. os.fork() is incompatible with multithreaded code, and JAX is multithreaded, so this will likely lead to a deadlock.
+  self.pid = _fork_exec(
+{
+  "fell": true,
+  "seconds": 2.46,
+  "script_seconds": 21.0,
+  "mean_abs_err_vx": 0.22454702854156494,
+  "mean_abs_err_vy": 0.3681751489639282,
+  "mean_abs_err_wz": 0.8587092757225037,
+  "mean_speed_when_moving": 1.241090178489685,
+  "video": "rollout.mp4"
+}
+outputs in /workspace/runs/rp1-gpu-20261214-203816
+[run_on_pod] finished with status 0 at 2026-12-14T21:10:09Z
+[run_on_pod] stopping pod 8t3nwp2x0ojtdx
+Runpod config file not found, please run `runpodctl config` to create it
+pod "8t3nwp2x0ojtdx" stopped
