@@ -42,12 +42,13 @@ PRESETS = {
     # Tiny: proves reset/step/DR/PPO/checkpoint/eval all run, on a laptop CPU.
     "smoke": dict(num_timesteps=2_560, num_envs=16, batch_size=16, num_minibatches=4, unroll_length=10,
                   num_updates_per_batch=2, num_evals=3, num_eval_envs=4, episode_length=100,
-                  policy_hidden=[32, 32], value_hidden=[32, 32]),
+                  policy_hidden=[32, 32], value_hidden=[32, 32], curriculum_steps=1_280),
     # One modern GPU (L40S / A100 / H100 class). Settings follow MuJoCo Playground's humanoid
     # joystick recipes (8192 envs, 20-step unrolls, 256 x 32 minibatching).
     "gpu": dict(num_timesteps=200_000_000, num_envs=8192, batch_size=256, num_minibatches=32,
                 unroll_length=20, num_updates_per_batch=4, num_evals=21, num_eval_envs=128,
-                episode_length=1000, policy_hidden=[512, 256, 128], value_hidden=[512, 256, 128]),
+                episode_length=1000, policy_hidden=[512, 256, 128], value_hidden=[512, 256, 128],
+                curriculum_steps=50_000_000),
 }
 COMMON = dict(learning_rate=3e-4, entropy_cost=5e-3, discounting=0.97, clipping_epsilon=0.2,
               reward_scaling=1.0, max_grad_norm=1.0, normalize_observations=True, gae_lambda=0.95)
@@ -85,10 +86,13 @@ def main():
     robot = build(cfg)
     task = TaskConfig.from_dict(cfg.get("task"))
     task.episode_length = ppo["episode_length"]
+    # Curriculum: the first CURRICULUM_STEPS env steps (all envs together) are easy.
+    task.curriculum_steps_per_env = int(PRESETS[a.preset].get("curriculum_steps", 0) // ppo["num_envs"])
     if a.no_randomize:
         task.randomize = False
     env = Joystick(robot, task, impl=a.impl)
-    eval_env = Joystick(robot, task, impl=a.impl)
+    eval_task = dataclasses.replace(task, curriculum_steps_per_env=0)  # eval on the full task
+    eval_env = Joystick(robot, eval_task, impl=a.impl)
 
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
     run = Path(a.out) / (a.name or f"{cfg['name']}-{a.preset}-{stamp}")

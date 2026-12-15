@@ -37,7 +37,7 @@ class RewardScales:
     ang_vel_xy: float = -0.05
     orientation: float = -5.0
     base_height: float = -10.0
-    torques: float = -2.0e-5
+    torques: float = -2.0e-6     # run 1 used -2e-5: it dominated the penalties
     action_rate: float = -0.01
     dof_pos_limits: float = -1.0
     pose: float = -0.5            # keeps the joints matched by pose_joints near default
@@ -46,7 +46,7 @@ class RewardScales:
     gait_phase: float = 1.0       # foot contacts follow a periodic left/right clock
     feet_clearance: float = -20.0  # swing foot near the target height
     termination: float = -200.0
-    alive: float = 0.25
+    alive: float = 1.5           # run 1 used 0.25: staying up earned too little
 
 
 @dataclass
@@ -77,6 +77,15 @@ class TaskConfig:
     push_interval_s: tuple = (5.0, 10.0)
     push_vel: float = 0.6         # m/s, max root velocity kick
     obs_noise: float = 1.0        # multiplies the per-term noise below
+    # Shaped per-step reward is clipped at 0 (legged_gym's only_positive_rewards); the
+    # termination penalty is added after the clip, so falling is always worse than standing.
+    only_positive_rewards: bool = True
+    # Curriculum: for this many policy steps per env (train.py sets it from a global step
+    # count), no pushes and gentle commands.
+    curriculum_steps_per_env: int = 0
+    easy_vx: tuple = (0.0, 0.5)
+    easy_vy: tuple = (-0.2, 0.2)
+    easy_wz: tuple = (-0.5, 0.5)
     rewards: RewardScales = field(default_factory=RewardScales)
 
     @classmethod
@@ -170,7 +179,7 @@ class Joystick(Env):
         info = {
             "rng": rng,
             "step": jp.array(0),
-            "command": self._sample_command(k6),
+            "command": self._sample_command(k6, jp.array(True)),
             "last_act": jp.zeros(self._na),
             "act_buf": jp.zeros((t.max_delay_steps + 1, self._na)),
             "delay": delay,
@@ -181,17 +190,26 @@ class Joystick(Env):
             "feet_xy": data.xpos[self._feet, :2],
             "phase": jp.array([0.0, 0.5]),
             "tau": jp.zeros(len(self.robot.joint_names)),
+            "total_steps": jp.array(0),  # never reset; drives the curriculum
         }
         metrics = {f"reward/{k}": jp.array(0.0) for k in dataclasses.asdict(t.rewards)}
-        metrics.update({"vel_err": jp.array(0.0), "yaw_err": jp.array(0.0), "cmd_speed": jp.array(0.0)})
+        metrics.update({"vel_err": jp.array(0.0), "yaw_err": jp.array(0.0), "cmd_speed": jp.array(0.0),
+                        "curriculum": jp.array(0.0)})
         obs = self._obs(data, info, jax.random.PRNGKey(0), noise=False)
         return State(data, obs, jp.array(0.0), jp.array(0.0), metrics, info)
 
     def step(self, state: State, action: jax.Array) -> State:
         t = self.task
         info = dict(state.info)
-        rng, k_cmd, k_push, k_pushv, k_obs = jax.random.split(info["rng"], 5)
+        rng, k_cmd, k_push, k_pushv, k_obs, k_fresh = jax.random.split(info["rng"], 6)
         action = jp.clip(action, -1.0, 1.0)
+        easy = info["total_steps"] < t.curriculum_steps_per_env
+
+        # Brax's AutoResetWrapper restores only pipeline_state and obs after a fall; it zeroes
+        # info["steps"] (from EpisodeWrapper). So on the first step of an episode, reset the
+        # per-episode parts of info here (run 1 carried them over from the fallen episode).
+        if "steps" in info:
+            info = self._maybe_reset_info(info, info["steps"] == 0, state.pipeline_state, k_fresh, easy)
 
         # Latency: apply the action from `delay` policy steps ago.
         buf = jp.roll(info["act_buf"], 1, axis=0).at[0].set(action)
@@ -200,7 +218,7 @@ class Joystick(Env):
 
         # Push: kick the root's horizontal velocity at random intervals.
         data = state.pipeline_state
-        do_push = (info["step"] == info["next_push"]) & t.randomize
+        do_push = (info["step"] == info["next_push"]) & t.randomize & ~easy
         ang = jax.random.uniform(k_push, (), minval=-jp.pi, maxval=jp.pi)
         mag = jax.random.uniform(k_pushv, (), minval=0.0, maxval=t.push_vel)
         kick = jp.array([jp.cos(ang), jp.sin(ang)]) * mag * do_push
@@ -238,13 +256,17 @@ class Joystick(Env):
         rewards["alive"] = 1.0 - done.astype(jp.float32)
 
         scales = dataclasses.asdict(t.rewards)
-        reward = sum(rewards[k] * scales[k] for k in scales) * self._dt
+        shaped = sum(rewards[k] * scales[k] for k in scales if k != "termination")
+        if t.only_positive_rewards:
+            shaped = jp.maximum(shaped, 0.0)
+        reward = (shaped + rewards["termination"] * scales["termination"]) * self._dt
         reward = jp.where(bad, -1.0, reward)
 
         # Command resampling and bookkeeping.
         info["step"] = info["step"] + 1
         resample = jp.mod(info["step"], self._resample_steps) == 0
-        info["command"] = jp.where(resample, self._sample_command(k_cmd), info["command"])
+        info["command"] = jp.where(resample, self._sample_command(k_cmd, easy), info["command"])
+        info["total_steps"] = info["total_steps"] + 1
         info["last_act"] = action
         info["act_buf"] = buf
         info["rng"] = rng
@@ -256,6 +278,7 @@ class Joystick(Env):
         metrics["vel_err"] = jp.linalg.norm(v[:2] - info["command"][:2])
         metrics["yaw_err"] = jp.abs(self._local_angvel(data)[2] - info["command"][2])
         metrics["cmd_speed"] = jp.linalg.norm(info["command"][:2])
+        metrics["curriculum"] = easy.astype(jp.float32)
 
         # A NaN state ends the episode (bad -> done) and its observation is zeroed.
         obs = self._obs(data, info, k_obs, noise=True)
@@ -265,15 +288,36 @@ class Joystick(Env):
 
     # ------------------------------------------------------------------ pieces
 
-    def _sample_command(self, rng):
+    def _sample_command(self, rng, easy):
         t = self.task
         k1, k2, k3, k4 = jax.random.split(rng, 4)
-        cmd = jp.array([
-            jax.random.uniform(k1, (), minval=t.vx[0], maxval=t.vx[1]),
-            jax.random.uniform(k2, (), minval=t.vy[0], maxval=t.vy[1]),
-            jax.random.uniform(k3, (), minval=t.wz[0], maxval=t.wz[1]),
-        ])
+        lo = jp.where(easy, jp.array([t.easy_vx[0], t.easy_vy[0], t.easy_wz[0]]), jp.array([t.vx[0], t.vy[0], t.wz[0]]))
+        hi = jp.where(easy, jp.array([t.easy_vx[1], t.easy_vy[1], t.easy_wz[1]]), jp.array([t.vx[1], t.vy[1], t.wz[1]]))
+        cmd = lo + (hi - lo) * jax.random.uniform(k1, (3,))
         return jp.where(jax.random.uniform(k4) < t.stand_prob, jp.zeros(3), cmd)
+
+    def _maybe_reset_info(self, info, fresh, data, rng, easy):
+        t = self.task
+        k1, k2, k3, k4 = jax.random.split(rng, 4)
+        n = len(self.robot.joint_names)
+        new = {
+            "command": self._sample_command(k1, easy),
+            "last_act": jp.zeros(self._na),
+            "act_buf": jp.zeros((t.max_delay_steps + 1, self._na)),
+            "air_time": jp.zeros(2),
+            "last_contact": jp.ones(2, dtype=bool),
+            "feet_xy": data.xpos[self._feet, :2],
+            "phase": jp.array([0.0, 0.5]),
+            "step": jp.array(0),
+            "next_push": self._next_push(k2, jp.array(0)),
+        }
+        if t.randomize:
+            new["strength"] = jax.random.uniform(k3, (n,), minval=t.motor_strength[0], maxval=t.motor_strength[1])
+            new["delay"] = jax.random.randint(k4, (), 0, t.max_delay_steps + 1)
+        out = dict(info)
+        for k, v in new.items():
+            out[k] = jp.where(fresh, v, info[k])
+        return out
 
     def _next_push(self, rng, step):
         lo, hi = (int(s / self._dt) for s in self.task.push_interval_s)

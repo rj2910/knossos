@@ -28,7 +28,8 @@ A reproducible pipeline that trains a velocity-tracking walking policy for a bip
   - **To collect:** start any cheap pod (or CPU pod) in EU-RO-1 with volume `3urr8yky5o` at /workspace, copy `/workspace/runs` and `train.log` out (runpodctl send / exec), then delete the stopped training pod and, when done, the volume.
   - **To cancel:** stop/delete pod `8t3nwp2x0ojtdx`, then delete volume `3urr8yky5o` (after copying anything wanted).
   - History: an RTX 4090 pod (`aohcdc8kpbv493`, EU-RO-1, $0.89/h) ran ~3 min for the self-stop test, could not restart (host GPU taken) and was terminated. Two empty volumes (EU-RO-1 `kpilgqq39s`, US-IL-1 `pgl8lol5oe`) were created while chasing stock and deleted.
-- [ ] Run 2: apply the reward fix (clip per-step reward at 0, alive 1.0+, torques 2e-6, push/command curriculum), CPU smoke test, then GPU run (~35 min, ~$0.52 on an RTX 4090) after the user's go
+- [x] Run 2 code (2026-12-15): per-step shaped reward clipped at 0 with the fall penalty added after the clip; alive 0.25 -> 1.5; torques -2e-5 -> -2e-6; curriculum for the first 50M env steps (no pushes, vx 0-0.5, vy +-0.2, wz +-0.5), Brax eval env always on the full task. **Bug fixed:** Brax's AutoResetWrapper restores only physics and obs, so run 1 carried per-episode info (last action, latency buffer, foot positions, air time, gait clock, command, motor strength) across falls, with a fake foot-slip spike after each reset; `env.py` now resets these when `info["steps"] == 0`. Checked: CPU smoke run passes; after a fall the next step has step=1, an empty action buffer, slip -0.0001, and the curriculum counter keeps counting.
+- [ ] Run 2 on GPU: one RTX 4090 Secure at $0.89/h, 3 h cap, watchdog + self-stop (needs the user's go in this session)
 - [ ] When `sim/biped/biped.xml` lands: `stand_test.py --robot robots/daedalus_biped.toml` until it passes (names, pose signs, gains)
 
 ## Wave 2 (E2 · Locomotion GPU run)
