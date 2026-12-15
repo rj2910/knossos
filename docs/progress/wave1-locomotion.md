@@ -18,12 +18,13 @@ A reproducible pipeline that trains a velocity-tracking walking policy for a bip
 
 ## Next
 
-- [ ] **GPU run: RUNNING** since 2026-12-14 20:35 UTC (L40S never freed up; queued pod `cmxnq8xun00b2z72a5vt6qj0j` was cancelled, its US-TX-3 volume `zy8ijtdtk4` deleted).
-  - Pod `8t3nwp2x0ojtdx`: 1x **NVIDIA GeForce RTX 4090**, Secure, **EU-RO-1**, **$0.89/h** (below the approved $1.09), image `runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404`, no ports.
+- [ ] **GPU run: FINISHED or FAILED, results not yet read.** The pod stopped itself after ~35 min billed (1,387 s + 708 s; $0.52 total from `list-pod-billing`) and was deleted 2026-12-14. Ran from 2026-12-14 20:35 UTC (L40S never freed up; queued pod `cmxnq8xun00b2z72a5vt6qj0j` was cancelled, its US-TX-3 volume `zy8ijtdtk4` deleted).
+  - Pod `8t3nwp2x0ojtdx` (deleted after it stopped itself): 1x **NVIDIA GeForce RTX 4090**, Secure, **EU-RO-1**, **$0.89/h** (below the approved $1.09), image `runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404`, no ports.
   - Network volume `3urr8yky5o` "daedalus-locomotion", 20 GB, EU-RO-1, $0.09/GB/month (~$1.80/month) at `/workspace`. **Bills until deleted.**
   - On boot the container clones `wave2/locomotion` and runs `runpod/run_on_pod.sh` (log: `/workspace/train.log`). A `/workspace/.run_started` flag stops a restarted container from training twice; delete it to run again.
   - Billing stops by itself: `timeout 3h` on training; the script stops the pod when it ends; a watchdog stops it at 3 h 20 min (by 2026-12-14 ~23:56 UTC); the boot command stops it if the script exits. Tested: the pod's own key can `runpodctl stop pod` itself. A stopped pod with only a network volume bills nothing.
   - Results land in `/workspace/runs/rp1-gpu-*/` (curves.png, tracking.png, rollout.mp4, frames.png, eval.json, policy params, ckpt/).
+  - **Next: collect.** Needs the user's go for a CPU pod (cpu3c, 2 vCPU, EU-RO-1, $0.03/vCPU/h = $0.06/h) mounting volume `3urr8yky5o`; read `/workspace/train.log` and `/workspace/runs/`, copy results out, delete the CPU pod.
   - **To collect:** start any cheap pod (or CPU pod) in EU-RO-1 with volume `3urr8yky5o` at /workspace, copy `/workspace/runs` and `train.log` out (runpodctl send / exec), then delete the stopped training pod and, when done, the volume.
   - **To cancel:** stop/delete pod `8t3nwp2x0ojtdx`, then delete volume `3urr8yky5o` (after copying anything wanted).
   - History: an RTX 4090 pod (`aohcdc8kpbv493`, EU-RO-1, $0.89/h) ran ~3 min for the self-stop test, could not restart (host GPU taken) and was terminated. Two empty volumes (EU-RO-1 `kpilgqq39s`, US-IL-1 `pgl8lol5oe`) were created while chasing stock and deleted.
@@ -96,4 +97,4 @@ uv run stand_test.py --robot robots/daedalus_biped.toml  # exits 1 with 'MJCF no
 |---|---|---|---|---|---|
 | 2026-12-14 | pod aohcdc8kpbv493 (self-stop test) | RTX 4090 | 0.89 | ~0.05 | ~$0.05 |
 | 2026-12-14 | volume 3urr8yky5o, 20 GB EU-RO-1 | - | $1.80/month | until deleted | |
-| 2026-12-14 | pod 8t3nwp2x0ojtdx (training) | RTX 4090 | 0.89 | cap 3.3 | at most ~$2.97 |
+| 2026-12-14 | pod 8t3nwp2x0ojtdx (training, stopped itself) | RTX 4090 | 0.89 | 0.58 | $0.52 |
