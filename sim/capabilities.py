@@ -403,42 +403,63 @@ def blend(a: Key, b: Key, t: float, rob: Robot) -> tuple[dict[str, float], Key]:
 # ----------------------------------------------------------------------------------------------- run
 
 
-def run(rob: Robot, cap: Capability) -> dict:
-    m, d = rob.m, rob.d
+def make_plan(rob: Robot, cap: Capability) -> tuple[list, float]:
+    """Whole-body solution at every control tick: [(qpos, upper-body targets)], and the worst solver residual."""
     keys = cap.keys
-    T = keys[-1].t
-    ctrl_dt = 1 / CONTROL_HZ
-    # Plan: whole-body solution at every control tick.
     q = rob.home.copy()
-    plan = []
-    worst_ik = 0.0
-    for i in range(int(round(T * CONTROL_HZ)) + 1):
-        t = i * ctrl_dt
+    plan, worst = [], 0.0
+    for i in range(int(round(keys[-1].t * CONTROL_HZ)) + 1):
+        t = i / CONTROL_HZ
         j = max(n for n in range(len(keys)) if keys[n].t <= t + 1e-9)
         a, b = keys[j], keys[min(j + 1, len(keys) - 1)]
         upper, stance = blend(a, b, t, rob) if b is not a else (rob.upper_targets(a.joints, a.emotion), a)
         q = rob.solve(q, upper, stance, iters=40 if i == 0 else 8)
-        worst_ik = max(worst_ik, rob.last_residual)
+        worst = max(worst, rob.last_residual)
         plan.append((q.copy(), upper))
+    return plan, worst
 
-    # Physics: start in the first planned pose, settle, then track.
-    mujoco.mj_resetData(m, d)
+
+def plan_targets(plan: list, t: float) -> tuple[np.ndarray, dict[str, float]]:
+    """Planned qpos and upper-body targets at time t (linear between control ticks)."""
+    k = int(t * CONTROL_HZ)
+    frac = t * CONTROL_HZ - k
+    qa, ua = plan[min(k, len(plan) - 1)]
+    qb, ub = plan[min(k + 1, len(plan) - 1)]
+    return qa + (qb - qa) * frac, {n: ua[n] + (ub[n] - ua[n]) * frac for n in ua}
+
+
+def apply_targets(rob: Robot, d: mujoco.MjData, qt: np.ndarray, ut: dict[str, float]):
+    """Actuator targets from the plan; joints without motors (face, eyes, fingers) are set kinematically."""
+    m = rob.m
+    for n, a in rob.act.items():
+        d.ctrl[a] = qt[m.jnt_qposadr[rob.jid[n]]] if n in rob.legs else rob.to_sim(n, ut[n])
+    for n in rob.passive:
+        i = rob.jid[n]
+        d.qpos[m.jnt_qposadr[i]] = rob.to_sim(n, ut[n])
+        d.qvel[m.jnt_dofadr[i]] = 0
+
+
+def start_pose(rob: Robot, d: mujoco.MjData, plan: list):
+    """Reset d to the plan's first pose, just above the floor."""
+    mujoco.mj_resetData(rob.m, d)
     d.qpos[:] = plan[0][0]
     d.qpos[2] += 0.002
+
+
+def run(rob: Robot, cap: Capability) -> dict:
+    m, d = rob.m, rob.d
+    T = cap.keys[-1].t
+    plan, worst_ik = make_plan(rob, cap)
+
+    # Physics: start in the first planned pose, settle, then track.
+    start_pose(rob, d, plan)
     mujoco.mj_forward(m, d)
 
     def targets(k: int, frac: float):
-        qa, ua = plan[min(k, len(plan) - 1)]
-        qb, ub = plan[min(k + 1, len(plan) - 1)]
-        return qa + (qb - qa) * frac, {n: ua[n] + (ub[n] - ua[n]) * frac for n in ua}
+        return plan_targets(plan, (k + frac) / CONTROL_HZ)
 
     def apply(qt: np.ndarray, ut: dict[str, float]):
-        for n, a in rob.act.items():
-            d.ctrl[a] = qt[m.jnt_qposadr[rob.jid[n]]] if n in rob.legs else rob.to_sim(n, ut[n])
-        for n in rob.passive:  # no motors in this model: set kinematically
-            i = rob.jid[n]
-            d.qpos[m.jnt_qposadr[i]] = rob.to_sim(n, ut[n])
-            d.qvel[m.jnt_dofadr[i]] = 0
+        apply_targets(rob, d, qt, ut)
 
     steps_settle = int(SETTLE_S / m.opt.timestep)
     for _ in range(steps_settle):
