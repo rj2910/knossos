@@ -718,11 +718,16 @@ def specs(rob: Robot) -> dict:
     m, d = rob.m, mujoco.MjData(rob.m)
     mujoco.mj_resetDataKeyframe(m, d, 0)
     mujoco.mj_forward(m, d)
-    zmax = max(d.geom_xpos[g][2] + m.geom_rbound[g] * 0.5 for g in range(m.ngeom) if m.geom_group[g] == 2)
+    zmax = 0.0  # top of the visual meshes in the home pose (soles at z = 0)
+    for g in range(m.ngeom):
+        if m.geom_group[g] == 2 and m.geom_type[g] == mujoco.mjtGeom.mjGEOM_MESH:
+            mid = m.geom_dataid[g]
+            v = m.mesh_vert[m.mesh_vertadr[mid]: m.mesh_vertadr[mid] + m.mesh_vertnum[mid]]
+            zmax = max(zmax, float((v @ d.geom_xmat[g].reshape(3, 3).T + d.geom_xpos[g])[:, 2].max()))
     checks = json.loads((ROOT / "sim" / rob.id / "checks.json").read_text())
     reached = checks.get("sweep", {}).get("reached", {})
     return {
-        "height_m": round(float(zmax), 2),
+        "height_m": round(zmax, 3),
         "mass_kg": round(rob.mass, 1),
         "motors": int(m.nu),
         "moving_joints": len(rob.jid),
