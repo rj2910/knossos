@@ -536,8 +536,12 @@ class Balance:
         rob, m, sd = self.rob, self.rob.m, self.sd
         sd.qpos[:] = qt
         sd.qvel[:] = 0
-        mujoco.mj_forward(m, sd)
-        g = sd.qfrc_bias.copy()  # generalized gravity at rest
+        # Only the pieces needed, not mj_forward: inside the viewer, mj_forward would re-enter the control callback.
+        mujoco.mj_kinematics(m, sd)
+        mujoco.mj_comPos(m, sd)
+        mujoco.mj_comVel(m, sd)
+        g = np.zeros(m.nv)
+        mujoco.mj_rne(m, sd, 0, g)  # generalized gravity at rest
         jp, jr = np.zeros((3, m.nv)), np.zeros((3, m.nv))
         down = [s for s, b in rob.feet.items() if sd.xpos[b][2] <= rob.foot_home[s][0][2] + 0.005]
         if not down:
