@@ -155,7 +155,7 @@ def capabilities() -> list[Capability]:
                            "Sways forward, back and side to side on its ankles: the two motors in each shank carry the whole body.", k, "legs", 0))
 
     # ---- Gestures
-    up = {**arm("right", pitch=-20, roll=95, elbow=-95), **hand("right")}
+    up = {**arm("right", pitch=-20, roll=95, yaw=90, elbow=-95), **hand("right")}
     k = [Key(0, dict(RELAXED))]
     k.append(Key(1.3, {**ARMS_DOWN, **up, "neck_yaw": -10}, emotion="joy"))
     for i in range(3):
@@ -273,6 +273,7 @@ class Robot:
         sp.visual.global_.offwidth = 1920
         sp.visual.global_.offheight = 1080
         sp.visual.quality.shadowsize = 4096
+        sp.visual.rgba.haze = [0.02, 0.03, 0.035, 1]  # the horizon blends into the dark sky, no bright band
         sp.visual.headlight.ambient = [0.28, 0.3, 0.32]
         sp.visual.headlight.diffuse = [0.55, 0.57, 0.6]
         sp.worldbody.add_light(pos=[1.5, -1.5, 3], dir=[-0.4, 0.4, -1], diffuse=[0.5, 0.52, 0.55], castshadow=True)
@@ -515,8 +516,8 @@ def run(rob: Robot, cap: Capability) -> dict:
 
 # ----------------------------------------------------------------------------------------------- export
 
-CAMERAS = {"full": (np.array([0.0, 0.0, 0.72]), 2.9, -10), "upper": (np.array([0.0, 0.0, 1.05]), 1.9, -8),
-           "head": (np.array([0.02, 0.0, 1.27]), 0.75, -4), "legs": (np.array([0.0, 0.0, 0.55]), 2.4, -12)}
+CAMERAS = {"full": (np.array([0.0, 0.0, 0.72]), 2.5, -8), "upper": (np.array([0.0, 0.0, 1.05]), 1.9, -8),
+           "head": (np.array([0.02, 0.0, 1.27]), 0.75, -4), "legs": (np.array([0.0, 0.0, 0.6]), 2.2, -10)}
 
 
 def render(rob: Robot, cap: Capability, frames: list[np.ndarray], out: Path, w=1280, h=720):
@@ -630,8 +631,11 @@ def main():
                            "checks": h},
         }
     order = [c.id for c in capabilities()]
+    # Defined here but not exported (not passing yet), plus walking (training/locomotion): shown as "in progress".
+    planned = [c.title for c in capabilities() if c.id not in by_id] + ["Walking"]
     manifest = {"robot": a.robot, "generated_by": "sim/capabilities.py", "specs": specs(rob),
-                "capabilities": sorted(by_id.values(), key=lambda c: order.index(c["id"]) if c["id"] in order else 99)}
+                "capabilities": sorted(by_id.values(), key=lambda c: order.index(c["id"]) if c["id"] in order else 99),
+                "planned": planned}
     man_path.write_text(json.dumps(manifest, indent=1))
     print(f"wrote {out}")
 
