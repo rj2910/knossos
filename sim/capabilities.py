@@ -127,12 +127,17 @@ def capabilities() -> list[Capability]:
                            "A 30° bow from the hips, with the ankles keeping the centre of mass over the feet.", k, "full", 0))
 
     # ---- Balance
+    # Quasi-static: the stance solver keeps the CoM over the support sole, so weight moves slowly and the foot
+    # only lifts once the CoM is over the other sole (a short hold first lets the body settle).
+    arms_out = {**arm("left", roll=60), **arm("right", roll=60)}
     k = [Key(0, dict(RELAXED))]
-    k.append(Key(1.6, {**arm("left", roll=60), **arm("right", roll=60)}, com=(0, 0.11)))
-    k.append(Key(k[-1].t + 1.4, {**arm("left", roll=60), **arm("right", roll=60)}, com=(0, 0.11), lift="right", lift_z=0.10))
+    k.append(Key(2.0, arms_out, com=(0, 0.11)))
+    k.append(hold(k, 0.5))
+    k.append(Key(k[-1].t + 1.8, arms_out, com=(0, 0.11), lift="right", lift_z=0.10))
     k.append(hold(k, 2.5))
-    k.append(Key(k[-1].t + 1.4, {**arm("left", roll=60), **arm("right", roll=60)}, com=(0, 0.11)))
-    k.append(Key(k[-1].t + 1.6, dict(RELAXED)))
+    k.append(Key(k[-1].t + 1.8, arms_out, com=(0, 0.11)))
+    k.append(hold(k, 0.3))
+    k.append(Key(k[-1].t + 2.0, dict(RELAXED)))
     k.append(hold(k, 0.4))
     caps.append(Capability("one_leg", "Single-leg balance", "Balance",
                            "Shifts its weight onto the left foot, lifts the right foot 10 cm and holds it.", k, "full", 35))
@@ -140,12 +145,15 @@ def capabilities() -> list[Capability]:
     k = [Key(0, dict(RELAXED))]
     for s, o in [("right", "left"), ("left", "right")] * 2:
         y = 0.11 if o == "left" else -0.11
-        k.append(Key(k[-1].t + 1.1, dict(RELAXED), com=(0, y)))
-        k.append(Key(k[-1].t + 0.8, dict(RELAXED), com=(0, y), lift=s, lift_z=0.08))
-        k.append(Key(k[-1].t + 0.8, dict(RELAXED), com=(0, y)))
-    k.append(Key(k[-1].t + 1.1, dict(RELAXED)))
+        k.append(Key(k[-1].t + 1.8, dict(RELAXED), com=(0, y)))
+        k.append(hold(k, 0.3))
+        k.append(Key(k[-1].t + 1.0, dict(RELAXED), com=(0, y), lift=s, lift_z=0.06))
+        k.append(hold(k, 0.3))
+        k.append(Key(k[-1].t + 1.0, dict(RELAXED), com=(0, y)))
+        k.append(hold(k, 0.2))
+    k.append(Key(k[-1].t + 1.6, dict(RELAXED)))
     caps.append(Capability("step_in_place", "Step in place", "Balance",
-                           "Moves its weight from foot to foot and lifts each foot 8 cm in turn: the start of walking.", k, "legs", 20))
+                           "Moves its weight from foot to foot and lifts each foot 6 cm in turn: the start of walking.", k, "legs", 20))
 
     k = [Key(0, dict(RELAXED))]
     for f, sd in [((0.05, 0), 0), ((-0.04, 0), 0), ((0, 0.07), 0), ((0, -0.07), 0), ((0, 0), 0)]:
@@ -247,7 +255,24 @@ class Robot:
         self.home = self.d.qpos.copy()
         self.foot_home = {s: (self.d.xpos[b].copy(), self.d.xquat[b].copy()) for s, b in self.feet.items()}
         self.pelvis_z0 = float(self.d.xpos[self.pelvis][2])
+        # Middle of each sole, in the floor plane: the foot body's origin is the ankle, not the middle of the foot.
+        self.sole = {s: self._sole_centre(b) for s, b in self.feet.items()}
         self.mass = float(m.body_subtreemass[self.pelvis])
+
+    def _sole_centre(self, body: int) -> np.ndarray:
+        """Centre (x, y) of the lowest 3 mm of a foot's collision meshes in the home pose."""
+        m, d = self.m, self.d
+        pts = []
+        for g in range(m.ngeom):
+            if m.geom_bodyid[g] == body and m.geom_group[g] == 3 and m.geom_type[g] == mujoco.mjtGeom.mjGEOM_MESH:
+                mid = m.geom_dataid[g]
+                v = m.mesh_vert[m.mesh_vertadr[mid]: m.mesh_vertadr[mid] + m.mesh_vertnum[mid]]
+                pts.append(v @ d.geom_xmat[g].reshape(3, 3).T + d.geom_xpos[g])
+        if not pts:
+            return d.xpos[body][:2].copy()
+        p = np.vstack(pts)
+        low = p[p[:, 2] < p[:, 2].min() + 0.003]
+        return (low[:, :2].min(axis=0) + low[:, :2].max(axis=0)) / 2
 
     def _styled(self, scene: Path) -> mujoco.MjModel:
         """The simulation scene, restyled for video: dark studio, soft floor grid, parts coloured by layer."""
@@ -270,6 +295,10 @@ class Robot:
         for g in sp.geoms:
             if g.name.endswith("_visual"):
                 g.rgba = colours.get(layer.get(g.name[: -len("_visual")], ""), [0.8, 0.82, 0.84, 1])
+        # Legged-robot contact settings: the default pyramidal cone lets standing feet creep ~30 mm in 13 s.
+        sp.option.cone = mujoco.mjtCone.mjCONE_ELLIPTIC
+        sp.option.impratio = 10
+        sp.option.noslip_iterations = 3  # and on one foot under full load, soft contacts still creep ~2 mm/s
         sp.visual.global_.offwidth = 1920
         sp.visual.global_.offheight = 1080
         sp.visual.quality.shadowsize = 4096
@@ -314,8 +343,16 @@ class Robot:
         return {n: self.clamp(n, v) for n, v in want.items() if n in self.jid}
 
     # -- whole-body stance solver
+    KNEE_MIN_DEG = 8.0  # planning keeps the knees bent: a straight knee is a singularity the solver can't steer out of
+
     def solve(self, q: np.ndarray, upper: dict[str, float], key: Key, iters: int = 30) -> np.ndarray:
-        """Leg angles and base pose for a stance: soles flat (lifted foot at its target), CoM over support, lean."""
+        """Leg angles and base pose for a stance: soles flat (lifted foot at its target), CoM over support, lean.
+
+        Damped least squares over the floating base and the 12 leg joints, with a backtracking line search (a
+        step is kept only if it lowers the weighted error) and the knees held at >= KNEE_MIN_DEG. Pelvis height
+        is a soft goal: when the CoM shift needs it, the pelvis drops rather than the knees locking.
+        `last_residual` is the worst error of the hard goals (feet, CoM, pelvis orientation), in m / rad.
+        """
         m, d = self.m, mujoco.MjData(self.m)
         d.qpos[:] = q
         for n, v in upper.items():
@@ -330,54 +367,89 @@ class Robot:
                 p[2] += key.lift_z
                 p[0] += key.lift_x
             tgt[s] = (p, qq)
-        # CoM target: over the middle of the feet in double stance, over the stance foot on one leg; plus the offset.
+        # CoM target: over the middle of both soles in double stance, over the stance sole on one leg; plus the offset.
         if key.lift:
             st = "left" if key.lift == "right" else "right"
-            com_t = self.foot_home[st][0][:2] + np.array([key.com[0], 0.0])
+            com_t = self.sole[st] + np.array([key.com[0], 0.0])
         else:
-            com_t = (self.foot_home["left"][0][:2] + self.foot_home["right"][0][:2]) / 2 + np.array(key.com)
+            com_t = (self.sole["left"] + self.sole["right"]) / 2 + np.array(key.com)
         z_t = self.pelvis_z0 - key.drop
-        jp, jr = np.zeros((3, m.nv)), np.zeros((3, m.nv))
+        jp, jr, jc = np.zeros((3, m.nv)), np.zeros((3, m.nv)), np.zeros((3, m.nv))
         lo = np.array([m.jnt_range[self.jid[n], 0] for n in self.legs])
         hi = np.array([m.jnt_range[self.jid[n], 1] for n in self.legs])
+        for i, n in enumerate(self.legs):
+            if n.startswith("knee"):
+                lo[i] = max(lo[i], math.radians(self.KNEE_MIN_DEG))
         adr = np.array([m.jnt_qposadr[self.jid[n]] for n in self.legs])
-        for _ in range(iters):
+        W = np.concatenate([np.full(3, 10.0), np.full(3, 5.0)] * 2 + [np.full(2, 4.0), np.full(3, 2.0), np.full(1, 0.6)])
+        hard = np.arange(len(W) - 1)  # everything but the pelvis height
+
+        def residual(with_jac: bool):
             mujoco.mj_kinematics(m, d)
             mujoco.mj_comPos(m, d)
-            rows, res, wts = [], [], []
+            rows, res = [], []
             for s, b in self.feet.items():
-                mujoco.mj_jacBody(m, d, jp, jr, b)
                 p, qq = tgt[s]
                 er = np.zeros(3)
                 mujoco.mju_subQuat(er, d.xquat[b], qq)
-                er = d.xmat[b].reshape(3, 3) @ er
-                rows += [jp.copy(), jr.copy()]
-                res += [d.xpos[b] - p, er]
-                wts += [np.full(3, 10.0), np.full(3, 5.0)]
-            jc = np.zeros((3, m.nv))
-            mujoco.mj_jacSubtreeCom(m, d, jc, self.pelvis)
-            rows.append(jc[:2])
+                res += [d.xpos[b] - p, d.xmat[b].reshape(3, 3) @ er]
+                if with_jac:
+                    mujoco.mj_jacBody(m, d, jp, jr, b)
+                    rows += [jp.copy(), jr.copy()]
             res.append(d.subtree_com[self.pelvis][:2] - com_t)
-            wts.append(np.full(2, 4.0))
-            mujoco.mj_jacBody(m, d, jp, jr, self.pelvis)
             er = np.zeros(3)
             mujoco.mju_subQuat(er, d.xquat[self.pelvis], pel_q)
-            er = d.xmat[self.pelvis].reshape(3, 3) @ er
-            rows += [jr.copy(), jp[2:3].copy()]
-            res += [er, np.array([d.xpos[self.pelvis][2] - z_t])]
-            wts += [np.full(3, 2.0), np.full(1, 0.6)]
-            J = np.vstack(rows)[:, self.ik_dofs]
+            res += [d.xmat[self.pelvis].reshape(3, 3) @ er, np.array([d.xpos[self.pelvis][2] - z_t])]
+            if with_jac:
+                mujoco.mj_jacSubtreeCom(m, d, jc, self.pelvis)
+                rows.append(jc[:2].copy())
+                mujoco.mj_jacBody(m, d, jp, jr, self.pelvis)
+                rows += [jr.copy(), jp[2:3].copy()]
             r = np.concatenate(res)
-            W = np.concatenate(wts)
-            if np.max(np.abs(r)) < 1e-5:
+            return r, (np.vstack(rows)[:, self.ik_dofs] if with_jac else None)
+
+        d.qpos[adr] = np.clip(d.qpos[adr], lo, hi)
+        r, J = residual(True)
+        cost = float(r @ (W * r))
+        for _ in range(iters):
+            if np.max(np.abs(r[hard])) < 1e-5:
                 break
-            A = J.T @ (W[:, None] * J) + 1e-4 * np.eye(len(self.ik_dofs))
-            dx = -np.linalg.solve(A, J.T @ (W * r))
-            v = np.zeros(m.nv)
-            v[self.ik_dofs] = dx
-            mujoco.mj_integratePos(m, d.qpos, v, 1.0)
-            d.qpos[adr] = np.clip(d.qpos[adr], lo, hi)
-        self.last_residual = float(np.max(np.abs(r)))
+            # Active set: a leg joint at a limit that the step would push further is frozen, and the rest re-solve.
+            free = np.ones(len(self.ik_dofs), bool)
+            qleg = d.qpos[adr]
+            for _a in range(4):
+                Jf = J[:, free]
+                A = Jf.T @ (W[:, None] * Jf) + 1e-4 * np.eye(int(free.sum()))
+                dx = np.zeros(len(self.ik_dofs))
+                dx[free] = -np.linalg.solve(A, Jf.T @ (W * r))
+                dl = dx[6:]
+                blocked = free[6:] & ((qleg + dl < lo) | (qleg + dl > hi))
+                if not blocked.any():
+                    break
+                free[6:][blocked] = False
+            n = np.linalg.norm(dx)
+            if n > 0.25:  # trust region: near a singular pose the raw step is huge and points nowhere useful
+                dx *= 0.25 / n
+            q0 = d.qpos.copy()
+            step = 1.0
+            while step > 1 / 256:
+                v = np.zeros(m.nv)
+                v[self.ik_dofs] = dx * step
+                d.qpos[:] = q0
+                mujoco.mj_integratePos(m, d.qpos, v, 1.0)
+                d.qpos[adr] = np.clip(d.qpos[adr], lo, hi)
+                r_new, _ = residual(False)
+                c_new = float(r_new @ (W * r_new))
+                if c_new < cost:
+                    break
+                step /= 2
+            else:
+                d.qpos[:] = q0  # no step helps: this is as close as the stance gets
+                residual(False)
+                break
+            r, J = residual(True)
+            cost = float(r @ (W * r))
+        self.last_residual = float(np.max(np.abs(r[hard])))
         return d.qpos.copy()
 
 
@@ -440,6 +512,59 @@ def apply_targets(rob: Robot, d: mujoco.MjData, qt: np.ndarray, ut: dict[str, fl
         d.qvel[m.jnt_dofadr[i]] = 0
 
 
+class Balance:
+    """Gravity feedforward for the position actuators, so joints hold the planned pose instead of sagging under load.
+
+    Position actuators only push back once they are off target (force = kp * error), so a stance leg carrying the
+    body sags a few degrees and the CoM drifts toward the edge of the foot. Here, for the planned pose, the joint
+    torques that hold it still are found (gravity, with the body's weight carried by the feet on the floor in the
+    plan, split between two feet by where the CoM sits between them), and each target is offset by torque / kp.
+    """
+
+    def __init__(self, rob: Robot):
+        self.rob = rob
+        m = rob.m
+        self.sd = mujoco.MjData(m)
+        self.kp = m.actuator_gainprm[:, 0].copy()
+        self.dof = np.array([m.jnt_dofadr[m.actuator_trnid[a, 0]] for a in range(m.nu)])
+        self.cache: tuple[float, np.ndarray] | None = None
+
+    def reset(self):
+        self.cache = None
+
+    def offsets(self, qt: np.ndarray) -> np.ndarray:
+        rob, m, sd = self.rob, self.rob.m, self.sd
+        sd.qpos[:] = qt
+        sd.qvel[:] = 0
+        mujoco.mj_forward(m, sd)
+        g = sd.qfrc_bias.copy()  # generalized gravity at rest
+        jp, jr = np.zeros((3, m.nv)), np.zeros((3, m.nv))
+        down = [s for s, b in rob.feet.items() if sd.xpos[b][2] <= rob.foot_home[s][0][2] + 0.005]
+        if not down:
+            return np.zeros(m.nu)
+        # Share of the weight on each foot on the floor: by where the planned CoM sits between the two soles.
+        com_y = sd.subtree_com[rob.pelvis][1]
+        yl, yr = rob.sole["left"][1], rob.sole["right"][1]
+        wl = float(np.clip((com_y - yr) / (yl - yr), 0, 1)) if len(down) == 2 else float(down == ["left"])
+        share = {"left": wl, "right": 1 - wl}
+        tau = g.copy()
+        for s in down:
+            mujoco.mj_jacBody(m, sd, jp, jr, rob.feet[s])
+            J = np.vstack([jp, jr])  # this foot's wrench -> generalized forces
+            # The floating base has no motor: if this foot alone carried the body, its wrench F balances gravity
+            # at the base (J_root^T F = g_root). Each foot carries its share of that.
+            F = np.linalg.solve(J[:, :6].T, g[:6])
+            tau -= share[s] * (J.T @ F)
+        return tau[self.dof] / self.kp
+
+    def __call__(self, d: mujoco.MjData, qt: np.ndarray, t: float):
+        # Recomputed at the control rate (CONTROL_HZ), applied every physics step.
+        tick = math.floor(t * CONTROL_HZ)
+        if self.cache is None or self.cache[0] != tick:
+            self.cache = (tick, self.offsets(qt))
+        d.ctrl[:] = np.clip(d.ctrl + self.cache[1], self.rob.m.actuator_ctrlrange[:, 0], self.rob.m.actuator_ctrlrange[:, 1])
+
+
 def start_pose(rob: Robot, d: mujoco.MjData, plan: list):
     """Reset d to the plan's first pose, just above the floor."""
     mujoco.mj_resetData(rob.m, d)
@@ -459,8 +584,11 @@ def run(rob: Robot, cap: Capability) -> dict:
     def targets(k: int, frac: float):
         return plan_targets(plan, (k + frac) / CONTROL_HZ)
 
+    bal = Balance(rob)
+
     def apply(qt: np.ndarray, ut: dict[str, float]):
         apply_targets(rob, d, qt, ut)
+        bal(d, qt, d.time)
 
     steps_settle = int(SETTLE_S / m.opt.timestep)
     for _ in range(steps_settle):
@@ -628,6 +756,7 @@ def main():
             "motion": f"{cap.id}.motion.json",
             "simulation": {"engine": f"MuJoCo {mujoco.__version__}", "physics": True,
                            "kinematic_joints": "face, eyes and fingers (no motors in this model)",
+                           "contact": "elliptic friction cone, impratio 10, noslip 3",
                            "checks": h},
         }
     order = [c.id for c in capabilities()]

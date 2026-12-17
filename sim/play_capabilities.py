@@ -48,6 +48,7 @@ class Player:
         self.total = t
         self.current = -1
         self.last_t = -1.0
+        self.balance = C.Balance(rob)
 
     def segment_at(self, t: float) -> int:
         if self.loop:
@@ -66,6 +67,7 @@ class Player:
         d.qvel[:] = 0
         d.qacc_warmstart[:] = 0
         d.ctrl[:] = 0
+        self.balance.reset()
         print(f"\n▶ {cap.title}  ({cap.category}, {cap.keys[-1].t:.0f} s): {cap.blurb}", flush=True)
         self.current = i
 
@@ -81,6 +83,7 @@ class Player:
         local = (t % self.total if self.loop else t) - start - C.SETTLE_S
         qt, ut = C.plan_targets(plan, min(max(local, 0.0), length))
         C.apply_targets(self.rob, d, qt, ut)
+        self.balance(d, qt, d.time)
 
 
 def main():
