@@ -778,7 +778,8 @@ def walk_capability(rob: Robot, npz: Path) -> tuple[Capability, list[np.ndarray]
               "distance_m": round(dist, 2), "lowest_pelvis_m": round(float(min(q[2] for q in frames)), 3)}
     cap = Capability("walk", "Walking", "Locomotion",
                      "Walks, speeds up to 1 m/s, turns, side-steps, backs up and stops on command. The policy was "
-                     "learned with reinforcement learning in 26 minutes on one GPU, with random pushes in training.",
+                     "learned with reinforcement learning in 29 minutes on one GPU, with random pushes in training, and "
+                     "it also walks in the full robot model, where its legs can collide.",
                      [Key(0.0), Key(T)], "full", orbit=40, follow=True)
     return cap, frames, health
 
@@ -812,8 +813,9 @@ def main():
             "simulation": {"engine": "MuJoCo MJX", "physics": True,
                            "kinematic_joints": "face, eyes and fingers (locked during training)",
                            "facts": [f"walked {h['distance_m']} m without falling",
-                                     "policy learned with PPO: 203M steps in 26 min on one RTX 4090",
-                                     "speed error 0.07 m/s forward, 0.04 m/s sideways"],
+                                     "policy learned with PPO: 203M steps in 29 min on one RTX 4090",
+                                     "passes the full-model check (9 of 9 variants)",
+                                     "speed error 0.07 m/s forward, 0.05 m/s sideways"],
                            "checks": h},
         }
     for cap in caps:
