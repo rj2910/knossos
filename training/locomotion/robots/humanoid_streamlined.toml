@@ -6,7 +6,7 @@ name = "humanoid_streamlined"
 [source]
 kind = "local"
 mjcf = "sim/humanoid_streamlined/humanoid_streamlined.xml"  # robot file, not scene.xml
-spec = "spec/drafts/humanoid_streamlined.robot.json"
+spec = "spec/examples/humanoid_streamlined.robot.json"
 licence = "MIT"
 
 [model]
