@@ -1,0 +1,94 @@
+# The Wave 4 humanoid: expressive face, RSU parallel ankles (two motors per foot in the shank).
+#   uv run stand_test.py --robot robots/humanoid_expressive_parallel_ankle.toml
+#   uv run train.py --preset smoke --robot robots/humanoid_expressive_parallel_ankle.toml
+#   uv run train.py --preset gpu --robot robots/humanoid_expressive_parallel_ankle.toml
+# The MJCF models each parallel ankle as virtual ankle_pitch / ankle_roll joints (engine/ankle/rsu.py maps
+# them to the two crank motors), so the policy sees a serial ankle. Mass 40.8 kg, pelvis at 0.71 m.
+
+name = "humanoid_expressive_parallel_ankle"
+
+[source]
+kind = "local"
+mjcf = "sim/humanoid_expressive_parallel_ankle/humanoid_expressive_parallel_ankle.xml"  # robot file, not scene.xml
+spec = "spec/examples/humanoid_expressive_parallel_ankle.robot.json"
+licence = "MIT"
+
+[model]
+root_body = "pelvis"
+foot_bodies = ["foot_left", "foot_right"]
+foot_geoms = "^foot_(left|right)_c\\d+$"  # the foot's collision hulls (visual meshes are dropped first)
+foot_shape = "box"                        # ...replaced by one box per sole: 34 mesh hulls are slow in MJX
+timestep = 0.005
+ctrl_dt = 0.02
+fall_height = 0.45                        # pelvis is at 0.71 m standing
+policy_joints = "^(hip|knee|ankle)"       # the 12 leg joints
+# No motors on the real robot: locked rigid for training (the face and hands play no part in walking).
+freeze_joints = "^(finger|thumb|eye|eyelid|brow|cheek|lip|upper_lip|lower_lip|jaw)"
+
+# Slightly crouched stance, rad. Signs from sim/: hip_pitch negative = thigh forward, knee positive = bend,
+# ankle_pitch positive = toes down; -0.25 / 0.5 / -0.25 keeps the sole flat.
+[default_pose]
+hip_pitch_left = -0.25
+knee_left = 0.50
+ankle_pitch_left = -0.25
+hip_pitch_right = -0.25
+knee_right = 0.50
+ankle_pitch_right = -0.25
+shoulder_roll_left = 0.10
+shoulder_roll_right = -0.10
+elbow_left = -0.25
+elbow_right = -0.25
+
+# Gains for the trainer's PD (it applies torques itself). Legs about 2.3x RP1's: at RP1-like gains this 40.8 kg
+# robot tips backward within 0.5 s of standing (stand_test); from 2x it stands and takes the push. effort = the MJCF's actuator force range, i.e. the
+# catalog peak torque (ankles: the RSU's virtual-joint capacity from engine/ankle/rsu.py).
+[[pd]]
+match = "^hip_pitch"                      # 200 N m peak
+kp = 800.0
+kd = 12.0
+effort = 200.0
+[[pd]]
+match = "^knee"                           # RH-25, 142 N m peak
+kp = 800.0
+kd = 12.0
+effort = 142.0
+[[pd]]
+match = "^hip_roll"                       # RH-25, 142 N m peak
+kp = 600.0
+kd = 10.0
+effort = 142.0
+[[pd]]
+match = "^hip_yaw"                        # 200 N m peak
+kp = 500.0
+kd = 8.0
+effort = 200.0
+[[pd]]
+match = "^ankle_pitch"
+kp = 600.0
+kd = 10.0
+effort = 161.0
+[[pd]]
+match = "^ankle_roll"
+kp = 450.0
+kd = 8.0
+effort = 157.0
+[[pd]]
+match = "^waist"
+kp = 200.0
+kd = 5.0
+effort = 60.0
+[[pd]]
+match = "^(shoulder_pitch|shoulder_roll)"
+kp = 60.0
+kd = 1.5
+effort = 105.0
+[[pd]]
+match = "^(shoulder_yaw|elbow)"
+kp = 40.0
+kd = 1.0
+effort = 34.0
+[[pd]]
+match = "^(wrist|neck)"
+kp = 8.0
+kd = 0.2
+effort = 4.9

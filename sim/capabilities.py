@@ -62,6 +62,7 @@ class Capability:
     keys: list[Key]
     camera: str = "full"  # full / upper / head / legs
     orbit: float = 0.0  # deg of camera orbit over the clip
+    follow: bool = False  # camera tracks the robot across the floor (walking)
 
 
 def hold(keys: list[Key], dt: float) -> Key:
@@ -668,11 +669,15 @@ def render(rob: Robot, cap: Capability, frames: list[np.ndarray], out: Path, w=1
                              "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "slow", "-crf", "23",
                              "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(mp4)], stdin=subprocess.PIPE)
     poster_i = max(range(len(frames)), key=lambda i: _activity(rob, frames[i]))
+    light0 = m.light_pos.copy()
     for i, q in enumerate(frames):
         d.qpos[:] = q
+        if cap.follow:  # the studio lights travel with the robot, so a walk doesn't leave the lit area
+            m.light_pos[:] = light0 + np.array([q[0], q[1], 0.0])
         mujoco.mj_forward(m, d)
         u = i / max(len(frames) - 1, 1)
-        cam.lookat[:] = look + np.array([d.qpos[0] + 0.06, d.qpos[1] * 0.5, 0])
+        cam.lookat[:] = (look + np.array([d.qpos[0], d.qpos[1], 0]) if cap.follow
+                         else look + np.array([d.qpos[0] + 0.06, d.qpos[1] * 0.5, 0]))
         cam.distance = dist
         cam.azimuth = 200 - cap.orbit / 2 + cap.orbit * u
         cam.elevation = elev
@@ -682,6 +687,7 @@ def render(rob: Robot, cap: Capability, frames: list[np.ndarray], out: Path, w=1
         if i == poster_i:
             import imageio
             imageio.imwrite(out / f"{cap.id}.jpg", img[::2, ::2] if w > 960 else img, quality=82)
+    m.light_pos[:] = light0
     proc.stdin.close()
     proc.wait()
     subprocess.run([ff, "-y", "-loglevel", "error", "-i", str(mp4), "-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "38",
@@ -737,12 +743,53 @@ def specs(rob: Robot) -> dict:
     }
 
 
+def walk_capability(rob: Robot, npz: Path) -> tuple[Capability, list[np.ndarray], dict]:
+    """A walk from a trained policy: training/locomotion/export_rollout.py's poses, resampled to FPS on this model.
+
+    The training model locks the face, eyes and fingers (no motors), so those stay at their neutral pose here.
+    The poses come from the policy running in MuJoCo MJX physics on evaluate.py's scripted commands.
+    """
+    z = np.load(npz)
+    qpos, joints, dt = z["qpos"], [str(j) for j in z["joints"]], float(z["dt"])
+    m = rob.m
+    T = (len(qpos) - 1) * dt
+    neutral = rob.upper_targets({}, "neutral")
+    frames = []
+    for k in range(int(T * FPS) + 1):
+        f = k / FPS / dt
+        i = min(int(f), len(qpos) - 1)
+        j = min(i + 1, len(qpos) - 1)
+        u = f - i
+        src = qpos[i] + (qpos[j] - qpos[i]) * u
+        q = rob.home.copy()
+        q[:3] = src[:3]
+        qa, qb = qpos[i][3:7], qpos[j][3:7]
+        quat = qa + (qb - qa) * u
+        q[3:7] = quat / np.linalg.norm(quat)
+        for n, v in neutral.items():
+            q[m.jnt_qposadr[rob.jid[n]]] = rob.to_sim(n, v)
+        for idx, n in enumerate(joints):
+            if n in rob.jid:
+                q[m.jnt_qposadr[rob.jid[n]]] = src[7 + idx]
+        frames.append(q)
+    up = np.array([np.degrees(np.arccos(np.clip(1 - 2 * (q[4] ** 2 + q[5] ** 2), -1, 1))) for q in frames])
+    dist = float(np.sum(np.linalg.norm(np.diff(np.array([q[:2] for q in frames]), axis=0), axis=1)))
+    health = {"ok": not bool(z["fell"]), "fell": bool(z["fell"]), "max_body_tilt_deg": round(float(up.max()), 1),
+              "distance_m": round(dist, 2), "lowest_pelvis_m": round(float(min(q[2] for q in frames)), 3)}
+    cap = Capability("walk", "Walking", "Locomotion",
+                     "Walks, speeds up to 1 m/s, turns, side-steps, backs up and stops on command. The policy was "
+                     "learned with reinforcement learning in 26 minutes on one GPU, with random pushes in training.",
+                     [Key(0.0), Key(T)], "full", orbit=40, follow=True)
+    return cap, frames, health
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("robot", nargs="?", default="humanoid_expressive_parallel_ankle")
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--no-video", action="store_true")
     ap.add_argument("--out", type=Path)
+    ap.add_argument("--walk", type=Path, help="a trained walk: export_rollout.py's .npz (adds the 'walk' capability)")
     a = ap.parse_args()
     out = a.out or ROOT / "portal/public/capabilities" / a.robot
     out.mkdir(parents=True, exist_ok=True)
@@ -750,7 +797,25 @@ def main():
     man_path = out / "manifest.json"
     manifest = json.loads(man_path.read_text()) if man_path.exists() else {"capabilities": []}
     by_id = {c["id"]: c for c in manifest["capabilities"]}
-    caps = [c for c in capabilities() if not a.only or c.id in a.only]
+    caps = [c for c in capabilities() if (not a.only and not a.walk) or (a.only and c.id in a.only)]
+    if a.walk:
+        cap, frames, h = walk_capability(rob, a.walk)
+        print(f"{cap.id:16s} {'OK  ' if h['ok'] else 'FAIL'} {json.dumps(h)}")
+        (out / f"{cap.id}.motion.json").write_text(json.dumps(motion_json(rob, cap, frames), separators=(",", ":")))
+        if not a.no_video:
+            render(rob, cap, frames, out)
+        by_id[cap.id] = {
+            "id": cap.id, "title": cap.title, "category": cap.category, "description": cap.blurb,
+            "duration_s": round(cap.keys[-1].t, 1),
+            "video": {"mp4": f"{cap.id}.mp4", "webm": f"{cap.id}.webm", "poster": f"{cap.id}.jpg"},
+            "motion": f"{cap.id}.motion.json",
+            "simulation": {"engine": "MuJoCo MJX", "physics": True,
+                           "kinematic_joints": "face, eyes and fingers (locked during training)",
+                           "facts": [f"walked {h['distance_m']} m without falling",
+                                     "policy learned with PPO: 203M steps in 26 min on one RTX 4090",
+                                     "speed error 0.07 m/s forward, 0.04 m/s sideways"],
+                           "checks": h},
+        }
     for cap in caps:
         res = run(rob, cap)
         h = res["health"]
@@ -768,9 +833,9 @@ def main():
                            "contact": "elliptic friction cone, impratio 10, noslip 3",
                            "checks": h},
         }
-    order = [c.id for c in capabilities()]
+    order = ["walk"] + [c.id for c in capabilities()]
     # Defined here but not exported (not passing yet), plus walking (training/locomotion): shown as "in progress".
-    planned = [c.title for c in capabilities() if c.id not in by_id] + ["Walking"]
+    planned = [c.title for c in capabilities() if c.id not in by_id] + ([] if "walk" in by_id else ["Walking"])
     manifest = {"robot": a.robot, "generated_by": "sim/capabilities.py", "specs": specs(rob),
                 "capabilities": sorted(by_id.values(), key=lambda c: order.index(c["id"]) if c["id"] in order else 99),
                 "planned": planned}

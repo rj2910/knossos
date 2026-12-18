@@ -1,0 +1,150 @@
+{
+  "robot_config": "/workspace/Daedalus/training/locomotion/robots/humanoid_expressive_parallel_ankle.toml",
+  "robot": "humanoid_expressive_parallel_ankle",
+  "source": {
+    "kind": "local",
+    "mjcf": "sim/humanoid_expressive_parallel_ankle/humanoid_expressive_parallel_ankle.xml",
+    "spec": "spec/examples/humanoid_expressive_parallel_ankle.robot.json",
+    "licence": "MIT"
+  },
+  "preset": "gpu",
+  "ppo": {
+    "learning_rate": 0.0003,
+    "entropy_cost": 0.005,
+    "discounting": 0.97,
+    "clipping_epsilon": 0.2,
+    "reward_scaling": 1.0,
+    "max_grad_norm": 1.0,
+    "normalize_observations": true,
+    "gae_lambda": 0.95,
+    "num_timesteps": 200000000,
+    "num_envs": 8192,
+    "batch_size": 256,
+    "num_minibatches": 32,
+    "unroll_length": 20,
+    "num_updates_per_batch": 4,
+    "num_evals": 21,
+    "num_eval_envs": 128,
+    "episode_length": 1000,
+    "policy_hidden": [
+      512,
+      256,
+      128
+    ],
+    "value_hidden": [
+      512,
+      256,
+      128
+    ],
+    "curriculum_steps": 50000000
+  },
+  "task": {
+    "episode_length": 1000,
+    "action_scale": 0.25,
+    "vx": [
+      -0.5,
+      1.0
+    ],
+    "vy": [
+      -0.4,
+      0.4
+    ],
+    "wz": [
+      -1.0,
+      1.0
+    ],
+    "resample_s": 5.0,
+    "stand_prob": 0.1,
+    "tracking_sigma": 0.25,
+    "gait_hz": 1.5,
+    "swing_height": 0.08,
+    "air_time_target": 0.3,
+    "pose_joints": "hip_(roll|yaw)|ankle_roll",
+    "max_tilt_cos": 0.5,
+    "randomize": true,
+    "friction": [
+      0.4,
+      1.25
+    ],
+    "mass_scale": [
+      0.9,
+      1.1
+    ],
+    "payload_kg": [
+      -1.0,
+      3.0
+    ],
+    "joint_friction_scale": [
+      0.5,
+      2.0
+    ],
+    "armature_scale": [
+      1.0,
+      1.05
+    ],
+    "motor_strength": [
+      0.85,
+      1.15
+    ],
+    "max_delay_steps": 1,
+    "push_interval_s": [
+      5.0,
+      10.0
+    ],
+    "push_vel": 0.6,
+    "obs_noise": 1.0,
+    "only_positive_rewards": true,
+    "curriculum_steps_per_env": 6103,
+    "easy_vx": [
+      0.0,
+      0.5
+    ],
+    "easy_vy": [
+      -0.2,
+      0.2
+    ],
+    "easy_wz": [
+      -0.5,
+      0.5
+    ],
+    "rewards": {
+      "tracking_lin_vel": 1.5,
+      "tracking_ang_vel": 0.8,
+      "lin_vel_z": -2.0,
+      "ang_vel_xy": -0.05,
+      "orientation": -5.0,
+      "base_height": -10.0,
+      "torques": -2e-06,
+      "action_rate": -0.01,
+      "dof_pos_limits": -1.0,
+      "pose": -0.5,
+      "feet_slip": -0.25,
+      "feet_air_time": 2.0,
+      "gait_phase": 1.0,
+      "feet_clearance": -20.0,
+      "termination": -200.0,
+      "alive": 1.5
+    }
+  },
+  "impl": "jax",
+  "seed": 0,
+  "daedalus_commit": "2f3ad467b4cc111bd79698dc89d33a4ed3c3b02f",
+  "devices": [
+    "cuda:0"
+  ],
+  "started": "20261218-131225",
+  "policy_joints": [
+    "hip_yaw_left",
+    "hip_roll_left",
+    "hip_pitch_left",
+    "knee_left",
+    "ankle_pitch_left",
+    "ankle_roll_left",
+    "hip_yaw_right",
+    "hip_roll_right",
+    "hip_pitch_right",
+    "knee_right",
+    "ankle_pitch_right",
+    "ankle_roll_right"
+  ]
+}
