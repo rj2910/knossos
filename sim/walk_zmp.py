@@ -9,13 +9,13 @@ ankles and hips, and recovery steps. The model's own position actuators do the w
     uv run sim/walk_zmp.py search <scene.xml> <gains.json> [seconds]          # find the gains (starts from the file if it exists)
     uv run sim/walk_zmp.py film <scene.xml> <gains.json> <out> <step m> <step s> [push N, sideways]
 
-Masses are scaled to MASS kg (default 44.3: fasteners, wiring and covers included). Recovery steps: the divergent component of
+Masses are scaled to MASS kg (default 45.4: fasteners, wiring and covers included). Recovery steps: the divergent component of
 motion (CoM + velocity / omega) is compared with what the same gait does undisturbed; a difference moves the next footstep."""
 import json, math, os, sys, time
 import numpy as np, mujoco
 
 DT, g = .005, 9.81
-MASS = float(os.environ.get("MASS", "44.3")); CROUCH = float(os.environ.get("CROUCH", "26"))
+MASS = float(os.environ.get("MASS", "45.4")); CROUCH = float(os.environ.get("CROUCH", "26"))
 NAMES = ["ankle_com", "ankle_tilt", "ankle_rate", "hip_tilt", "hip_rate", "com_vel", "step", "arm_swing", "com_ff"]
 LO = np.array([0, 0, 0, 0, 0, 0, .0, 0, 0.]); HI = np.array([3., 1.5, .15, 1.5, .15, .35, 1.2, .6, .03])
 m = mujoco.MjModel.from_xml_path(sys.argv[2])
@@ -177,14 +177,22 @@ def rate(gain):
     return total, [float(a) for a in gain]
 
 
-def run1(a): return a[0], walk(G, PL[a[1]], full=True, **a[2])
+def pick(speed):
+    """One set of gains, or {"slow", "fast", "fast_from_mps"}: chosen by walking speed."""
+    d = GAINS["fast" if speed >= GAINS["fast_from_mps"] else "slow"] if "slow" in GAINS else GAINS
+    return np.array([d[k_] for k_ in NAMES])
+
+
+def run1(a): return a[0], walk(GP[a[1]], PL[a[1]], full=True, **a[2])
 
 
 if __name__ == "__main__":
     import multiprocessing as mp
     mode, gains = sys.argv[1], sys.argv[3]; ctx = mp.get_context("fork")
-    G = np.array(list(json.load(open(gains)).values())) if os.path.exists(gains) else None
+    GAINS = json.load(open(gains)) if os.path.exists(gains) else None
     if mode == "search":
+        assert not GAINS or "slow" not in GAINS, "search one set at a time, in a file of its own"
+        G = pick(0) if GAINS else None
         PLANS = [Plan(*map(float, a.split(':')), 13) for a in os.environ.get('GAITS', '.15:.6,.25:.5,.30:.45').split(',')]; T = time.time(); rng = np.random.default_rng(int(os.environ.get("SEED", "1")))
         with ctx.Pool(int(os.environ.get("JOBS", "7"))) as pool:
             seed = G if G is not None else np.array([1.47, .77, .071, 1.2, .015, .136, .5, .2, 0.])
@@ -195,7 +203,8 @@ if __name__ == "__main__":
                 pop = [np.clip(mu[rng.integers(len(mu))] + .5 * (mu[rng.integers(len(mu))] - mu[rng.integers(len(mu))]) + rng.normal(size=9) * .05 * (HI - LO), LO, HI) for _ in range(35)]
     elif mode == "test":
         SP = {"0.25 m/s": (.15, .6), "0.33": (.2, .6), "0.50": (.25, .5), "0.67": (.30, .45), "0.80": (.36, .45), "0.90": (.36, .40)}; PL = {n_: Plan(*a) for n_, a in SP.items()}
-        for p in PL.values(): p.nom[tuple(np.round(G, 9))] = walk(G, p, steps=False, record=True)
+        GP = {n_: pick(a[0] / a[1]) for n_, a in SP.items()}
+        for n_, p in PL.items(): p.nom[tuple(np.round(GP[n_], 9))] = walk(GP[n_], p, steps=False, record=True)
         jobs = [(("walk", s_, 0, ""), s_, {}) for s_ in SP]
         jobs += [(("push", s_, N, w_), s_, dict(push=(x * N, y * N), at=at)) for s_ in list(SP)[:4] for N in (100, 200, 300) for w_, x, y in (("fwd", 1, 0), ("back", -1, 0), ("left", 0, 1), ("right", 0, -1)) for at in (5.6, 8.15)]
         jobs += [(("grip 0.35", s_, 0, ""), s_, dict(grip=.35)) for s_ in list(SP)[:4]] + [(("motors 60 %", s_, 0, ""), s_, dict(strength=.6)) for s_ in list(SP)[:4]]
@@ -209,4 +218,4 @@ if __name__ == "__main__":
         for (kind, s_, N, w_), o in res:
             if kind == "walk" and s_ in ("0.50", "0.67"): print(s_, {j: tuple(round(x) for x in v) for j, v in o["torque"].items() if "left" in j})
     else:
-        o = walk(G, Plan(float(sys.argv[5]), float(sys.argv[6])), push=(0, float(sys.argv[7]) if len(sys.argv) > 7 else 0), film=sys.argv[4], full=True); print({a: b for a, b in o.items() if a not in ("dcm", "torque")})
+        o = walk(pick(float(sys.argv[5]) / float(sys.argv[6])), Plan(float(sys.argv[5]), float(sys.argv[6])), push=(0, float(sys.argv[7]) if len(sys.argv) > 7 else 0), film=sys.argv[4], full=True); print({a: b for a, b in o.items() if a not in ("dcm", "torque")})
