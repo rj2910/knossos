@@ -1,0 +1,24 @@
+{
+  "full-no-self-collision": {
+    "fell": false,
+    "seconds": 21.0,
+    "err_vx": 0.066,
+    "err_vy": 0.04,
+    "err_wz": 0.101,
+    "speed_moving": 0.533,
+    "distance_m": 9.35,
+    "peak_torque_of_limit": 1.0,
+    "new_self_contacts": []
+  },
+  "full-feet-only-contacts": {
+    "fell": false,
+    "seconds": 21.0,
+    "err_vx": 0.066,
+    "err_vy": 0.04,
+    "err_wz": 0.101,
+    "speed_moving": 0.533,
+    "distance_m": 9.35,
+    "peak_torque_of_limit": 1.0,
+    "new_self_contacts": []
+  }
+}
