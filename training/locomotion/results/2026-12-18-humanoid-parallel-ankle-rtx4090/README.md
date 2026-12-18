@@ -25,9 +25,9 @@ and the first with run 1's reward fix (non-negative shaped reward, `alive` 1.5, 
   `export_rollout.py` replays the policy on CPU and saves the poses; `sim/capabilities.py --walk <npz>` renders it
   in the showcase style and writes the motion JSON for "Replay in 3D". The CPU replay matched the GPU one (21 s,
   no fall, 9.3 m walked).
-- Trained weights (`policy_latest.params`, 1.6 MB), the rollout video and all checkpoints are on the Runpod network
-  volume `daedalus-walking-ckpt` (`piap2jylub`, EU-RO-1) and in `~/Documents/Daedalus-training-results/` on the
-  owner's Mac, not in git.
+- Trained weights (`policy_latest.params`, 1.6 MB) and the rollout video are in `~/Documents/Daedalus-training-results/`
+  on the owner's Mac, not in git. The Runpod volume with the intermediate snapshots and `ckpt/` was deleted on
+  2026-12-18, so this run can't be resumed; fine-tune from `policy_latest.params` instead.
 
 ## Next
 
