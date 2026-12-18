@@ -27,8 +27,9 @@ uv run train.py --preset gpu --out /workspace/runs
 | File | What it does |
 |---|---|
 | `robots/rp1.toml` | RP1: source repo and pinned commit, default pose, PD gains, foot geoms, which joints the policy drives |
+| `robots/humanoid_expressive_parallel_ankle.toml` | The Wave 4 humanoid (40.8 kg, parallel ankles as virtual pitch/roll joints): face, eye and finger joints frozen (`freeze_joints`), one box per sole (`foot_shape = "box"`, 2x faster than its 34 mesh hulls), leg gains ~2.3x RP1's. stand_test passes (5 s stand, 60 N push, peak 28 N m) and the smoke run completes |
 | `robots/daedalus_biped.toml` | Our biped: loads `sim/biped/biped.xml` (from the `sim/` workstream); stops with a clear message until it exists |
-| `robot.py` | Reads a robot TOML, fetches the MJCF, builds the training model (feet-only contacts, no meshes, motors on every hinge, standing pose on the floor) or the render model |
+| `robot.py` | Reads a robot TOML, fetches the MJCF, builds the training model (feet-only contacts, no meshes except the feet's, motors on every hinge, standing pose on the floor) or the render model. Options in `[model]`: `freeze_joints` (regex: lock unpowered joints rigid), `foot_shape = "box"` (one box per sole instead of mesh feet) |
 | `fetch_model.py` | Downloads the model and prints a summary |
 | `stand_test.py` | CPU check: feet flat, pose inside limits, stands 5 s, no torque saturation, survives a push |
 | `env.py` | The task: commands, observations, rewards, termination, domain randomisation (Brax `Env` on MJX) |

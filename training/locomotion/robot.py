@@ -135,6 +135,10 @@ def _lowest_point(m: mujoco.MjModel, d: mujoco.MjData, g: int) -> float:
         return z - abs(R[2, 2]) * s[1] - s[0]
     if t == mujoco.mjtGeom.mjGEOM_BOX:
         return z - np.abs(R[2]) @ s
+    if t == mujoco.mjtGeom.mjGEOM_MESH:  # exact: its lowest vertex (the bounding sphere is far too loose)
+        mid = m.geom_dataid[g]
+        v = m.mesh_vert[m.mesh_vertadr[mid]: m.mesh_vertadr[mid] + m.mesh_vertnum[mid]]
+        return float((v @ R.T)[:, 2].min() + z)
     return z - m.geom_rbound[g]
 
 
@@ -155,6 +159,54 @@ def build(cfg: dict, for_training: bool = True) -> Robot:
     for s in list(spec.sensors):  # we read state directly; sensor noise is ours
         spec.delete(s)
 
+    # Joints with no motor on the real robot (face, eyes, fingers): locked rigid for training, so they neither
+    # flop about nor cost simulation time. Equality couplings that name them go too.
+    freeze = mc.get("freeze_joints")
+    if freeze:
+        fre = re.compile(freeze)
+        gone = {j.name for j in spec.joints if fre.search(j.name or "")}
+        for e in list(spec.equalities):
+            if e.name1 in gone or e.name2 in gone:
+                spec.delete(e)
+        for j in list(spec.joints):
+            if j.name in gone:
+                spec.delete(j)
+        for k in list(spec.keys):  # sized for the old joints; the home pose is rebuilt below
+            spec.delete(k)
+
+    # Feet as one box per sole (optional): a detailed mesh foot (many convex pieces) is slow to collide in MJX.
+    # The box spans the lowest 3 mm of the foot's collision meshes, in the foot body's frame; flat ground only
+    # ever touches the sole.
+    if mc.get("foot_shape") == "box":
+        m0 = mujoco.MjSpec.from_file(str(mjcf)).compile()
+        for fb in mc["foot_bodies"]:
+            b = m0.body(fb).id
+            pts = []
+            for g in range(m0.ngeom):
+                if m0.geom_bodyid[g] != b or m0.geom_type[g] != mujoco.mjtGeom.mjGEOM_MESH or not foot_re.search(m0.geom(g).name or ""):
+                    continue
+                mid = m0.geom_dataid[g]
+                v = m0.mesh_vert[m0.mesh_vertadr[mid]: m0.mesh_vertadr[mid] + m0.mesh_vertnum[mid]]
+                R = np.zeros(9)
+                mujoco.mju_quat2Mat(R, m0.geom_quat[g])
+                pts.append(v @ R.reshape(3, 3).T + m0.geom_pos[g])
+            if not pts:
+                raise SystemExit(f"foot_shape = box: no foot mesh geoms on {fb}")
+            p = np.vstack(pts)
+            sole = p[p[:, 2] < p[:, 2].min() + 0.003]
+            lo, hi, z0 = sole[:, :2].min(0), sole[:, :2].max(0), p[:, 2].min()
+            body = spec.body(fb)
+            for g in list(body.geoms):
+                if foot_re.search(g.name or "") and g.type == mujoco.mjtGeom.mjGEOM_MESH:
+                    spec.delete(g)
+            box = body.add_geom()
+            box.name, box.type = f"{fb}_sole", mujoco.mjtGeom.mjGEOM_BOX
+            box.size = [(hi[0] - lo[0]) / 2, (hi[1] - lo[1]) / 2, 0.005]
+            box.pos = [(hi[0] + lo[0]) / 2, (hi[1] + lo[1]) / 2, z0 + 0.005]
+            box.density = 0  # mass stays in the body's <inertial>
+            box.group = 3  # not drawn in renders
+        foot_re = re.compile(r"_sole$")
+
     # Contacts: only feet touch the floor. Everything else is contact-free (fast in MJX;
     # falls are detected from root height and tilt instead).
     for g in list(spec.geoms):
@@ -165,11 +217,15 @@ def build(cfg: dict, for_training: bool = True) -> Robot:
             continue
         if foot_re.search(g.name or ""):
             g.contype, g.conaffinity, g.condim = 1, 0, 3
+        elif for_training and g.type == mujoco.mjtGeom.mjGEOM_MESH:
+            spec.delete(g)  # a mesh hull that never touches anything here: drop it (its body's mass is in <inertial>)
         else:
             g.contype, g.conaffinity = 0, 0
     if for_training:
+        used = {g.meshname for g in spec.geoms if g.type == mujoco.mjtGeom.mjGEOM_MESH}
         for mesh in list(spec.meshes):
-            spec.delete(mesh)
+            if mesh.name not in used:  # keep the meshes the feet collide with
+                spec.delete(mesh)
 
     # Floor.
     floor = spec.worldbody.add_geom()
