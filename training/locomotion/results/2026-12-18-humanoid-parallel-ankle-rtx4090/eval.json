@@ -1,0 +1,10 @@
+{
+  "fell": false,
+  "seconds": 20.98,
+  "script_seconds": 21.0,
+  "mean_abs_err_vx": 0.06976214051246643,
+  "mean_abs_err_vy": 0.03909624367952347,
+  "mean_abs_err_wz": 0.0767194926738739,
+  "mean_speed_when_moving": 0.5352505445480347,
+  "video": "rollout.mp4"
+}
