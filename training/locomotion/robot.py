@@ -207,6 +207,42 @@ def build(cfg: dict, for_training: bool = True) -> Robot:
             box.group = 3  # not drawn in renders
         foot_re = re.compile(r"_sole$")
 
+    # Leg-to-leg collisions (optional): one box per listed body (the bounding box of its collision meshes, in the
+    # body's frame), colliding only with the boxes of the other side's bodies, through explicit contact pairs.
+    # Without them a policy can learn a gait whose legs pass through each other.
+    leg_bodies = mc.get("leg_collision_bodies") or []
+    if leg_bodies:
+        m1 = mujoco.MjSpec.from_file(str(mjcf)).compile()
+        boxes = {}
+        for bn in leg_bodies:
+            b = m1.body(bn).id
+            pts = []
+            for g in range(m1.ngeom):
+                if m1.geom_bodyid[g] != b or m1.geom_type[g] != mujoco.mjtGeom.mjGEOM_MESH or not (m1.geom_contype[g] or m1.geom_conaffinity[g]):
+                    continue
+                mid = m1.geom_dataid[g]
+                v = m1.mesh_vert[m1.mesh_vertadr[mid]: m1.mesh_vertadr[mid] + m1.mesh_vertnum[mid]]
+                R = np.zeros(9)
+                mujoco.mju_quat2Mat(R, m1.geom_quat[g])
+                pts.append(v @ R.reshape(3, 3).T + m1.geom_pos[g])
+            if not pts:
+                raise SystemExit(f"leg_collision_bodies: {bn} has no collision meshes")
+            p = np.vstack(pts)
+            lo, hi = p.min(0), p.max(0)
+            g = spec.body(bn).add_geom()
+            g.name, g.type = f"{bn}_legbox", mujoco.mjtGeom.mjGEOM_BOX
+            g.size, g.pos = list((hi - lo) / 2), list((hi + lo) / 2)
+            g.contype = g.conaffinity = 0  # only the explicit pairs below
+            g.density, g.group = 0, 3
+            boxes[bn] = g.name
+        side = lambda n: "left" if n.endswith("_left") else "right" if n.endswith("_right") else None
+        for a in leg_bodies:
+            for b in leg_bodies:
+                if side(a) == "left" and side(b) == "right":
+                    pr = spec.add_pair()
+                    pr.geomname1, pr.geomname2 = boxes[a], boxes[b]
+                    pr.condim = 3
+
     # Contacts: only feet touch the floor. Everything else is contact-free (fast in MJX;
     # falls are detected from root height and tilt instead).
     for g in list(spec.geoms):
@@ -215,6 +251,8 @@ def build(cfg: dict, for_training: bool = True) -> Robot:
             if for_training:
                 spec.delete(g)
             continue
+        if (g.name or "").endswith("_legbox"):
+            continue  # leg-to-leg boxes: explicit pairs only
         if foot_re.search(g.name or ""):
             g.contype, g.conaffinity, g.condim = 1, 0, 3
         elif for_training and g.type == mujoco.mjtGeom.mjGEOM_MESH:

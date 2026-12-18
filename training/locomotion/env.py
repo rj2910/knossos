@@ -47,6 +47,7 @@ class RewardScales:
     feet_clearance: float = -20.0  # swing foot near the target height
     termination: float = -200.0
     alive: float = 1.5           # run 1 used 0.25: staying up earned too little
+    feet_distance: float = 0.0    # penalty (m) when the feet come closer sideways than feet_min_spacing; off by default
 
 
 @dataclass
@@ -65,6 +66,7 @@ class TaskConfig:
     air_time_target: float = 0.3
     pose_joints: str = "hip_(roll|yaw)|ankle_roll"
     max_tilt_cos: float = 0.5     # terminate if gravity_z in body frame is above -this
+    feet_min_spacing: float = 0.16  # m, sideways distance between the feet in the root frame (feet_distance reward)
     # Domain randomisation.
     randomize: bool = True
     friction: tuple = (0.4, 1.25)
@@ -379,6 +381,9 @@ class Joystick(Env):
         stance = jp.where(moving, stance, jp.ones(2, dtype=bool))
         swing_target = t.swing_height * jp.clip(jp.sin(2 * jp.pi * info["phase"]) * -1, 0, 1)
         feet_v = (data.xpos[self._feet, :2] - info["feet_xy"]) / self._dt
+        # Sideways spacing of the feet in the root frame (first foot body = left): a gait whose feet cross or
+        # overlap is only possible in a model without leg-to-leg contacts (run 2's sim-to-sim failure).
+        spacing = (self._rot(data).T @ (data.xpos[self._feet[0]] - data.xpos[self._feet[1]]))[1]
 
         return {
             "tracking_lin_vel": jp.exp(-jp.sum((cmd[:2] - v[:2]) ** 2) / t.tracking_sigma),
@@ -395,6 +400,7 @@ class Joystick(Env):
             "feet_air_time": jp.sum((info["air_time"] - t.air_time_target) * first_contact) * moving,
             "gait_phase": jp.mean((contact == stance).astype(jp.float32)),
             "feet_clearance": jp.sum(~stance * (foot_z - swing_target) ** 2) * moving,
+            "feet_distance": jp.clip(t.feet_min_spacing - spacing, 0.0),
         }
 
 

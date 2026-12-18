@@ -18,6 +18,8 @@ root_body = "pelvis"
 foot_bodies = ["foot_left", "foot_right"]
 foot_geoms = "^foot_(left|right)_c\\d+$"  # the foot's collision hulls (visual meshes are dropped first)
 foot_shape = "box"                        # ...replaced by one box per sole: 34 mesh hulls are slow in MJX
+# Run 3: the legs collide with each other (run 2's policy crossed its feet, possible only without these contacts).
+leg_collision_bodies = ["foot_left", "foot_right", "link_shank_left", "link_shank_right"]
 timestep = 0.005
 ctrl_dt = 0.02
 fall_height = 0.45                        # pelvis is at 0.71 m standing
@@ -92,3 +94,9 @@ match = "^(wrist|neck)"
 kp = 8.0
 kd = 0.2
 effort = 4.9
+
+# Run 3: keep the feet at least 16 cm apart sideways (run 2's gait brought them to 3.4 cm; feet are 13 cm wide).
+[task]
+feet_min_spacing = 0.16
+[task.rewards]
+feet_distance = -50.0
