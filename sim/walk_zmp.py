@@ -185,7 +185,7 @@ if __name__ == "__main__":
     mode, gains = sys.argv[1], sys.argv[3]; ctx = mp.get_context("fork")
     G = np.array(list(json.load(open(gains)).values())) if os.path.exists(gains) else None
     if mode == "search":
-        PLANS = [Plan(.15, .6, 12), Plan(.25, .5, 14), Plan(.30, .45, 14)]; T = time.time(); rng = np.random.default_rng(int(os.environ.get("SEED", "1")))
+        PLANS = [Plan(*map(float, a.split(':')), 13) for a in os.environ.get('GAITS', '.15:.6,.25:.5,.30:.45').split(',')]; T = time.time(); rng = np.random.default_rng(int(os.environ.get("SEED", "1")))
         with ctx.Pool(int(os.environ.get("JOBS", "7"))) as pool:
             seed = G if G is not None else np.array([1.47, .77, .071, 1.2, .015, .136, .5, .2, 0.])
             pop = [seed] + [np.clip(seed + rng.normal(size=9) * .18 * (HI - LO), LO, HI) for _ in range(41)]; best = []; gen = 0
