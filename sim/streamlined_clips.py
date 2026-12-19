@@ -4,11 +4,12 @@
 # ///
 """Videos and 3D motions of humanoid_streamlined for the portal, in the same format as sim/capabilities.py.
 
-    uv run sim/streamlined_clips.py [--only walk squat] [--no-video]
+    uv run sim/streamlined_clips.py [--only walk squat] [--no-video] [--jobs 4]
 
 Reuses that script's keyframes, solver and export. Added here: the waist and wrist joints this robot has, the walk of
-sim/walk_zmp.py, and two falls. Only clips that pass the checks are written; a fall is shown as a fall, on purpose."""
-import argparse, json, math, sys, tempfile
+sim/walk_zmp.py, two falls, the full weight (the model's own parts leave out fasteners, wiring and covers), and the covers, which are
+drawn from the website's finished model and have no part in the physics. Only clips that pass the checks are written; a fall is shown as a fall, on purpose."""
+import argparse, copy, json, math, os, struct, subprocess, sys, tempfile
 from pathlib import Path
 import numpy as np, mujoco
 
@@ -16,8 +17,67 @@ HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
 import capabilities as C  # noqa: E402
 
 ID = "humanoid_streamlined"
+SPEC = json.loads((C.ROOT / "spec/examples" / f"{ID}.robot.json").read_text())
+MASS = float(os.environ.setdefault("MASS", str(SPEC["estimates"]["total_mass_kg"])))      # read by walk_zmp.py and fall_test.py too
+WALK = (.25, .50)                                         # step m, step s
 Key, arm, hand, hold = C.Key, C.arm, C.hand, C.hold
 BENT = {**C.arm("left", roll=2, elbow=-30), **C.arm("right", roll=2, elbow=-30)}      # keeps the hands clear of the thighs
+
+
+def weigh(m):
+    """Scale every mass to MASS kg in all, as walk_zmp.py and fall_test.py do."""
+    f = MASS / m.body_subtreemass[0]; m.body_mass[:] *= f; m.body_inertia[:] *= f; mujoco.mj_setConst(m, mujoco.MjData(m)); return m
+
+
+class Robot(C.Robot):
+    def _styled(self, scene): return weigh(super()._styled(scene))
+
+
+def dressed(rob):
+    """`rob` with the covers on, for drawing only: shapes and colours from the website's finished model."""
+    fin = json.loads((C.ROOT / "portal/src/data/humanoid_streamlined_finished.json").read_text())
+    b = (C.ROOT / "portal/public/models" / f"{ID}_finished.glb").read_bytes(); n = struct.unpack("<I", b[12:16])[0]
+    g, blob = json.loads(b[20:20 + n]), b[28 + n:]
+
+    def acc(i):
+        a = g["accessors"][i]; v = g["bufferViews"][a["bufferView"]]; t = {5126: "<f4", 5125: "<u4", 5123: "<u2", 5121: "u1"}[a["componentType"]]
+        k = {"SCALAR": 1, "VEC3": 3}[a["type"]]; assert v.get("byteStride", k * np.dtype(t).itemsize) == k * np.dtype(t).itemsize
+        return np.frombuffer(blob, t, a["count"] * k, v.get("byteOffset", 0) + a.get("byteOffset", 0)).reshape(-1, k)
+    parts, mat = {}, {}
+    for nd in g["nodes"]:
+        assert "children" in nd or not {"translation", "rotation", "scale"} & set(nd), nd
+        if "mesh" in nd: mat[nd["name"]] = np.array(nd.get("matrix", np.eye(4).ravel())).reshape(4, 4).T; parts[nd["name"]] = g["meshes"][nd["mesh"]]["primitives"]
+    rgba = lambda pr: g["materials"][pr["material"]].get("pbrMetallicRoughness", {}).get("baseColorFactor", [.8, .8, .8, 1])
+    verts = lambda nm: np.vstack([acc(pr["attributes"]["POSITION"]) for pr in parts[nm]]) @ mat[nm][:3, :3].T / 1000 + mat[nm][:3, 3] / 1000
+    m = rob.m; d = mujoco.MjData(m); d.qpos[:] = m.qpos0; mujoco.mj_forward(m, d)
+
+    def seen(nm):      # a simulated part's corner points as built, in the world
+        i = m.geom(nm + "_visual").id; k = m.geom_dataid[i]; v = m.mesh_vert[m.mesh_vertadr[k]:m.mesh_vertadr[k] + m.mesh_vertnum[k]] @ d.geom_xmat[i].reshape(3, 3).T + d.geom_xpos[i]
+        return np.array([v.min(0), v.max(0)])
+    span = lambda v: np.array([v.min(0), v.max(0)])
+    off = (seen("pelvis") - span(verts("pelvis"))).mean(0)
+    parent = {j["child"]: j["parent"] for j in fin["joints"] if j["type"] == "fixed"}
+    sp = mujoco.MjSpec.from_file(str(HERE / ID / "scene.xml")); sp.meshdir = str((HERE / ID / (sp.meshdir or "")).resolve()); look = {}
+    with tempfile.TemporaryDirectory() as t:
+        for c in fin["covers"]:
+            err = np.abs(span(verts(parent[c]) + off) - seen(parent[c])).max(); assert err < .002, (c, parent[c], err)      # same robot, same place
+            body = m.geom_bodyid[m.geom(parent[c] + "_visual").id]; R, x = d.xmat[body].reshape(3, 3), d.xpos[body]
+            for i, pr in enumerate(parts[c]):
+                M = mat[c]; v = (acc(pr["attributes"]["POSITION"]) @ M[:3, :3].T / 1000 + M[:3, 3] / 1000 + off - x) @ R; nrm = acc(pr["attributes"]["NORMAL"]) @ M[:3, :3].T @ R; f = acc(pr["indices"]).reshape(-1, 3) + 1
+                nm = f"{c}_{i}"; p = Path(t) / f"{nm}.obj"
+                p.write_text("".join("v %.6f %.6f %.6f\n" % tuple(q) for q in v) + "".join("vn %.4f %.4f %.4f\n" % tuple(q) for q in nrm) + "".join("f %d//%d %d//%d %d//%d\n" % (a, a, b_, b_, c_, c_) for a, b_, c_ in f))
+                sp.add_mesh(name=nm, file=str(p), inertia=mujoco.mjtMeshInertia.mjMESH_INERTIA_SHELL)
+                sp.body(m.body(body).name).add_geom(name=nm, type=mujoco.mjtGeom.mjGEOM_MESH, meshname=nm, contype=0, conaffinity=0, group=2, mass=0)
+                look[nm] = rgba(pr)
+        sp.compile(); x = Path(t) / "dressed.xml"; x.write_text(sp.to_xml()); dm = C.Robot._styled(rob, x)
+    assert (dm.nq, dm.nv) == (m.nq, m.nv)
+    for i in range(dm.ngeom):
+        nm = dm.geom(i).name
+        if nm in look: dm.geom_rgba[i] = look[nm]
+        elif nm.endswith("_visual"): dm.geom_rgba[i] = [0, 0, 0, 0] if nm[:-7] in fin["hidden"] else rgba(parts[nm[:-7]][0])
+    dm.geom_rgba[1:, :3] = np.maximum(dm.geom_rgba[1:, :3], [.17, .18, .20])      # black parts stay visible in the dark studio
+    dm.vis.headlight.diffuse[:] = .7
+    out = copy.copy(rob); out.m = dm; return out
 
 
 def capabilities():
@@ -58,8 +118,8 @@ def walk_frames():
     sys.argv = ["walk_zmp.py", "film", str(HERE / ID / "scene.xml"), ""]; mujoco.Renderer = Grab
     try:
         import walk_zmp as W
-        gain = np.array(list(json.loads((HERE / "walk_zmp_streamlined.json").read_text()).values()))
-        with tempfile.TemporaryDirectory() as t: o = W.walk(gain, W.Plan(.2, .6, 14), film=t + "/x", full=True)
+        W.GAINS = json.loads((HERE / "walk_zmp_streamlined.json").read_text()); gain = W.pick(WALK[0] / WALK[1])
+        with tempfile.TemporaryDirectory() as t: o = W.walk(gain, W.Plan(*WALK, 14), film=t + "/x", full=True)
     finally: mujoco.Renderer, sys.argv = real, argv
     return resample(qs, 1 / (8 * W.DT)), {"fell": o["fell"] is not None, "ok": o["fell"] is None, "distance_m": round(float(o["travel"]), 2), "max_body_tilt_deg": round(float(o["tilt"]), 1)}
 
@@ -76,7 +136,7 @@ def resample(qs, fps):
 def fall_frames(rob, direction):
     """Motors off, tipped at 0.5 m/s: the same set-up as sim/fall_test.py with the soft contact."""
     import fall_test as F
-    m = mujoco.MjModel.from_xml_path(str(HERE / ID / "scene.xml")); m.opt.timestep = 5e-4
+    m = mujoco.MjModel.from_xml_path(str(HERE / ID / "scene.xml")); weigh(m); m.opt.timestep = 5e-4
     d = mujoco.MjData(m); mujoco.mj_resetDataKeyframe(m, d, 0)
     for s in ("left", "right"): d.qpos[m.joint(f"elbow_{s}").qposadr[0]] = math.radians(-30)
     m.actuator_gainprm[:] = 0; m.actuator_biasprm[:] = 0
@@ -89,16 +149,23 @@ def fall_frames(rob, direction):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--only", nargs="*"); ap.add_argument("--no-video", action="store_true"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--only", nargs="*"); ap.add_argument("--no-video", action="store_true"); ap.add_argument("--jobs", type=int, default=1); ap.add_argument("--part"); a = ap.parse_args()
     out = C.ROOT / "portal/public/capabilities" / ID; out.mkdir(parents=True, exist_ok=True)
-    rob = C.Robot(ID); mp = out / "manifest.json"
+    rob = Robot(ID); show = None; mp = out / "manifest.json"
     by = {c["id"]: c for c in json.loads(mp.read_text())["capabilities"]} if mp.exists() else {}
     caps = capabilities(); order = ["walk", "squat", "waist", "wrists", "arm_range", "wave", "point", "reach_low", "reach_forward", "bow", "look_around", "nod_shake", "one_leg", "step_in_place", "ankle_sway", "fall_forward", "fall_side"]
-    for n in a.only or order:
+    todo, new = a.only or order, {}
+    if a.jobs > 1:                                        # share the clips out; this process writes the one manifest
+        with tempfile.TemporaryDirectory() as t:
+            ps = [subprocess.Popen([sys.executable, __file__, "--only", *todo[i::a.jobs], "--part", f"{t}/{i}.json", *(["--no-video"] if a.no_video else [])]) for i in range(min(a.jobs, len(todo)))]
+            assert not any([p.wait() for p in ps]), "a recording process failed"
+            for i in range(len(ps)): new |= json.loads(Path(f"{t}/{i}.json").read_text())
+        todo = []
+    for n in todo:
         facts = None; follow = False
         if n == "walk":
             frames, h = walk_frames(); follow = True
-            cap = C.Capability("walk", "Walking", "Locomotion", "Walks at 0.33 m/s. The steps are planned ahead and corrected by balance feedback; nothing here is learned yet. Faster than about 0.4 m/s it still falls.", [Key(0), Key(len(frames) / C.FPS)], "full", 40, True)
+            cap = C.Capability("walk", "Walking", "Locomotion", "Walks at 0.5 m/s. The steps are planned ahead and corrected by balance feedback; nothing here is learned yet. It holds up to about 0.67 m/s and falls at 0.8.", [Key(0), Key(len(frames) / C.FPS)], "full", 40, True)
             facts = [f"walked {h['distance_m']} m without falling", f"body tilt up to {h['max_body_tilt_deg']}°", "limited to each motor's peak torque"]
         elif n.startswith("fall_"):
             frames, h = fall_frames(rob, {"forward": "forward", "side": "left"}[n[5:]]), {"fell": True, "ok": True}
@@ -107,12 +174,14 @@ def main():
         else:
             cap = caps[n]; r = C.run(rob, cap); frames, h = r["frames"], r["health"]
         print(f"{n:15} {'OK  ' if h['ok'] else 'FAIL'} {json.dumps(h)}", flush=True)
-        if not h["ok"]: by.pop(n, None); continue
+        if not h["ok"]: new[n] = None; continue
         (out / f"{n}.motion.json").write_text(json.dumps(C.motion_json(rob, cap, frames), separators=(",", ":")))
-        if not a.no_video: C.render(rob, cap, frames, out)
-        by[n] = {"id": n, "title": cap.title, "category": cap.category, "description": cap.blurb, "duration_s": round(cap.keys[-1].t, 1),
+        if not a.no_video: show = show or dressed(rob); C.render(show, cap, frames, out)
+        new[n] = {"id": n, "title": cap.title, "category": cap.category, "description": cap.blurb, "duration_s": round(cap.keys[-1].t, 1),
                  "video": {"mp4": f"{n}.mp4", "webm": f"{n}.webm", "poster": f"{n}.jpg"}, "motion": f"{n}.motion.json",
                  "simulation": {"engine": f"MuJoCo {mujoco.__version__}", "physics": True, "kinematic_joints": None if facts else "fingers", "checks": h} | ({"facts": facts} if facts else {})}
+    if a.part: Path(a.part).write_text(json.dumps(new)); return
+    by = {k: v for k, v in (by | new).items() if v}
     man = {"robot": ID, "generated_by": "sim/streamlined_clips.py", "specs": C.specs(rob), "capabilities": [by[n] for n in order if n in by], "planned": ["Faster walking, turning and uneven ground"]}
     mp.write_text(json.dumps(man, indent=1)); print("wrote", out)
 
