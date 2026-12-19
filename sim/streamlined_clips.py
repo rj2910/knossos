@@ -165,7 +165,7 @@ def main():
         facts = None; follow = False
         if n == "walk":
             frames, h = walk_frames(); follow = True
-            cap = C.Capability("walk", "Walking", "Locomotion", "Walks at 0.5 m/s. The steps are planned ahead and corrected by balance feedback; nothing here is learned yet. It holds up to about 0.67 m/s and falls at 0.8.", [Key(0), Key(len(frames) / C.FPS)], "full", 40, True)
+            cap = C.Capability("walk", "Walking", "Locomotion", "Walks at 0.5 m/s. The steps are planned ahead and corrected by balance feedback; nothing here is learned yet. It falls at 0.67 m/s and above.", [Key(0), Key(len(frames) / C.FPS)], "full", 40, True)
             facts = [f"walked {h['distance_m']} m without falling", f"body tilt up to {h['max_body_tilt_deg']}°", "limited to each motor's peak torque"]
         elif n.startswith("fall_"):
             frames, h = fall_frames(rob, {"forward": "forward", "side": "left"}[n[5:]]), {"fell": True, "ok": True}
