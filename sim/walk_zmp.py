@@ -178,8 +178,9 @@ def rate(gain):
 
 
 def pick(speed):
-    """One set of gains, or {"slow", "fast", "fast_from_mps"}: chosen by walking speed."""
-    d = GAINS["fast" if speed >= GAINS["fast_from_mps"] else "slow"] if "slow" in GAINS else GAINS
+    """One set of gains, or {"slow", "fast", "fast_from_mps"} and optionally {"mid", "mid_from_mps"}: chosen by walking speed."""
+    k_ = "fast" if speed >= GAINS.get("fast_from_mps", 9) else "mid" if speed >= GAINS.get("mid_from_mps", 9) else "slow"
+    d = GAINS[k_] if "slow" in GAINS else GAINS
     return np.array([d[k_] for k_ in NAMES])
 
 

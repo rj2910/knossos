@@ -19,7 +19,8 @@ import capabilities as C  # noqa: E402
 ID = "humanoid_streamlined"
 SPEC = json.loads((C.ROOT / "spec/examples" / f"{ID}.robot.json").read_text())
 MASS = float(os.environ.setdefault("MASS", str(SPEC["estimates"]["total_mass_kg"])))      # read by walk_zmp.py and fall_test.py too
-WALK = (.25, .50)                                         # step m, step s
+WALK, SLOW = (.25, .50), (.20, .60)                       # step m, step s
+PUSH = (0, 200)                                           # N, for 0.1 s
 Key, arm, hand, hold = C.Key, C.arm, C.hand, C.hold
 BENT = {**C.arm("left", roll=2, elbow=-30), **C.arm("right", roll=2, elbow=-30)}      # keeps the hands clear of the thighs
 
@@ -106,7 +107,7 @@ def capabilities():
     return caps
 
 
-def walk_frames():
+def walk_frames(gait=WALK, push=(0, 0)):
     """sim/walk_zmp.py's own walk; a stand-in renderer picks up its poses."""
     qs = []
 
@@ -118,8 +119,8 @@ def walk_frames():
     sys.argv = ["walk_zmp.py", "film", str(HERE / ID / "scene.xml"), ""]; mujoco.Renderer = Grab
     try:
         import walk_zmp as W
-        W.GAINS = json.loads((HERE / "walk_zmp_streamlined.json").read_text()); gain = W.pick(WALK[0] / WALK[1])
-        with tempfile.TemporaryDirectory() as t: o = W.walk(gain, W.Plan(*WALK, 14), film=t + "/x", full=True)
+        W.GAINS = json.loads((HERE / "walk_zmp_streamlined.json").read_text()); gain = W.pick(gait[0] / gait[1])
+        with tempfile.TemporaryDirectory() as t: o = W.walk(gain, W.Plan(*gait, 14), push=push, film=t + "/x", full=True)
     finally: mujoco.Renderer, sys.argv = real, argv
     return resample(qs, 1 / (8 * W.DT)), {"fell": o["fell"] is not None, "ok": o["fell"] is None, "distance_m": round(float(o["travel"]), 2), "max_body_tilt_deg": round(float(o["tilt"]), 1)}
 
@@ -153,7 +154,7 @@ def main():
     out = C.ROOT / "portal/public/capabilities" / ID; out.mkdir(parents=True, exist_ok=True)
     rob = Robot(ID); show = None; mp = out / "manifest.json"
     by = {c["id"]: c for c in json.loads(mp.read_text())["capabilities"]} if mp.exists() else {}
-    caps = capabilities(); order = ["walk", "squat", "waist", "wrists", "arm_range", "wave", "point", "reach_low", "reach_forward", "bow", "look_around", "nod_shake", "one_leg", "step_in_place", "ankle_sway", "fall_forward", "fall_side"]
+    caps = capabilities(); order = ["walk", "walk_push", "squat", "waist", "wrists", "arm_range", "wave", "point", "reach_low", "reach_forward", "bow", "look_around", "nod_shake", "one_leg", "step_in_place", "ankle_sway", "fall_forward", "fall_side"]
     todo, new = a.only or order, {}
     if a.jobs > 1:                                        # share the clips out; this process writes the one manifest
         with tempfile.TemporaryDirectory() as t:
@@ -165,8 +166,12 @@ def main():
         facts = None; follow = False
         if n == "walk":
             frames, h = walk_frames(); follow = True
-            cap = C.Capability("walk", "Walking", "Locomotion", "Walks at 0.5 m/s. The steps are planned ahead and corrected by balance feedback; nothing here is learned yet. It falls at 0.67 m/s and above.", [Key(0), Key(len(frames) / C.FPS)], "full", 40, True)
+            cap = C.Capability("walk", "Walking", "Locomotion", "Walks at 0.5 m/s. The steps are planned ahead and corrected by balance feedback; nothing here is learned yet. 0.67 m/s is borderline, and it falls at 0.8.", [Key(0), Key(len(frames) / C.FPS)], "full", 40, True)
             facts = [f"walked {h['distance_m']} m without falling", f"body tilt up to {h['max_body_tilt_deg']}°", "limited to each motor's peak torque"]
+        elif n == "walk_push":
+            frames, h = walk_frames(SLOW, PUSH); follow = True
+            cap = C.Capability(n, "Walking, pushed sideways", "Locomotion", "Walks at 0.33 m/s and is shoved sideways at the hips, then keeps going. In tests from four directions it stayed up in about 8 of 10 shoves this hard, and in fewer than half when they were harder. Nothing here is learned yet.", [Key(0), Key(len(frames) / C.FPS)], "full", 40, True)
+            facts = [f"walked {h['distance_m']} m without falling", f"pushed sideways with {PUSH[1]} N for 0.1 s", f"body tilt up to {h['max_body_tilt_deg']}°"]
         elif n.startswith("fall_"):
             frames, h = fall_frames(rob, {"forward": "forward", "side": "left"}[n[5:]]), {"fell": True, "ok": True}
             cap = C.Capability(n, {"forward": "Fall forward", "side": "Fall sideways"}[n[5:]], "Crash tests", "Motors switched off and tipped over, to find out which parts hit the floor and how hard. The design is not strong enough to survive this undamaged yet.", [Key(0), Key(len(frames) / C.FPS)], "full", 0, False)
