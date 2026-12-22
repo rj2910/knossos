@@ -8,7 +8,8 @@ motors.py, and the pitch-moment measure in walk_checks.py, once merged) come ove
     python3 tools/sync_from_daedalus.py /path/to/Daedalus [REV]      # REV defaults to the deploy branch
     git diff --stat                                                  # review, then commit
 
-Files under the synced folders that no longer exist upstream are removed. Weight files are refused.
+Files under the synced folders that no longer exist upstream are removed. Weight files are refused. Files in SKIP
+(deploy_parity.py: it needs the deploy/ runtime, which is theseus's) are never copied.
 """
 from __future__ import annotations
 
@@ -30,6 +31,9 @@ FILES = [
 # Files under FOLDERS that knossos adds itself, kept when Daedalus doesn't have them. export_policy.py is Daedalus
 # PR #11's (claude/k1-followups, not merged into the deploy branch): once it merges, the sync takes Daedalus's copy.
 KNOSSOS_OWN = {"training/locomotion/export_policy.py", "training/locomotion/export_sim2real.py"}
+# Daedalus files under FOLDERS that the sync never copies. deploy_parity.py (PR #11, PR #28) imports Daedalus's
+# deploy/ runtime, which is theseus's and not in knossos, so it can't run here; the parity check belongs in theseus.
+SKIP = {"training/locomotion/deploy_parity.py"}
 FORBIDDEN = (".params", ".onnx", ".npz", ".mp4", ".webm", ".pt", ".pth", ".ckpt", ".safetensors")
 
 
@@ -44,7 +48,9 @@ def main() -> None:
     rev = sys.argv[2] if len(sys.argv) > 2 else DEFAULT_REV
     commit = git(repo, "rev-parse", f"{rev}^{{commit}}").decode().strip()
 
-    upstream = git(repo, "ls-tree", "-r", "--name-only", commit, "--", *FOLDERS, *FILES).decode().split()
+    listed = git(repo, "ls-tree", "-r", "--name-only", commit, "--", *FOLDERS, *FILES).decode().split()
+    skipped = sorted(set(listed) & SKIP)
+    upstream = [p for p in listed if p not in SKIP]
     bad = [p for p in upstream if p.lower().endswith(FORBIDDEN) or "/ckpt/" in p or "/runs/" in p]
     if bad:
         raise SystemExit("refusing to copy weight or checkpoint files:\n  " + "\n  ".join(bad))
@@ -75,9 +81,11 @@ def main() -> None:
         "files": len(upstream),
         "rewrites": [],
         "knossos_own": sorted(KNOSSOS_OWN - set(upstream)),
+        "skipped": sorted(SKIP),
     })
     PROVENANCE.write_text(json.dumps(prov, indent=2) + "\n")
-    print(f"synced {len(upstream)} files from Daedalus {commit[:10]}; removed {len(removed)}.")
+    print(f"synced {len(upstream)} files from Daedalus {commit[:10]}; removed {len(removed)}; "
+          f"skipped {len(skipped)}{': ' + ', '.join(skipped) if skipped else ''}.")
     print("Also check inputs.lock.json: bump its commit if the robot model or motor catalog changed.")
 
 

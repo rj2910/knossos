@@ -134,6 +134,10 @@ Pending upstream: PR #18 adds `--ankle-crank-cap` to `train.py` and `motors.py` 
 records the commit. The sync keeps it and `export_sim2real.py` while Daedalus's deploy branch doesn't have them, and
 takes Daedalus's copy of `export_policy.py` once PR #11 merges.
 
+The sync never copies `training/locomotion/deploy_parity.py` (PR #11, and Daedalus PR #28). It checks the deploy
+runtime against training, so it imports Daedalus's `deploy/`, which is now theseus's and isn't in knossos. That
+check belongs in theseus, run against a knossos export.
+
 ## Licence
 
 MIT, like Daedalus. RP1's model is GPL-3.0 and is never committed. MuJoCo, MJX, JAX and Brax are Apache-2.0.
