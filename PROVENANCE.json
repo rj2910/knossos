@@ -1,12 +1,12 @@
 {
   "source_repo": "https://github.com/rj2910/Daedalus",
-  "source_branch": "claude/streamlined-strength-pages-256158",
-  "source_commit": "d4f0a6b502287b4bc182e3d27fffa847a79862d9",
-  "source_commit_date": "2026-12-22T00:23:16-05:00",
+  "source_branch": "main",
+  "source_commit": "f5e5b5f1420f061a8e6542ff6821ee4ef6a6c231",
+  "source_commit_date": "2026-12-22T11:46:38-05:00",
   "last_commit_touching_knossos_paths": {
-    "sha": "21693f57ed2302e91b94c75b1819cd544452804b",
+    "sha": "f5e5b5f1420f061a8e6542ff6821ee4ef6a6c231",
     "date": "2026-12-22",
-    "subject": "S2 results: K1 walk with real motor limits on the streamlined humanoid"
+    "subject": "Motor peaks from MyActuator's parameter sheets; all six robots rebuilt (#33)"
   },
   "synced_on": "2026-12-22",
   "paths": [

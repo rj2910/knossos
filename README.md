@@ -84,9 +84,10 @@ Known: the position limits come from the MJCF's 6-digit joint ranges, so `sim2re
 (31 warnings on `humanoid_streamlined`), and `--strict` fails. The fix belongs in icarus's MJCF writer, not here.
 `tools/check_export.py` runs `minos.contract.load` on the export (what the runtime will run) and minos's
 `spec/sim2real.py` with the robot spec and motor catalog. That includes the MIT gains rule: kp <= 500, kd <= 5,
-t_ff +-24 N m. Today's robot file (from Daedalus d4f0a6b) still has kp 800 / kd 12, so the gains rule fails, as
-expected. The script reports those errors but allows them until knossos syncs Daedalus PR #24's MIT-range gains
-(S3); after that, CI should pass `--strict-gains`. CI exports the K1 smoke policy and runs this check on every push. The exported files go under `runs/`, which is
+t_ff +-24 N m. CI runs it with `--strict-gains`, so a gains-rule error fails the build. Since the sync from Daedalus
+f5e5b5f, the direct-drive joints pass (kp 500 / kd 5). The ankles' virtual pitch and roll joints still fail
+(kp 600 / kd 7.5 and kd 5.5): minos v0.3.0 checks them in joint space, while the robot file caps them at the two
+crank motors (worst crank kp 390 / kd 4.83). That's open between minos and Daedalus. CI exports the K1 smoke policy and runs this check on every push. The exported files go under `runs/`, which is
 git-ignored: **policies never go into git.**
 
 ## A GPU run, and what it costs

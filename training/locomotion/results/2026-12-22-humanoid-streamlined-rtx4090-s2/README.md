@@ -13,7 +13,7 @@ S2 is run S2 of `docs/plans/STREAMLINED_WALKING_POLICY_PLAN.md`:
 
 **Not as planned:** the plan's S2 fine-tunes from S1. That isn't possible: `walk_k1` observes 5 frames of
 history, so the policy's input is 5 times larger than S1's and S1's weights don't fit it. S2 trained from scratch
-instead. There is also no ankle crank cap in training yet; PR #18 adds one (`--ankle-crank-cap`), not merged.
+instead. There is also no ankle crank cap in training yet; PR #18 adds one (`--ankle-crank-cap-nm`), not merged.
 
 | | |
 |---|---|
@@ -99,7 +99,7 @@ no case past what S2 trained on, so a harder push test is needed to find its lim
 - Peak ankle pitch moment: 97.8 N m left, 102.8 N m right. PR #18 argues that this moment, not "both cranks over the
   cap", is what loads the shin; by its measure (0.9x at 210 N m, both cranks stalled) the shin is at about 1.8x here (S1: about 1.6x on the right, at 116 N m).
 
-The cap is still not met with margin. PR #18's `--ankle-crank-cap 0.5` in training is the next thing to try.
+The cap is still not met with margin. PR #18's `--ankle-crank-cap-nm 52.5` in training is the next thing to try.
 
 ## Not checked in this run
 
@@ -116,7 +116,7 @@ checked against SHA-256 sums taken on the pod: 292 of 292 files match). The pod 
 
 ## Next
 
-- **S3** (the plan's retries), only on the owner's yes: S2's recipe plus `--ankle-crank-cap 0.5` (PR #18), to bring
+- **S3** (the plan's retries), only on the owner's yes: S2's recipe plus `--ankle-crank-cap-nm 52.5` (PR #18), to bring
   the crank spikes under the cap, and a look at why the final eval holds at 984. Plan price ~$0.89-1.78.
 - A top-speed sweep and a harder push test on S2, both on the Mac at no cost.
 - Export S2 for the site as a learned walk beside the planned walk (`export_rollout.py`).

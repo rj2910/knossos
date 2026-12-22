@@ -100,7 +100,7 @@ def capture(run: Path, full: bool = False, video: bool = True, drop_m: float = 0
     else:
         m = build(cfg).model
         m.actuator_ctrlrange[:] *= task.effort_scale
-    motors_real = MotorLimits(robot, task.bus_voltage, task.torque_margin) if task.motor_limits else None
+    motors_real = MotorLimits(robot, task.bus_voltage, task.torque_margin, task.ankle_crank_cap_nm) if task.motor_limits else None
     if motors_real is not None and not full:
         m.actuator_ctrlrange[motors_real.legs] = [-1e4, 1e4]
     if mass_kg:                                             # the sim leaves out the spec's fasteners, bearings and wiring

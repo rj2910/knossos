@@ -12,10 +12,8 @@
 1. minos.contract.load(export): what the robot's runtime will run (contract against policy.onnx: sizes, sha256,
    graph). Any problem fails.
 2. minos spec/sim2real.py on sim2real.yaml with the robot spec and the motor catalog: the schema, the spec
-   cross-check, and the MIT gains rule (kp <= 500, kd <= 5, t_ff +-24 N m, p_des, v_des). Any problem fails, except:
-   the gains rule's errors are reported but allowed unless --strict-gains. knossos's robot file is from Daedalus
-   d4f0a6b, before PR #24 brought the training gains inside the MIT ranges (kp 800 / kd 12 here), so they fail the rule
-   until the next sync and retrain (S3). Drop the allowance then: the CI step should pass --strict-gains.
+   cross-check, and the MIT gains rule (kp <= 500, kd <= 5, t_ff +-24 N m, p_des, v_des). Any problem fails; the
+   gains rule's errors fail only with --strict-gains, which CI passes. Without it they are reported and allowed.
 """
 from __future__ import annotations
 

@@ -4,7 +4,6 @@
 #   uv run train.py --preset gpu --robot robots/daedalus_biped.toml
 # Until sim/biped/biped.xml exists, every script stops with a message saying so.
 # Joint names follow docs/architecture.md: <joint>_<side>, e.g. hip_pitch_left.
-# TODO(when the MJCF lands): check body/foot names, default-pose signs and gains with stand_test.py.
 
 name = "daedalus_biped"
 
@@ -35,17 +34,17 @@ ankle_pitch_right = -0.25
 
 # Torque limits = catalog peak torque (actuators/catalog.json) of the actuator each joint uses.
 [[pd]]
-match = "^(hip_pitch|knee)"              # myactuator-x12-320, peak 320 N m
+match = "^(hip_pitch|knee)"              # myactuator-x10-200, peak 170 N m (200 is stall)
 kp = 200.0
 kd = 5.0
-effort = 320.0
+effort = 170.0                           # X10-200 peak; MyActuator sheet, 22 Dec
 [[pd]]
-match = "^(hip_yaw|hip_roll|ankle_pitch)" # myactuator-x8-120, peak 105 N m
+match = "^(hip_yaw|hip_roll|ankle_pitch)" # myactuator-x8-120, peak 120 N m
 kp = 120.0
 kd = 3.0
-effort = 105.0
+effort = 120.0                           # X8-120 peak (ankle); MyActuator sheet, 22 Dec
 [[pd]]
-match = "^ankle_roll"                    # myactuator-x4-36-l, peak 34 N m
+match = "^ankle_roll"                    # old X4-36-L figure; the spec now has an X6-60 (60 N m) here
 kp = 40.0
 kd = 1.0
 effort = 34.0
