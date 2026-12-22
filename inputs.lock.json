@@ -1,13 +1,30 @@
 {
   "repo": "https://github.com/rj2910/Daedalus.git",
   "commit": "834813731547f29e5332f4c97c148518d8ebd527",
-  "note": "Files knossos reads but does not own. Fetched by tools/fetch_inputs.py into the working tree and git-ignored. Move each to its own repo (icarus, minos, iapyx) once those publish them.",
+  "note": "Files knossos reads but does not own. Fetched by tools/fetch_inputs.py into the working tree and git-ignored. The robot model and spec come from icarus; the rest from Daedalus until their owners (iapyx, theseus) publish them.",
   "paths": [
-    "sim/humanoid_streamlined/",
-    "spec/examples/humanoid_streamlined.robot.json",
     "actuators/catalog.json",
     "engine/ankle/"
   ],
+  "icarus": {
+    "repo": "https://github.com/rj2910/icarus.git",
+    "tag": "v0.2.0",
+    "commit": "7c26c9116543144dbc6f757d138d8b7c3db83a20",
+    "note": "robot model and spec, imported into icarus from Daedalus f5e5b5f. Laid out at the Daedalus paths the training code reads, with icarus's one MJCF rewrite undone (meshdir \"../meshes\" -> \"meshes\") because the meshes sit beside the XML here.",
+    "files": {
+      "icarus_description/mujoco/humanoid_streamlined.xml": "sim/humanoid_streamlined/humanoid_streamlined.xml",
+      "icarus_description/mujoco/scene.xml": "sim/humanoid_streamlined/scene.xml",
+      "icarus_description/mujoco/checks.json": "sim/humanoid_streamlined/checks.json",
+      "icarus_description/mujoco/build_report.json": "sim/humanoid_streamlined/build_report.json",
+      "icarus_description/meshes/": "sim/humanoid_streamlined/meshes/",
+      "icarus_description/spec/humanoid_streamlined.robot.json": "spec/examples/humanoid_streamlined.robot.json"
+    },
+    "undo_rewrite": {
+      "file": "sim/humanoid_streamlined/humanoid_streamlined.xml",
+      "from": "meshdir=\"../meshes\"",
+      "to": "meshdir=\"meshes\""
+    }
+  },
   "minos": {
     "repo": "https://github.com/rj2910/minos.git",
     "tag": "v0.4.0",

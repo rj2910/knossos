@@ -32,18 +32,23 @@ commit**: `runs/` (policies and checkpoints) is git-ignored, and the imported hi
 ## Inputs from other repos
 
 The scripts still look for these at their Daedalus paths. `tools/fetch_inputs.py` puts them there (git-ignored)
-from the Daedalus commit pinned in `inputs.lock.json`:
+from the commits pinned in `inputs.lock.json`:
 
-| Path | Owner in the family |
-|---|---|
-| `sim/humanoid_streamlined/` (MJCF, `scene.xml`, meshes, `checks.json`) | icarus |
-| `spec/examples/humanoid_streamlined.robot.json` | minos |
-| `actuators/catalog.json` (rated speeds and torques for `--real-motors`) | iapyx |
-| `engine/ankle/rsu.py` (parallel-ankle crank kinematics) | theseus / iapyx |
+| Path | Fetched from (pinned) | Owner in the family |
+|---|---|---|
+| `sim/humanoid_streamlined/` (MJCF, `scene.xml`, meshes, `checks.json`) | icarus v0.2.0 | icarus |
+| `spec/examples/humanoid_streamlined.robot.json` | icarus v0.2.0 | icarus / minos |
+| `actuators/catalog.json` (rated speeds and torques for `--real-motors`) | Daedalus | iapyx |
+| `engine/ankle/rsu.py` (parallel-ankle crank kinematics) | Daedalus | theseus / iapyx |
+
+icarus keeps its meshes in `icarus_description/meshes/`, and its MJCF says `meshdir="../meshes"`. Here the meshes
+sit beside the XML, so the fetch changes that one attribute back to `meshdir="meshes"` and fails if it does not find
+it exactly once. Otherwise the files are icarus's, byte for byte. The fetch also fails if the icarus tag no longer
+points at the pinned commit. The training configs (`training/locomotion/robots/*.toml`) still come from Daedalus.
 
 ```bash
-python3 tools/fetch_inputs.py                     # from GitHub, ~2 s, 22 MB
-python3 tools/fetch_inputs.py --from ~/Daedalus   # or from a local clone
+python3 tools/fetch_inputs.py                                       # from GitHub, a few seconds, 22 MB
+python3 tools/fetch_inputs.py --from ~/Daedalus --icarus-from ~/icarus   # or from local clones
 ```
 
 RP1 (`robots/rp1.toml`, GPL-3.0) is downloaded at run time by `fetch_model.py` into `third_party/`, which is
