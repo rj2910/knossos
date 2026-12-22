@@ -48,7 +48,7 @@ def _setup(run: Path, robot_file: str):
     robot = build(cfg, for_training=True)
     task = json.loads((run / "run.json").read_text())["task"]
     n = len(robot.policy_idx)
-    obs_size = {"state": (n * 3 + 11,), "privileged_state": (n * 3 + 11 + 3 + 1 + 2 + 2 + len(robot.joint_names),)}
+    obs_size = {"state": ((n * 3 + 11) * int(task.get("obs_history", 1)),), "privileged_state": (n * 3 + 11 + 3 + 1 + 2 + 2 + len(robot.joint_names),)}
     policy, _ = sim2sim.load_policy(run, obs_size, n)
     return sim2sim, cfg, robot, task, policy
 

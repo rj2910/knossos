@@ -105,6 +105,7 @@ class Robot:
     kp: np.ndarray
     kd: np.ndarray
     effort: np.ndarray              # torque limit per actuator
+    velocity: np.ndarray            # speed limit per actuator, rad/s (inf: none given)
     default_q: np.ndarray           # default joint angle per actuated joint
     home_qpos: np.ndarray           # full qpos standing on the floor
     root_body: int
@@ -359,12 +360,24 @@ def build(cfg: dict, for_training: bool = True) -> Robot:
         kp=np.array([r["kp"] for r in rules], dtype=float),
         kd=np.array([r["kd"] for r in rules], dtype=float),
         effort=np.array([m.actuator_ctrlrange[i, 1] for i in range(m.nu)]),
+        velocity=np.array([r.get("velocity", np.inf) for r in rules], dtype=float),
         default_q=default_q, home_qpos=home, root_body=root,
         foot_bodies=np.array([m.body(b).id for b in mc["foot_bodies"]]),
         foot_geoms=foot_geoms, floor_geom=m.geom("floor").id,
         n_substeps=int(round(mc["ctrl_dt"] / mc["timestep"])),
         meta={"mjcf": str(mjcf), "mass": float(m.body_subtreemass[root])},
     )
+
+
+SPEED_TAPER = 0.2  # motoring torque falls to zero over the last 20 % of the speed limit
+
+
+def limit_torque(tau, qd, effort, vmax, xp=np):
+    """Clip a torque to +-effort, and to less near the speed limit when it pushes the joint faster (braking keeps all of
+    it). xp: numpy or jax.numpy. vmax may be inf (no speed limit)."""
+    vmax = xp.where(xp.isfinite(vmax), vmax, 1e6)
+    room = xp.clip((vmax - xp.abs(qd)) / (SPEED_TAPER * vmax), 0.0, 1.0)
+    return xp.clip(tau, -effort * xp.where(qd < 0, room, 1.0), effort * xp.where(qd > 0, room, 1.0))
 
 
 def pd_torque(robot: Robot, q_target: np.ndarray, d: mujoco.MjData) -> np.ndarray:

@@ -11,6 +11,7 @@
     uv run train.py --preset smoke                       # CPU, ~2 min: checks the whole loop
     uv run train.py --preset gpu --out /workspace/runs   # one GPU, the real run
     uv run train.py --robot robots/daedalus_biped.toml   # Wave 2: our own biped
+    uv run train.py --robot robots/humanoid_dynamic.toml --skill jump   # a [skills.*] table of the robot file
 
 A run folder gets: run.json (every setting, robot source commit), metrics.jsonl (one line per
 eval), policy_latest.params + policy_<step>.params, ckpt/ (Brax/Orbax checkpoints, resumable
@@ -35,8 +36,9 @@ os.environ.setdefault("XLA_PYTHON_CLIENT_PREALLOCATE", "false")
 
 import jax
 
-from env import Joystick, TaskConfig, domain_randomizer
+from env import domain_randomizer
 from robot import HERE, build, load_config
+from skills import make_env, make_task, skill_table
 
 PRESETS = {
     # Tiny: proves reset/step/DR/PPO/checkpoint/eval all run, on a laptop CPU.
@@ -64,6 +66,7 @@ def git_commit() -> str:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--robot", default="robots/rp1.toml")
+    ap.add_argument("--skill", help="a [skills.<name>] table of the robot file (default: its [task], walking)")
     ap.add_argument("--preset", choices=PRESETS, default="smoke")
     ap.add_argument("--num-timesteps", type=int)
     ap.add_argument("--num-envs", type=int)
@@ -73,34 +76,42 @@ def main():
     ap.add_argument("--impl", default="jax", choices=["jax", "warp"], help="MJX backend")
     ap.add_argument("--restore", help="a ckpt/<step> folder to resume from")
     ap.add_argument("--no-randomize", action="store_true")
+    ap.add_argument("--real-motors", action="store_true",
+                    help="the legs' real motor limits (motors.py) instead of the skill's relaxed ones")
     ap.add_argument("--no-video", action="store_true")
     a = ap.parse_args()
 
+    cfg = load_config(a.robot)
     ppo = {**COMMON, **PRESETS[a.preset]}
+    if a.skill and a.preset == "gpu":
+        ppo.update(cfg.get("skills", {}).get(a.skill, {}).get("ppo", {}))
     if a.num_timesteps:
         ppo["num_timesteps"] = a.num_timesteps
     if a.num_envs:
         ppo["num_envs"] = a.num_envs
 
-    cfg = load_config(a.robot)
     robot = build(cfg)
-    task = TaskConfig.from_dict(cfg.get("task"))
+    kind, task = make_task(skill_table(cfg, a.skill))
+    if a.real_motors:
+        task.effort_scale = task.velocity_scale = 1.0
+        task.motor_limits = True
     task.episode_length = ppo["episode_length"]
     # Curriculum: the first CURRICULUM_STEPS env steps (all envs together) are easy.
-    task.curriculum_steps_per_env = int(PRESETS[a.preset].get("curriculum_steps", 0) // ppo["num_envs"])
+    task.curriculum_steps_per_env = int(ppo.get("curriculum_steps", 0) // ppo["num_envs"])
     if a.no_randomize:
         task.randomize = False
-    env = Joystick(robot, task, impl=a.impl)
+    env = make_env(kind, robot, task, a.impl)
     eval_task = dataclasses.replace(task, curriculum_steps_per_env=0)  # eval on the full task
-    eval_env = Joystick(robot, eval_task, impl=a.impl)
+    eval_env = make_env(kind, robot, eval_task, a.impl)
 
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
-    run = Path(a.out) / (a.name or f"{cfg['name']}-{a.preset}-{stamp}")
+    run = Path(a.out) / (a.name or f"{cfg['name']}-{a.skill + '-' if a.skill else ''}{a.preset}-{stamp}")
     run.mkdir(parents=True, exist_ok=True)
     meta = {
         "robot_config": str(Path(cfg["_path"]).resolve()), "robot": cfg["name"], "source": cfg["source"],
         "preset": a.preset, "ppo": ppo, "task": dataclasses.asdict(task), "impl": a.impl, "seed": a.seed,
         "daedalus_commit": git_commit(), "devices": [str(d) for d in jax.devices()],
+        "skill": a.skill, "kind": kind,
         "started": stamp, "policy_joints": robot.policy_joint_names,
     }
     (run / "run.json").write_text(json.dumps(meta, indent=2))
@@ -145,7 +156,13 @@ def main():
     metrics_f.close()
     brax_model.save_params(str(run / "policy_latest.params"), params)
     print(f"training done in {time.time() - t0:.0f} s")
-    evaluate(run, params=params, video=not a.no_video)
+    if kind == "joystick":
+        evaluate(run, params=params, video=not a.no_video)
+    if a.skill and task.obs_history > 1:  # demand.py / sim2sim.py build a single-frame observation
+        print("demand capture skipped: obs_history > 1 (deploy_parity.py and deploy/run_mujoco.py follow the contract)")
+    elif a.skill:  # what the skill asks of each motor, on plain MuJoCo
+        from demand import capture
+        capture(run, video=not a.no_video)
     print(f"outputs in {run}")
 
 

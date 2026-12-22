@@ -11,6 +11,8 @@
 #   ROBOT=robots/rp1.toml
 #   PRESET=gpu
 #   EXTRA_ARGS=""        e.g. "--num-timesteps 100000000"
+#   SKILLS=""            e.g. "walk run jump drop": one training run per [skills.*] table, in this order, within one
+#                        CAP_HOURS. An empty file /workspace/HOLD stops the script before the next skill.
 #   KEEP_POD=0           1 = do not remove the pod at the end (debugging only)
 #   REPO_URL=https://github.com/rj2910/Daedalus.git   the repo that holds BRANCH (the streamlined robot is only here)
 set -uo pipefail
@@ -20,6 +22,7 @@ BRANCH="${BRANCH:-wave2/locomotion}"
 ROBOT="${ROBOT:-robots/rp1.toml}"
 PRESET="${PRESET:-gpu}"
 EXTRA_ARGS="${EXTRA_ARGS:-}"
+SKILLS="${SKILLS:-}"
 REPO_URL="${REPO_URL:-https://github.com/rj2910/Daedalus.git}"
 WS=/workspace
 REPO="$WS/Daedalus"
@@ -64,6 +67,22 @@ cd "$REPO/training/locomotion"
 echo "[run_on_pod] commit $(git rev-parse --short HEAD)"
 
 export MUJOCO_GL=egl
+if [[ -n "$SKILLS" ]]; then
+  end=$(( $(date +%s) + ${CAP_HOURS%.*} * 3600 ))
+  status=0
+  for skill in $SKILLS; do
+    left=$(( end - $(date +%s) ))
+    [[ -e "$WS/HOLD" ]] && { echo "[run_on_pod] HOLD: stopping before $skill"; break; }
+    [[ $left -lt 60 ]] && { echo "[run_on_pod] no time left for $skill"; status=124; break; }
+    echo "[run_on_pod] skill $skill at $(date -u +%FT%TZ), $left s left"
+    timeout --signal=INT --kill-after=120 "$left" \
+      uv run train.py --preset "$PRESET" --robot "$ROBOT" --skill "$skill" --name "$skill" --out "$WS/runs" $EXTRA_ARGS
+    s=$?
+    echo "[run_on_pod] skill $skill ended with status $s"
+    [[ $s -ne 0 ]] && status=$s
+  done
+  exit $status
+fi
 timeout --signal=INT --kill-after=120 "${CAP_HOURS}h" \
   uv run train.py --preset "$PRESET" --robot "$ROBOT" --out "$WS/runs" $EXTRA_ARGS
 status=$?

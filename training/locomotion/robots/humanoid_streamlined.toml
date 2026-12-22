@@ -109,3 +109,22 @@ effort = 4.9
 feet_min_spacing = 0.16
 [task.rewards]
 feet_distance = -50.0
+
+# Published no-load speeds (actuators/catalog.json notes) for --real-motors; without these, motors.py ends each
+# torque-speed line at 1.25x rated speed, which would let the X10-200 knee reach 92.5 rpm instead of 80.
+[motors.no_load_rpm]
+"myactuator-x10-200" = 80
+"myactuator-rh-25" = 30
+"myactuator-x8-120" = 158
+
+# S2 (docs/plans/STREAMLINED_WALKING_POLICY_PLAN.md): train with --real-motors, fine-tuned from S1. K1's ranges and
+# 5-frame history as humanoid_dynamic's walk_k1; kicks up to 0.8 m/s (S1: 0.6) for S1's one weak spot, a 300 N
+# side push at 0.25-0.33 m/s (results/2026-12-22-humanoid-streamlined-rtx4090-s1).
+[skills.walk_k1]
+obs_history = 5
+vx = [-0.8, 1.5]
+vy = [-0.5, 0.5]
+wz = [-1.8, 1.8]
+push_vel = 0.8
+[skills.walk_k1.rewards]
+energy = -2.0e-4

@@ -121,6 +121,7 @@ class Runner:
         self.phase = np.array([0.0, 0.5])
         self.last_act = np.zeros(len(self.pol))
         self.buf = [np.zeros(len(self.pol))] * (self.delay + 1)
+        self.hist = None  # the actor's last obs_history frames, oldest first (env.py); filled by the first obs()
         home_pairs = self._pairs()
         self.home_pairs = home_pairs
 
@@ -143,9 +144,16 @@ class Runner:
                 out.add(tuple(sorted((m.body(b1).name, m.body(b2).name))))
         return out
 
+    def _rot(self):
+        """Root orientation from qpos, as env.py does. d.xmat is from the last kinematics pass, made at the start of
+        mj_step, so after a step it lags qpos by one physics step (training reads qpos)."""
+        R = np.zeros(9)
+        mujoco.mju_quat2Mat(R, self.d.qpos[3:7])
+        return R.reshape(3, 3)
+
     def obs(self, cmd):
         d = self.d
-        R = d.xmat[self.root].reshape(3, 3)
+        R = self._rot()
         q = d.qpos[self.qadr] - self.q0
         qd = d.qvel[self.vadr]
         gyro = d.qvel[3:6]
@@ -157,7 +165,12 @@ class Runner:
         critic = np.concatenate([gyro * 0.25, grav, cmd, q[self.pol], (qd * 0.05)[self.pol],
                                  self.last_act, clock, R.T @ d.qvel[0:3], [d.qpos[2] - self.h0],
                                  (foot_z < 0.015).astype(np.float32), foot_z, strength])
-        return {"state": actor.astype(np.float32), "privileged_state": critic.astype(np.float32)}
+        actor = actor.astype(np.float32)
+        h = int(self.task.get("obs_history", 1))
+        if h > 1:  # as env.py: every slot holds the first frame, then each step drops the oldest
+            self.hist = np.tile(actor, h) if self.hist is None else np.concatenate([self.hist[len(actor):], actor])
+            actor = self.hist
+        return {"state": actor, "privileged_state": critic.astype(np.float32)}
 
     def run(self, dt: float, gait_hz: float, scale: float, fall_h: float, tilt_cos: float, seed=0):
         m, d = self.m, self.d
@@ -189,7 +202,7 @@ class Runner:
                 self.phase = np.mod(self.phase + dt * gait_hz, 1.0)
                 self.last_act = a
                 t += dt
-                R = d.xmat[self.root].reshape(3, 3)
+                R = self._rot()
                 log["cmd"].append(cmd)
                 log["v"].append(R.T @ d.qvel[0:3])
                 log["w"].append(d.qvel[3:6].copy())
@@ -226,7 +239,7 @@ def main():
     robot = build(cfg, for_training=True)
     meta = json.loads((a.run / "run.json").read_text())
     task = meta["task"]
-    obs_size = {"state": (len(robot.policy_idx) * 3 + 11,), "privileged_state": (len(robot.policy_idx) * 3 + 11 + 3 + 1 + 2 + 2 + len(robot.joint_names),)}
+    obs_size = {"state": ((len(robot.policy_idx) * 3 + 11) * int(task.get("obs_history", 1)),), "privileged_state": (len(robot.policy_idx) * 3 + 11 + 3 + 1 + 2 + 2 + len(robot.joint_names),)}
     policy, _ = load_policy(a.run, obs_size, len(robot.policy_idx))
     dt = cfg["model"]["ctrl_dt"]
     args = dict(dt=dt, gait_hz=task["gait_hz"], scale=task["action_scale"], fall_h=cfg["model"]["fall_height"],
