@@ -72,9 +72,8 @@ that it walks. Locally (Apple M-series CPU) the smoke training takes about 2 min
 ```bash
 cd training/locomotion
 uv run export_sim2real.py runs/<run>      # -> runs/<run>/export/: policy.onnx, policy_contract.json, sim2real.yaml
-# check the contract with minos (https://github.com/rj2910/minos, v0.1.0):
-uv run --with onnxruntime ~/minos/spec/sim2real.py runs/<run>/export/sim2real.yaml \
-  --spec ../../spec/examples/humanoid_streamlined.robot.json --onnx
+# check it with minos, the owner of the contract (pinned in inputs.lock.json: v0.3.0):
+cd ../.. && uv run tools/check_export.py training/locomotion/runs/<run>/export --minos <minos checkout at the tag>
 ```
 
 `sim2real.yaml` is the `daedalus.policy_contract` v1 from minos (`spec/sim2real.schema.json`). It is the same document
@@ -83,7 +82,11 @@ holds the same values as the JSON. Each joint's kp, kd, torque, speed and positi
 robot file and the model; nothing is hard-coded, so S3's MIT-range gains will come through without code changes.
 Known: the position limits come from the MJCF's 6-digit joint ranges, so `sim2real.py` warns that they look rounded
 (31 warnings on `humanoid_streamlined`), and `--strict` fails. The fix belongs in icarus's MJCF writer, not here.
-CI exports the K1 smoke policy and runs this check on every push. The exported files go under `runs/`, which is
+`tools/check_export.py` runs `minos.contract.load` on the export (what the runtime will run) and minos's
+`spec/sim2real.py` with the robot spec and motor catalog. That includes the MIT gains rule: kp <= 500, kd <= 5,
+t_ff +-24 N m. Today's robot file (from Daedalus d4f0a6b) still has kp 800 / kd 12, so the gains rule fails, as
+expected. The script reports those errors but allows them until knossos syncs Daedalus PR #24's MIT-range gains
+(S3); after that, CI should pass `--strict-gains`. CI exports the K1 smoke policy and runs this check on every push. The exported files go under `runs/`, which is
 git-ignored: **policies never go into git.**
 
 ## A GPU run, and what it costs

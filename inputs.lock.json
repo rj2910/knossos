@@ -7,5 +7,11 @@
     "spec/examples/humanoid_streamlined.robot.json",
     "actuators/catalog.json",
     "engine/ankle/"
-  ]
+  ],
+  "minos": {
+    "repo": "https://github.com/rj2910/minos.git",
+    "tag": "v0.3.0",
+    "commit": "c279ea208d6e6124bd83586ad8d3a76819131dae",
+    "note": "owner of the policy contract; tools/check_export.py and CI check every export with it"
+  }
 }
