@@ -68,11 +68,58 @@ motor would lose torque there, so this gait is not yet one the hardware can do a
 limits (`--real-motors`) is the fix the plan already names. The ankle figures are for the virtual pitch/roll joints;
 the crank motors' speeds need the RSU mapping (`engine/ankle/rsu.py`) before they can be compared.
 
+## Pushes (`push_test.json`, from `walk_checks.py push`, 22 Dec, CPU)
+
+The planned walker's push test (`sim/walk_zmp.py test`, `handoff/streamlined/HANDOFF.md`) on the full model: a push
+on the pelvis for 0.1 s from the front, back, left and right (in the robot's heading), at two moments half a gait
+cycle apart, at six weights from 46.0 to 47.2 kg. That is 48 runs per cell (6 undisturbed). A run counts if the robot
+is still up 4.6 s after the push. 750 runs, 2 min on the Mac.
+
+| Stayed up | 0.25 m/s | 0.33 m/s | 0.50 m/s | 0.67 m/s | 1.00 m/s |
+|---|---|---|---|---|---|
+| Undisturbed | 100 % | 100 % | 100 % | 100 % | 100 % |
+| Pushed 100 N | 100 % | 100 % | 100 % | 100 % | 100 % |
+| **Pushed 200 N** | 100 % | 100 % | **100 %** | 100 % | 100 % |
+| Pushed 300 N | 88 % | 98 % | 100 % | 100 % | 100 % |
+| *Planned walker, 200 N* | *85 %* | *85 %* | *19 %* | *6 %* | *not tested: falls unpushed from 0.8* |
+| *Planned walker, 300 N* | *69 %* | *29 %* | *12 %* | *2 %* | |
+
+**The plan's push mark passes by a wide margin: 48 of 48 at 200 N and 0.5 m/s, against the walker's 19 %.** The
+comparison favours the policy: it was trained with random kicks up to 0.6 m/s, and 200 N for 0.1 s on 47 kg is a
+0.43 m/s kick, inside that range. 300 N (0.64 m/s) is just past it.
+
+**The one weak spot:** all 7 falls are the same case: 300 N from the right, at the same gait moment, at 0.25 and
+0.33 m/s, at every weight. A larger `push_vel` in training is the obvious fix to try in S2.
+
+## Ankle crank motors (`ankle_cranks.json`, from `walk_checks.py ankle`)
+
+The 21 s course on the full model, with each ankle's virtual pitch/roll motion and torque mapped to its two X8-120
+crank motors through the RSU Jacobian (`engine/ankle/rsu.py` and the spec's `rsu_ankle` transmissions):
+alpha_dot = J q_dot, tau_motor = J^-T tau_joint. Push-off cap: half of peak, 52.5 N m (`HANDOFF.md` open item 1:
+both motors stalled together overload the shin, 0.9x).
+
+| Crank motor | Torque peak | 99th pct | RMS | Over cap | Over rated (43) | Speed peak | Over rated speed |
+|---|---|---|---|---|---|---|---|
+| ankle_a_left | 77.0 N m | 37.6 | 14.2 | 0.04 % | 0.07 % | 12.1 rad/s | 0 % |
+| ankle_b_left | 88.2 | 43.8 | 13.7 | 0.28 % | 1.13 % | **15.4** | 0.11 % |
+| ankle_a_right | 55.3 | 42.7 | 18.4 | 0.03 % | 0.89 % | 8.7 | 0 % |
+| ankle_b_right | 84.7 | 38.6 | 12.5 | 0.35 % | 0.70 % | 10.3 | 0 % |
+
+Rated speed 13.3 rad/s (127 rpm), no-load 16.6 rad/s (158 rpm, from the catalog's notes), peak torque 105 N m.
+
+- **Each crank goes over the cap in short spikes** (up to 88 N m, 0.03-0.35 % of the course), all under peak.
+- **The shin case, both cranks over the cap at once, is reached but not exceeded:** on the left ankle for 0.01 % of
+  the course (about 2 ms), with the weaker motor at exactly 1.00x the cap; never on the right (0.93x at most).
+- `ankle_b_left` turns at up to 15.4 rad/s, past its rated speed but under no-load, for 0.11 % of the course. With
+  the left knee, this is the left leg driving hard at the same moments.
+
+So the cap is not met with margin yet. Capping crank torque in training (a per-motor limit through the RSU, or a
+torque penalty above the cap) belongs with `--real-motors` in S2.
+
 ## Not checked in this run
 
-- Pushes: the plan's 200 N at 0.5 m/s, against the planned walker's 19 %.
-- Ankle push-off torque at the crank motors (`HANDOFF.md` open item 1).
 - The final CAD: `wave6/assembly-guide` still has one unmerged commit; the MJCF here is the current one.
+- Pushes while turning or walking sideways, and on low friction.
 
 ## Files
 
@@ -84,5 +131,6 @@ fine-tuned from those checkpoints but not resumed on Runpod.
 ## Next
 
 - **S2** as planned, once `--real-motors` and `--skill walk_k1` are on this branch: fine-tune from this policy with
-  motor speed limits, which should remove the knee spike, and the K1 command ranges.
-- Then the push test and the RSU crank check above.
+  motor speed limits, which should remove the knee spike, and the K1 command ranges. Add to it: a crank torque cap
+  at half of peak through the RSU, and larger training kicks for the 300 N side push.
+- Rerun `walk_checks.py push` and `ankle` on S2; the S1 numbers above are the baseline.

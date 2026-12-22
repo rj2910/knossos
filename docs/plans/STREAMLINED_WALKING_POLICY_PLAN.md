@@ -5,7 +5,9 @@ Runpod's live list prices, read 2026-12-22 00:5x UTC. Every paid step below wait
 
 **Progress (2026-12-22):** free prep done (PR #3). **S1 ran and walks**: 9 of 9 sim-to-sim checks, tracks 1.0 m/s,
 ~$0.72, run without `--real-motors` because that flag is not on this branch yet. Its left knee spikes past its
-motor's speed, which S2 should fix. Results: `training/locomotion/results/2026-12-22-humanoid-streamlined-rtx4090-s1/`.
+motor's speed, which S2 should fix. Push test (`walk_checks.py`): 48 of 48 stay up at 200 N and 0.5 m/s (the
+walker: 19 %). Ankle cranks: short spikes over the half-peak cap, both at once only for about 2 ms. Results:
+`training/locomotion/results/2026-12-22-humanoid-streamlined-rtx4090-s1/`.
 
 ## Why
 

@@ -1,0 +1,86 @@
+{
+  "fell": false,
+  "seconds": 21.0,
+  "ankles": {
+    "ankle_left": {
+      "virtual_peak_nm": {
+        "roll": 96.6,
+        "pitch": 104.0
+      },
+      "both_over_cap_pct": 0.01,
+      "both_peak_of_cap": 1.0,
+      "motors": {
+        "ankle_a_left": {
+          "motor": "myactuator-x8-120",
+          "peak_nm": 105,
+          "cap_nm": 52.5,
+          "rated_nm": 43,
+          "torque_peak_nm": 77.0,
+          "torque_p99_nm": 37.6,
+          "torque_rms_nm": 14.2,
+          "time_over_cap_pct": 0.04,
+          "time_over_rated_pct": 0.07,
+          "speed_peak_rad_s": 12.14,
+          "rated_rad_s": 13.3,
+          "no_load_rad_s": 16.55,
+          "time_over_rated_speed_pct": 0.0
+        },
+        "ankle_b_left": {
+          "motor": "myactuator-x8-120",
+          "peak_nm": 105,
+          "cap_nm": 52.5,
+          "rated_nm": 43,
+          "torque_peak_nm": 88.2,
+          "torque_p99_nm": 43.8,
+          "torque_rms_nm": 13.7,
+          "time_over_cap_pct": 0.28,
+          "time_over_rated_pct": 1.13,
+          "speed_peak_rad_s": 15.39,
+          "rated_rad_s": 13.3,
+          "no_load_rad_s": 16.55,
+          "time_over_rated_speed_pct": 0.11
+        }
+      }
+    },
+    "ankle_right": {
+      "virtual_peak_nm": {
+        "roll": 94.4,
+        "pitch": 116.0
+      },
+      "both_over_cap_pct": 0.0,
+      "both_peak_of_cap": 0.93,
+      "motors": {
+        "ankle_a_right": {
+          "motor": "myactuator-x8-120",
+          "peak_nm": 105,
+          "cap_nm": 52.5,
+          "rated_nm": 43,
+          "torque_peak_nm": 55.3,
+          "torque_p99_nm": 42.7,
+          "torque_rms_nm": 18.4,
+          "time_over_cap_pct": 0.03,
+          "time_over_rated_pct": 0.89,
+          "speed_peak_rad_s": 8.73,
+          "rated_rad_s": 13.3,
+          "no_load_rad_s": 16.55,
+          "time_over_rated_speed_pct": 0.0
+        },
+        "ankle_b_right": {
+          "motor": "myactuator-x8-120",
+          "peak_nm": 105,
+          "cap_nm": 52.5,
+          "rated_nm": 43,
+          "torque_peak_nm": 84.7,
+          "torque_p99_nm": 38.6,
+          "torque_rms_nm": 12.5,
+          "time_over_cap_pct": 0.35,
+          "time_over_rated_pct": 0.7,
+          "speed_peak_rad_s": 10.33,
+          "rated_rad_s": 13.3,
+          "no_load_rad_s": 16.55,
+          "time_over_rated_speed_pct": 0.0
+        }
+      }
+    }
+  }
+}
