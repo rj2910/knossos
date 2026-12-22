@@ -45,35 +45,35 @@ elbow_right = -0.25
 # robot tips backward within 0.5 s of standing (stand_test); from 2x it stands and takes the push. effort = the MJCF's actuator force range, i.e. the
 # catalog peak torque (ankles: the RSU's virtual-joint capacity from engine/ankle/rsu.py).
 [[pd]]
-match = "^hip_pitch"                      # 200 N m peak
+match = "^hip_pitch"                      # X10-200, 170 N m peak
 kp = 800.0
 kd = 12.0
-effort = 200.0
+effort = 170.0                           # X10-200 peak; MyActuator sheet, 22 Dec
 [[pd]]
-match = "^knee"                           # RH-25, 142 N m peak
+match = "^knee"                           # RH-25, 157 N m peak
 kp = 800.0
 kd = 12.0
-effort = 142.0
+effort = 157.0                           # RH-25 peak; MyActuator sheet, 22 Dec
 [[pd]]
-match = "^hip_roll"                       # RH-25, 142 N m peak
+match = "^hip_roll"                       # RH-25, 157 N m peak
 kp = 600.0
 kd = 10.0
-effort = 142.0
+effort = 157.0                           # RH-25 peak; MyActuator sheet, 22 Dec
 [[pd]]
-match = "^hip_yaw"                        # 200 N m peak
+match = "^hip_yaw"                        # X10-200, 170 N m peak
 kp = 500.0
 kd = 8.0
-effort = 200.0
+effort = 170.0                           # X10-200 peak; MyActuator sheet, 22 Dec
 [[pd]]
 match = "^ankle_pitch"
 kp = 600.0
 kd = 10.0
-effort = 161.0
+effort = 184.0                           # RSU capacity with X8-120 at 120
 [[pd]]
 match = "^ankle_roll"
 kp = 450.0
 kd = 8.0
-effort = 157.0
+effort = 180.5                           # RSU capacity with X8-120 at 120
 [[pd]]
 match = "^waist"
 kp = 200.0
@@ -83,12 +83,12 @@ effort = 60.0
 match = "^(shoulder_pitch|shoulder_roll)"
 kp = 60.0
 kd = 1.5
-effort = 105.0
+effort = 120.0                           # X8-120 peak; MyActuator sheet, 22 Dec
 [[pd]]
 match = "^(shoulder_yaw|elbow)"
 kp = 40.0
 kd = 1.0
-effort = 34.0
+effort = 30.0                           # X4-36-L peak; MyActuator sheet, 22 Dec
 [[pd]]
 match = "^(wrist|neck)"
 kp = 8.0

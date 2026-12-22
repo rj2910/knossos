@@ -39,6 +39,13 @@ FORCES = (100, 200, 300)
 SIDES = {"front": (1, 0), "back": (-1, 0), "left": (0, 1), "right": (0, -1)}  # direction of the force, robot frame
 MASSES = (46.0, 46.24, 46.48, 46.72, 46.96, 47.2)
 PUSH_AT, PUSH_S, AFTER_S = 4.0, 0.1, 4.6
+# Streamlined humanoid's shin with both ankle crank motors at 105 N.m together, 7075-T6 at yield: (factor, crank torque N.m)
+# (docs/plans/STREAMLINED_HUMANOID_PLAN.md, "Motor rings finished"; handoff/streamlined/HANDOFF.md open item 1). The torque is
+# stored with it so that a corrected catalog peak (X8-120: 105 -> 120 N.m) does not change the reference load.
+SHIN_FOS_STALL = {"humanoid_streamlined": (0.9, 105.0)}
+# Push-off cap per ankle crank motor, N.m. Robots not listed use half of the catalog peak. The streamlined cap stays at 52.5,
+# the earlier half-of-105 figure, now about 44 % of the X8-120's corrected 120 N.m peak (owner, 22 Dec).
+CRANK_CAP_NM = {"humanoid_streamlined": 52.5}
 
 
 def _setup(run: Path, robot_file: str):
@@ -191,14 +198,15 @@ def ankle(run: Path, robot_file: str):
         for i, leg in enumerate(t["legs"]):
             a = catalog[leg["actuator"]]
             peak, rated = a["peak_torque_nm"], a.get("rated_torque_nm", a["peak_torque_nm"])
+            cap = CRANK_CAP_NM.get(cfg["name"], peak / 2)
             w_rated = a["rated_speed_rpm"] * 2 * math.pi / 60
             w_nl = _no_load_rpm(a) * 2 * math.pi / 60 if _no_load_rpm(a) else None
             T, W = np.abs(torque[:, i]), np.abs(speed[:, i])
             legs[leg["motor_joint"]] = {
-                "motor": leg["actuator"], "peak_nm": peak, "cap_nm": peak / 2, "rated_nm": rated,
+                "motor": leg["actuator"], "peak_nm": peak, "cap_nm": cap, "rated_nm": rated,
                 "torque_peak_nm": round(float(T.max()), 1), "torque_p99_nm": round(float(np.percentile(T, 99)), 1),
                 "torque_rms_nm": round(float(np.sqrt(np.mean(T ** 2))), 1),
-                "time_over_cap_pct": round(100 * float((T > peak / 2).mean()), 2),
+                "time_over_cap_pct": round(100 * float((T > cap).mean()), 2),
                 "time_over_rated_pct": round(100 * float((T > rated).mean()), 2),
                 "speed_peak_rad_s": round(float(W.max()), 2), "rated_rad_s": round(w_rated, 2),
                 "no_load_rad_s": round(w_nl, 2) if w_nl else None,
@@ -206,20 +214,33 @@ def ankle(run: Path, robot_file: str):
             }
             g = legs[leg["motor_joint"]]
             print(f"  {leg['motor_joint']:14s} torque peak {g['torque_peak_nm']:6.1f}  p99 {g['torque_p99_nm']:5.1f}  "
-                  f"rms {g['torque_rms_nm']:5.1f} N m (cap {peak / 2:.1f}, rated {rated}, peak {peak}); over cap "
+                  f"rms {g['torque_rms_nm']:5.1f} N m (cap {cap:.1f}, rated {rated}, peak {peak}); over cap "
                   f"{g['time_over_cap_pct']} %   speed peak {g['speed_peak_rad_s']:5.2f} rad/s (rated {g['rated_rad_s']}, "
                   f"no-load {g['no_load_rad_s']})")
         # The shin overload in HANDOFF.md is both motors pulling hard together, so count that separately.
-        caps = np.array([catalog[leg["actuator"]]["peak_torque_nm"] / 2 for leg in t["legs"]])
+        caps = np.array([CRANK_CAP_NM.get(cfg["name"], catalog[leg["actuator"]]["peak_torque_nm"] / 2) for leg in t["legs"]])
         both = np.all(np.abs(torque) > caps, axis=1)
         both_min = np.min(np.abs(torque) / caps, axis=1)
+        # The shin carries the ankle's pitch moment, so its load is the pitch torque as a share of the pitch torque both
+        # cranks give at peak in the same pose (J^T (peak, peak)). One crank far over the cap with the other under it
+        # can load the shin more than "both over the cap" suggests. SHIN_FOS_STALL: the shin's stress result at that load.
+        fos, ref = SHIN_FOS_STALL.get(cfg["name"], (None, None))
+        peaks = np.full(len(t["legs"]), ref, float) if ref else \
+            np.array([catalog[leg["actuator"]]["peak_torque_nm"] for leg in t["legs"]], float)
+        stall = np.array([abs((np.array(ank.jacobian(float(q[k, 0]), float(q[k, 1]))).T @ peaks)[1]) for k in range(len(q))])
+        share = np.abs(tau[:, 1]) / stall
         out["ankles"][t["name"]] = {"virtual_peak_nm": {"roll": round(float(np.abs(tau[:, 0]).max()), 1),
                                                         "pitch": round(float(np.abs(tau[:, 1]).max()), 1)},
                                     "both_over_cap_pct": round(100 * float(both.mean()), 3),
                                     "both_peak_of_cap": round(float(both_min.max()), 2),
+                                    "shin_load_of_stall_peak": round(float(share.max()), 3),
+                                    "shin_load_of_stall_p99": round(float(np.percentile(share, 99)), 3),
+                                    "shin_fos_est": round(fos / float(share.max()), 2) if fos else None,
                                     "motors": legs}
         print(f"  {t['name']}: both motors over the cap together {100 * float(both.mean()):.3f} % of the time; "
               f"the weaker of the two peaks at {float(both_min.max()):.2f} x cap")
+        print(f"  {t['name']}: shin load peaks at {float(share.max()):.2f} of both cranks at the reference torque"
+              + (f", so the shin is at about {fos / float(share.max()):.1f}x (linear from {fos}x at that load)" if fos else ""))
     (run / "ankle_cranks.json").write_text(json.dumps(out, indent=2))
     print(f"wrote {run / 'ankle_cranks.json'}")
 

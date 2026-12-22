@@ -78,6 +78,9 @@ def main():
     ap.add_argument("--no-randomize", action="store_true")
     ap.add_argument("--real-motors", action="store_true",
                     help="the legs' real motor limits (motors.py) instead of the skill's relaxed ones")
+    ap.add_argument("--ankle-crank-cap-nm", type=float, metavar="NM",
+                    help="with --real-motors: cap each ankle crank motor at this torque in N.m (52.5 = the streamlined "
+                         "humanoid's push-off cap, handoff/streamlined/HANDOFF.md open item 1)")
     ap.add_argument("--no-video", action="store_true")
     a = ap.parse_args()
 
@@ -95,6 +98,12 @@ def main():
     if a.real_motors:
         task.effort_scale = task.velocity_scale = 1.0
         task.motor_limits = True
+    if a.ankle_crank_cap_nm is not None:
+        if not a.real_motors:
+            ap.error("--ankle-crank-cap-nm needs --real-motors (the cap is applied at the crank motors, in motors.py)")
+        if a.ankle_crank_cap_nm < 5.0:                  # also catches the old fraction form, "--ankle-crank-cap 0.5"
+            ap.error("--ankle-crank-cap-nm is a torque in N.m (52.5 for the streamlined push-off cap), not a fraction")
+        task.ankle_crank_cap_nm = a.ankle_crank_cap_nm
     task.episode_length = ppo["episode_length"]
     # Curriculum: the first CURRICULUM_STEPS env steps (all envs together) are easy.
     task.curriculum_steps_per_env = int(ppo.get("curriculum_steps", 0) // ppo["num_envs"])

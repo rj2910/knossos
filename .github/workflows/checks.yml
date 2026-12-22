@@ -60,8 +60,7 @@ jobs:
         run: |
           tag=$(python3 -c "import json; print(json.load(open('inputs.lock.json'))['minos']['tag'])")
           git clone -q --depth 1 --branch "$tag" https://github.com/rj2910/minos.git /tmp/minos
-          # The gains-rule errors are allowed until knossos syncs Daedalus PR #24's MIT-range gains (S3); then add --strict-gains.
-          uv run tools/check_export.py training/locomotion/runs/smoke_k1/export --minos /tmp/minos
+          uv run tools/check_export.py training/locomotion/runs/smoke_k1/export --minos /tmp/minos --strict-gains
 
   zmp-walker:
     name: Planned-step walker holds 0.5 m/s and 100 N pushes

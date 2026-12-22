@@ -1,12 +1,12 @@
 {
   "source_repo": "https://github.com/rj2910/Daedalus",
-  "source_branch": "claude/streamlined-strength-pages-256158",
-  "source_commit": "d4f0a6b502287b4bc182e3d27fffa847a79862d9",
-  "source_commit_date": "2026-12-22T00:23:16-05:00",
+  "source_branch": "main",
+  "source_commit": "834813731547f29e5332f4c97c148518d8ebd527",
+  "source_commit_date": "2026-12-22T13:46:55-05:00",
   "last_commit_touching_knossos_paths": {
-    "sha": "21693f57ed2302e91b94c75b1819cd544452804b",
+    "sha": "834813731547f29e5332f4c97c148518d8ebd527",
     "date": "2026-12-22",
-    "subject": "S2 results: K1 walk with real motor limits on the streamlined humanoid"
+    "subject": "Walker: re-tuned mid and fast gains for the rebuilt model (hybrid) (#37)"
   },
   "synced_on": "2026-12-22",
   "paths": [
@@ -38,7 +38,8 @@
   "knossos_own": [
     "training/locomotion/export_policy.py",
     "training/locomotion/export_sim2real.py",
-    "training/locomotion/gains.py"
+    "training/locomotion/gains.py",
+    "training/locomotion/linkage_gains.py"
   ],
   "export_policy": {
     "file": "training/locomotion/export_policy.py",
@@ -46,7 +47,7 @@
     "commit": "835ec250fc0c2414af358cc60ccf21cf7509191e",
     "last_change": "e54c9ab 2026-12-21 K1 lessons: export policies as ONNX with a checked policy contract",
     "blob": "f6c2f1aae263d5f3fad3541cdb817acd7a3da113",
-    "copied": "verbatim; export_sim2real.py wraps it and adds sim2real.yaml (minos v0.1.0)"
+    "copied": "verbatim from PR #11, plus 4 lines in main() (knossos, 2026-12-22): the contract's `actuators` section from linkage_gains.py for minos >= 0.4.0"
   },
   "skipped": [
     "training/locomotion/deploy_parity.py"

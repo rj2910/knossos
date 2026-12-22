@@ -246,6 +246,10 @@ def main():
     (out / "policy.onnx").write_bytes(data)
     contract = make_contract(a.run, meta, robot, task, hashlib.sha256(data).hexdigest(), a.params, history)
     contract["export_check"] = {"observations": 256, "max_abs_diff_vs_brax": worst_onnx}
+    from linkage_gains import linkage_actuators  # knossos: worst-case crank gains for minos >= 0.4.0
+    actuators = linkage_actuators(robot)
+    if actuators:
+        contract["actuators"] = actuators
     (out / "policy_contract.json").write_text(json.dumps(contract, indent=2))
     print(f"wrote {out / 'policy.onnx'} ({len(data) / 1024:.0f} KiB) and {out / 'policy_contract.json'}: "
           f"{n} joints, observation {frame} x {history}")

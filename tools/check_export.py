@@ -1,21 +1,21 @@
 # /// script
 # requires-python = ">=3.10"
 # dependencies = [
-#   "minos[onnx] @ git+https://github.com/rj2910/minos@v0.3.0",
+#   "minos[onnx] @ git+https://github.com/rj2910/minos@v0.4.0",
 #   "jsonschema>=4.21", "pyyaml>=6",
 # ]
 # ///
-"""Check a policy export against minos, the owner of the policy contract (pinned in inputs.lock.json: v0.3.0).
+"""Check a policy export against minos, the owner of the policy contract (pinned in inputs.lock.json: v0.4.0).
 
     uv run tools/check_export.py runs/<run>/export --minos <minos checkout at the tag> [--strict-gains]
 
 1. minos.contract.load(export): what the robot's runtime will run (contract against policy.onnx: sizes, sha256,
    graph). Any problem fails.
 2. minos spec/sim2real.py on sim2real.yaml with the robot spec and the motor catalog: the schema, the spec
-   cross-check, and the MIT gains rule (kp <= 500, kd <= 5, t_ff +-24 N m, p_des, v_des). Any problem fails, except:
-   the gains rule's errors are reported but allowed unless --strict-gains. knossos's robot file is from Daedalus
-   d4f0a6b, before PR #24 brought the training gains inside the MIT ranges (kp 800 / kd 12 here), so they fail the rule
-   until the next sync and retrain (S3). Drop the allowance then: the CI step should pass --strict-gains.
+   cross-check, and the MIT gains rule (kp <= 500, kd <= 5, t_ff +-24 N m, p_des, v_des). Since minos 0.4.0 the
+   rule checks linkage joints (RSU ankles, waist) at their crank motors, from the contract's `actuators` section
+   (training/locomotion/linkage_gains.py). Any problem fails; the
+   gains rule's errors fail only with --strict-gains, which CI passes. Without it they are reported and allowed.
 """
 from __future__ import annotations
 
