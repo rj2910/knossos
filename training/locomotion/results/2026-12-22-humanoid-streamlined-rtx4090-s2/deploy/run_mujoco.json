@@ -1,0 +1,29 @@
+{
+ "export": "training/locomotion/runs/streamlined-S2/S2-walk_k1/export",
+ "seconds": 10.0,
+ "final_mode": "policy",
+ "latched": [],
+ "transitions": [
+  [
+   0.2000000000000001,
+   "damping",
+   "ready",
+   "ready requested"
+  ],
+  [
+   3.204999999999954,
+   "ready",
+   "policy",
+   "policy started"
+  ]
+ ],
+ "inferences": 340,
+ "rejected": 0,
+ "commands_clipped": 0,
+ "ankle_guard_cuts": 0,
+ "ankle_speed_cuts": 0,
+ "ankle_max_overspeed": 0.0,
+ "watchdog_trips": 0,
+ "min_base_z": 0.6102528692909809,
+ "distance_x": 5.283870776631749
+}

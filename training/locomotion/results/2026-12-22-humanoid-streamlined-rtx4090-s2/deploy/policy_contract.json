@@ -1,0 +1,541 @@
+{
+  "format": "daedalus.policy_contract",
+  "version": 1,
+  "created": "2026-12-22T12:26:20+00:00",
+  "robot": "humanoid_streamlined",
+  "skill": "walk_k1",
+  "kind": "joystick",
+  "source": {
+    "run": "s2",
+    "params": "policy_latest.params",
+    "daedalus_commit": "4b04997bffa4368208b22d25efe9a4b82fcf8bd5",
+    "robot_config": "humanoid_streamlined.toml",
+    "mjcf": "sim/humanoid_streamlined/humanoid_streamlined.xml",
+    "spec": "spec/examples/humanoid_streamlined.robot.json"
+  },
+  "onnx": {
+    "file": "policy.onnx",
+    "sha256": "99c0d37cd0762a1e5b71d5a77d0e8c916b93b92e842d785bbc52794730d95e19",
+    "input": "obs",
+    "output": "action",
+    "input_size": 235,
+    "output_size": 12,
+    "dtype": "float32",
+    "normaliser": "folded into the graph"
+  },
+  "timing": {
+    "policy_dt": 0.02,
+    "physics_dt": 0.005,
+    "pd": "joint-space PD at the physics rate: tau = clip(kp (target - q) - kd qd, +-effort_limit)"
+  },
+  "joints": [
+    {
+      "name": "hip_pitch_left",
+      "default_position": -0.25,
+      "kp": 500.0,
+      "kd": 5.0,
+      "effort_limit": 200.0,
+      "velocity_limit": null,
+      "position_limit": [
+        -1.91986,
+        0.698132
+      ],
+      "armature": 0.04539
+    },
+    {
+      "name": "hip_roll_left",
+      "default_position": 0.0,
+      "kp": 500.0,
+      "kd": 5.0,
+      "effort_limit": 142.0,
+      "velocity_limit": null,
+      "position_limit": [
+        -0.349066,
+        0.785398
+      ],
+      "armature": 1.31769
+    },
+    {
+      "name": "hip_yaw_left",
+      "default_position": 0.0,
+      "kp": 500.0,
+      "kd": 5.0,
+      "effort_limit": 105.0,
+      "velocity_limit": null,
+      "position_limit": [
+        -0.785398,
+        0.785398
+      ],
+      "armature": 0.0223274
+    },
+    {
+      "name": "knee_left",
+      "default_position": 0.5,
+      "kp": 500.0,
+      "kd": 5.0,
+      "effort_limit": 200.0,
+      "velocity_limit": null,
+      "position_limit": [
+        0.0,
+        2.61799
+      ],
+      "armature": 0.04539
+    },
+    {
+      "name": "ankle_pitch_left",
+      "default_position": -0.25,
+      "kp": 600.0,
+      "kd": 7.5,
+      "effort_limit": 161.0,
+      "velocity_limit": null,
+      "position_limit": [
+        -0.698132,
+        0.698132
+      ],
+      "armature": 0.0446548
+    },
+    {
+      "name": "ankle_roll_left",
+      "default_position": 0.0,
+      "kp": 450.0,
+      "kd": 5.5,
+      "effort_limit": 173.1,
+      "velocity_limit": null,
+      "position_limit": [
+        -0.349066,
+        0.349066
+      ],
+      "armature": 0.0335407
+    },
+    {
+      "name": "hip_pitch_right",
+      "default_position": -0.25,
+      "kp": 500.0,
+      "kd": 5.0,
+      "effort_limit": 200.0,
+      "velocity_limit": null,
+      "position_limit": [
+        -1.91986,
+        0.698132
+      ],
+      "armature": 0.04539
+    },
+    {
+      "name": "hip_roll_right",
+      "default_position": 0.0,
+      "kp": 500.0,
+      "kd": 5.0,
+      "effort_limit": 142.0,
+      "velocity_limit": null,
+      "position_limit": [
+        -0.785398,
+        0.349066
+      ],
+      "armature": 1.31769
+    },
+    {
+      "name": "hip_yaw_right",
+      "default_position": 0.0,
+      "kp": 500.0,
+      "kd": 5.0,
+      "effort_limit": 105.0,
+      "velocity_limit": null,
+      "position_limit": [
+        -0.785398,
+        0.785398
+      ],
+      "armature": 0.0223274
+    },
+    {
+      "name": "knee_right",
+      "default_position": 0.5,
+      "kp": 500.0,
+      "kd": 5.0,
+      "effort_limit": 200.0,
+      "velocity_limit": null,
+      "position_limit": [
+        0.0,
+        2.61799
+      ],
+      "armature": 0.04539
+    },
+    {
+      "name": "ankle_pitch_right",
+      "default_position": -0.25,
+      "kp": 600.0,
+      "kd": 7.5,
+      "effort_limit": 161.0,
+      "velocity_limit": null,
+      "position_limit": [
+        -0.698132,
+        0.698132
+      ],
+      "armature": 0.0446548
+    },
+    {
+      "name": "ankle_roll_right",
+      "default_position": 0.0,
+      "kp": 450.0,
+      "kd": 5.5,
+      "effort_limit": 173.1,
+      "velocity_limit": null,
+      "position_limit": [
+        -0.349066,
+        0.349066
+      ],
+      "armature": 0.0335407
+    }
+  ],
+  "held_joints": [
+    {
+      "name": "waist_yaw",
+      "default_position": 0.0,
+      "kp": 200.0,
+      "kd": 5.0,
+      "effort_limit": 60.0,
+      "velocity_limit": null,
+      "position_limit": [
+        -2.61799,
+        2.61799
+      ],
+      "armature": 0.00908343
+    },
+    {
+      "name": "waist_roll",
+      "default_position": 0.0,
+      "kp": 200.0,
+      "kd": 4.3,
+      "effort_limit": 148.2,
+      "velocity_limit": null,
+      "position_limit": [
+        -0.523599,
+        0.523599
+      ],
+      "armature": 0.0395558
+    },
+    {
+      "name": "waist_pitch",
+      "default_position": 0.0,
+      "kp": 200.0,
+      "kd": 4.3,
+      "effort_limit": 108.5,
+      "velocity_limit": null,
+      "position_limit": [
+        -0.523599,
+        0.698132
+      ],
+      "armature": 0.024143
+    },
+    {
+      "name": "shoulder_pitch_left",
+      "default_position": 0.0,
+      "kp": 60.0,
+      "kd": 1.5,
+      "effort_limit": 60.0,
+      "velocity_limit": null,
+      "position_limit": [
+        -3.14159,
+        1.0472
+      ],
+      "armature": 0.00908343
+    },
+    {
+      "name": "shoulder_roll_left",
+      "default_position": 0.1,
+      "kp": 60.0,
+      "kd": 1.5,
+      "effort_limit": 60.0,
+      "velocity_limit": null,
+      "position_limit": [
+        0.0,
+        1.5708
+      ],
+      "armature": 0.00908343
+    },
+    {
+      "name": "shoulder_yaw_left",
+      "default_position": 0.0,
+      "kp": 40.0,
+      "kd": 1.0,
+      "effort_limit": 34.0,
+      "velocity_limit": null,
+      "position_limit": [
+        -1.5708,
+        1.5708
+      ],
+      "armature": 0.00635105
+    },
+    {
+      "name": "elbow_left",
+      "default_position": -0.52,
+      "kp": 40.0,
+      "kd": 1.0,
+      "effort_limit": 34.0,
+      "velocity_limit": null,
+      "position_limit": [
+        -2.0944,
+        0.0
+      ],
+      "armature": 0.00635105
+    },
+    {
+      "name": "wrist_roll_left",
+      "default_position": 0.0,
+      "kp": 8.0,
+      "kd": 0.2,
+      "effort_limit": 4.9,
+      "velocity_limit": null,
+      "position_limit": [
+        -2.61799,
+        2.61799
+      ],
+      "armature": 0.0256676
+    },
+    {
+      "name": "wrist_pitch_left",
+      "default_position": 0.0,
+      "kp": 8.0,
+      "kd": 0.2,
+      "effort_limit": 4.9,
+      "velocity_limit": null,
+      "position_limit": [
+        -1.5708,
+        1.5708
+      ],
+      "armature": 0.0256676
+    },
+    {
+      "name": "wrist_yaw_left",
+      "default_position": 0.0,
+      "kp": 8.0,
+      "kd": 0.2,
+      "effort_limit": 4.9,
+      "velocity_limit": null,
+      "position_limit": [
+        -1.5708,
+        1.5708
+      ],
+      "armature": 0.0256676
+    },
+    {
+      "name": "shoulder_pitch_right",
+      "default_position": 0.0,
+      "kp": 60.0,
+      "kd": 1.5,
+      "effort_limit": 60.0,
+      "velocity_limit": null,
+      "position_limit": [
+        -3.14159,
+        1.0472
+      ],
+      "armature": 0.00908343
+    },
+    {
+      "name": "shoulder_roll_right",
+      "default_position": -0.1,
+      "kp": 60.0,
+      "kd": 1.5,
+      "effort_limit": 60.0,
+      "velocity_limit": null,
+      "position_limit": [
+        -1.5708,
+        0.0
+      ],
+      "armature": 0.00908343
+    },
+    {
+      "name": "shoulder_yaw_right",
+      "default_position": 0.0,
+      "kp": 40.0,
+      "kd": 1.0,
+      "effort_limit": 34.0,
+      "velocity_limit": null,
+      "position_limit": [
+        -1.5708,
+        1.5708
+      ],
+      "armature": 0.00635105
+    },
+    {
+      "name": "elbow_right",
+      "default_position": -0.52,
+      "kp": 40.0,
+      "kd": 1.0,
+      "effort_limit": 34.0,
+      "velocity_limit": null,
+      "position_limit": [
+        -2.0944,
+        0.0
+      ],
+      "armature": 0.00635105
+    },
+    {
+      "name": "wrist_roll_right",
+      "default_position": 0.0,
+      "kp": 8.0,
+      "kd": 0.2,
+      "effort_limit": 4.9,
+      "velocity_limit": null,
+      "position_limit": [
+        -2.61799,
+        2.61799
+      ],
+      "armature": 0.0256676
+    },
+    {
+      "name": "wrist_pitch_right",
+      "default_position": 0.0,
+      "kp": 8.0,
+      "kd": 0.2,
+      "effort_limit": 4.9,
+      "velocity_limit": null,
+      "position_limit": [
+        -1.5708,
+        1.5708
+      ],
+      "armature": 0.0256676
+    },
+    {
+      "name": "wrist_yaw_right",
+      "default_position": 0.0,
+      "kp": 8.0,
+      "kd": 0.2,
+      "effort_limit": 4.9,
+      "velocity_limit": null,
+      "position_limit": [
+        -1.5708,
+        1.5708
+      ],
+      "armature": 0.0256676
+    },
+    {
+      "name": "neck_yaw",
+      "default_position": 0.0,
+      "kp": 8.0,
+      "kd": 0.2,
+      "effort_limit": 4.9,
+      "velocity_limit": null,
+      "position_limit": [
+        -1.39626,
+        1.39626
+      ],
+      "armature": 0.0256676
+    },
+    {
+      "name": "neck_pitch",
+      "default_position": 0.0,
+      "kp": 8.0,
+      "kd": 0.2,
+      "effort_limit": 4.9,
+      "velocity_limit": null,
+      "position_limit": [
+        -0.523599,
+        0.523599
+      ],
+      "armature": 0.0256676
+    }
+  ],
+  "action": {
+    "size": 12,
+    "clip": [
+      -1.0,
+      1.0
+    ],
+    "scale": 0.25,
+    "target": "default_position + scale * clip(action)",
+    "latency_trained_steps": [
+      0,
+      1
+    ]
+  },
+  "observation": {
+    "frame_size": 47,
+    "history": 5,
+    "size": 235,
+    "history_layout": "frames concatenated oldest first, newest last; at start every slot holds the first frame",
+    "terms": [
+      {
+        "name": "base_angular_velocity",
+        "size": 3,
+        "scale": 0.25,
+        "frame": "root body",
+        "unit": "rad/s",
+        "source": "IMU gyro"
+      },
+      {
+        "name": "projected_gravity",
+        "size": 3,
+        "scale": 1.0,
+        "frame": "root body",
+        "meaning": "unit gravity direction; [0, 0, -1] when upright",
+        "source": "IMU orientation"
+      },
+      {
+        "name": "velocity_command",
+        "size": 3,
+        "scale": 1.0,
+        "meaning": "[vx (m/s), vy (m/s), wz (rad/s)] in the heading frame",
+        "ranges": {
+          "vx": [
+            -0.8,
+            1.5
+          ],
+          "vy": [
+            -0.5,
+            0.5
+          ],
+          "wz": [
+            -1.8,
+            1.8
+          ]
+        }
+      },
+      {
+        "name": "joint_position",
+        "size": 12,
+        "scale": 1.0,
+        "offset": "default_position",
+        "unit": "rad",
+        "order": "joints"
+      },
+      {
+        "name": "joint_velocity",
+        "size": 12,
+        "scale": 0.05,
+        "unit": "rad/s",
+        "order": "joints"
+      },
+      {
+        "name": "last_action",
+        "size": 12,
+        "scale": 1.0,
+        "meaning": "the previous output of this policy, clipped"
+      },
+      {
+        "name": "gait_clock",
+        "size": 2,
+        "scale": 1.0,
+        "meaning": "[sin(2 pi phase), cos(2 pi phase)]",
+        "phase_rate_hz": 1.5,
+        "phase_start": 0.0
+      }
+    ]
+  },
+  "limits_in_training": {
+    "max_tilt_deg": 59.99999999999999,
+    "fall_height_m": 0.45,
+    "motor_limits": true,
+    "bus_voltage": 48.0,
+    "torque_margin": 0.0
+  },
+  "sensors": [
+    "imu_gyro",
+    "imu_orientation",
+    "joint_position",
+    "joint_velocity"
+  ],
+  "export_check": {
+    "observations": 256,
+    "max_abs_diff_vs_brax": 1.5795230865478516e-06
+  }
+}
