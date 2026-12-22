@@ -26,7 +26,7 @@ cfg = load_config(str(LOCO / "robots/humanoid_streamlined.toml"))
 robot = build(cfg, for_training=True)
 task = json.loads((RUN / "run.json").read_text())["task"]
 n = len(robot.policy_idx)
-obs_size = {"state": (n * 3 + 11,), "privileged_state": (n * 3 + 11 + 3 + 1 + 2 + 2 + len(robot.joint_names),)}
+obs_size = {"state": ((n * 3 + 11) * int(task.get("obs_history", 1)),), "privileged_state": (n * 3 + 11 + 3 + 1 + 2 + 2 + len(robot.joint_names),)}
 policy, _ = sim2sim.load_policy(RUN, obs_size, n)
 dt, ts = cfg["model"]["ctrl_dt"], 0.002
 m = sim2sim.full_model(robot, cfg, ts, False, None)

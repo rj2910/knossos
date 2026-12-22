@@ -8,6 +8,11 @@ Runpod's live list prices, read 2026-12-22 00:5x UTC. Every paid step below wait
 motor's speed, which S2 should fix. Push test (`walk_checks.py`): 48 of 48 stay up at 200 N and 0.5 m/s (the
 walker: 19 %). Ankle cranks: short spikes over the half-peak cap, both at once only for about 2 ms. Results:
 `training/locomotion/results/2026-12-22-humanoid-streamlined-rtx4090-s1/`.
+**S2 ran** (`--skill walk_k1 --real-motors`, from scratch because the 5-frame history doesn't fit S1's weights; 64 min,
+~$1.05): no leg joint past its motor's rated speed (knees 7.6 rad/s, S1 10.0), 750 of 750 push runs stay up including
+300 N, 9 of 9 sim-to-sim checks, both ankle cranks never over the cap together. Misses: final eval episode 984 (mark
+990) and velocity error 0.162 m/s (mark 0.15) on the wider K1 ranges; single cranks still spike to 85 N m. Results:
+`training/locomotion/results/2026-12-22-humanoid-streamlined-rtx4090-s2/`.
 
 ## Why
 
@@ -62,7 +67,7 @@ but the policy drives the same 12 leg joints, so throughput should be similar (1
 | # | Run | Steps | Expected pod time | Expected cost | Hard cap (CAP_HOURS) | Worst case |
 |---|---|---|---|---|---|---|
 | S1 | **Baseline walk**: run 3's recipe on the streamlined robot, `--real-motors`, today's command ranges. **Done 22 Dec without `--real-motors`: walks, 35 min, ~$0.72** | 200M | ~35 min | **~$0.52** | 1 h | $1.19 |
-| S2 | **K1 walk**: `--skill walk_k1` (5-frame history, −0.8 to 1.5 m/s, ±0.5 m/s, ±1.8 rad/s), fine-tuned from S1 | 400M | ~60 min | **~$0.89** | 1.5 h | $1.63 |
+| S2 | **K1 walk**: `--skill walk_k1` (5-frame history, −0.8 to 1.5 m/s, ±0.5 m/s, ±1.8 rad/s), fine-tuned from S1. **Done 22 Dec from scratch (history doesn't fit S1): no speed spike, all pushes, misses 990 / 0.15 marks, 64 min, ~$1.05** | 400M | ~60 min | **~$0.89** | 1.5 h | $1.63 |
 | S3 | Two retries of S1 or S2 after a reward or gain change (the usual case: run 1 and run 2 each needed one) | 2 × 200–400M | ~1–2 h | **~$0.89–1.78** | 1.5 h each | $3.26 |
 | | **Total** | | | **~$2.30–3.20** | | **~$6.10** |
 

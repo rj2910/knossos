@@ -1,0 +1,6141 @@
+{
+ "protocol": {
+  "speeds_mps": [
+   0.25,
+   0.33,
+   0.5,
+   0.67,
+   1.0
+  ],
+  "forces_n": [
+   100,
+   200,
+   300
+  ],
+  "sides": [
+   "front",
+   "back",
+   "left",
+   "right"
+  ],
+  "push_s": 0.1,
+  "push_at_s": [
+   4.0,
+   "and half a gait cycle later"
+  ],
+  "after_s": 4.6,
+  "masses_kg": [
+   46.0,
+   46.24,
+   46.48,
+   46.72,
+   46.96,
+   47.2
+  ],
+  "model": "full scene.xml, 500 Hz"
+ },
+ "summary": {
+  "0 N @ 0.25 m/s": {
+   "stayed_up": 6,
+   "runs": 6,
+   "share": 1.0
+  },
+  "0 N @ 0.33 m/s": {
+   "stayed_up": 6,
+   "runs": 6,
+   "share": 1.0
+  },
+  "0 N @ 0.50 m/s": {
+   "stayed_up": 6,
+   "runs": 6,
+   "share": 1.0
+  },
+  "0 N @ 0.67 m/s": {
+   "stayed_up": 6,
+   "runs": 6,
+   "share": 1.0
+  },
+  "0 N @ 1.00 m/s": {
+   "stayed_up": 6,
+   "runs": 6,
+   "share": 1.0
+  },
+  "100 N @ 0.25 m/s": {
+   "stayed_up": 48,
+   "runs": 48,
+   "share": 1.0
+  },
+  "100 N @ 0.33 m/s": {
+   "stayed_up": 48,
+   "runs": 48,
+   "share": 1.0
+  },
+  "100 N @ 0.50 m/s": {
+   "stayed_up": 48,
+   "runs": 48,
+   "share": 1.0
+  },
+  "100 N @ 0.67 m/s": {
+   "stayed_up": 48,
+   "runs": 48,
+   "share": 1.0
+  },
+  "100 N @ 1.00 m/s": {
+   "stayed_up": 48,
+   "runs": 48,
+   "share": 1.0
+  },
+  "200 N @ 0.25 m/s": {
+   "stayed_up": 48,
+   "runs": 48,
+   "share": 1.0
+  },
+  "200 N @ 0.33 m/s": {
+   "stayed_up": 48,
+   "runs": 48,
+   "share": 1.0
+  },
+  "200 N @ 0.50 m/s": {
+   "stayed_up": 48,
+   "runs": 48,
+   "share": 1.0
+  },
+  "200 N @ 0.67 m/s": {
+   "stayed_up": 48,
+   "runs": 48,
+   "share": 1.0
+  },
+  "200 N @ 1.00 m/s": {
+   "stayed_up": 48,
+   "runs": 48,
+   "share": 1.0
+  },
+  "300 N @ 0.25 m/s": {
+   "stayed_up": 48,
+   "runs": 48,
+   "share": 1.0
+  },
+  "300 N @ 0.33 m/s": {
+   "stayed_up": 48,
+   "runs": 48,
+   "share": 1.0
+  },
+  "300 N @ 0.50 m/s": {
+   "stayed_up": 48,
+   "runs": 48,
+   "share": 1.0
+  },
+  "300 N @ 0.67 m/s": {
+   "stayed_up": 48,
+   "runs": 48,
+   "share": 1.0
+  },
+  "300 N @ 1.00 m/s": {
+   "stayed_up": 48,
+   "runs": 48,
+   "share": 1.0
+  }
+ },
+ "runs": [
+  {
+   "mass_kg": 46.0,
+   "speed": 0.25,
+   "force_n": 0,
+   "side": "none",
+   "at_s": 0.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.33,
+   "force_n": 0,
+   "side": "none",
+   "at_s": 0.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.5,
+   "force_n": 0,
+   "side": "none",
+   "at_s": 0.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.67,
+   "force_n": 0,
+   "side": "none",
+   "at_s": 0.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 1.0,
+   "force_n": 0,
+   "side": "none",
+   "at_s": 0.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.25,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.25,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.25,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.25,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.25,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.25,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.25,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.25,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.25,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.25,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.25,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.25,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.25,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.25,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.25,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.25,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.25,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.25,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.25,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.25,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.25,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.25,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.25,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.25,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.33,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.33,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.33,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.33,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.33,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.33,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.33,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.33,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.33,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.33,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.33,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.33,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.33,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.33,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.33,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.33,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.33,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.33,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.33,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.33,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.33,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.33,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.33,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.33,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.5,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.5,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.5,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.5,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.5,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.5,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.5,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.5,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.5,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.5,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.5,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.5,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.5,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.5,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.5,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.5,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.5,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.5,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.5,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.5,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.5,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.5,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.5,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.5,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.67,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.67,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.67,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.67,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.67,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.67,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.67,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.67,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.67,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.67,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.67,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.67,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.67,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.67,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.67,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.67,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.67,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.67,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.67,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.67,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.67,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.67,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.67,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 0.67,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 1.0,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 1.0,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 1.0,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 1.0,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 1.0,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 1.0,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 1.0,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 1.0,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 1.0,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 1.0,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 1.0,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 1.0,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 1.0,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 1.0,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 1.0,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 1.0,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 1.0,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 1.0,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 1.0,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 1.0,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 1.0,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 1.0,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 1.0,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.0,
+   "speed": 1.0,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.25,
+   "force_n": 0,
+   "side": "none",
+   "at_s": 0.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.33,
+   "force_n": 0,
+   "side": "none",
+   "at_s": 0.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.5,
+   "force_n": 0,
+   "side": "none",
+   "at_s": 0.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.67,
+   "force_n": 0,
+   "side": "none",
+   "at_s": 0.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 1.0,
+   "force_n": 0,
+   "side": "none",
+   "at_s": 0.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.25,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.25,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.25,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.25,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.25,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.25,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.25,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.25,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.25,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.25,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.25,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.25,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.25,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.25,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.25,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.25,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.25,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.25,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.25,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.25,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.25,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.25,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.25,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.25,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.33,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.33,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.33,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.33,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.33,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.33,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.33,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.33,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.33,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.33,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.33,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.33,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.33,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.33,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.33,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.33,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.33,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.33,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.33,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.33,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.33,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.33,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.33,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.33,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.5,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.5,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.5,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.5,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.5,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.5,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.5,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.5,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.5,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.5,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.5,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.5,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.5,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.5,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.5,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.5,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.5,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.5,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.5,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.5,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.5,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.5,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.5,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.5,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.67,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.67,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.67,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.67,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.67,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.67,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.67,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.67,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.67,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.67,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.67,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.67,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.67,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.67,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.67,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.67,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.67,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.67,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.67,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.67,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.67,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.67,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.67,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 0.67,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 1.0,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 1.0,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 1.0,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 1.0,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 1.0,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 1.0,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 1.0,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 1.0,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 1.0,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 1.0,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 1.0,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 1.0,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 1.0,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 1.0,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 1.0,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 1.0,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 1.0,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 1.0,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 1.0,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 1.0,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 1.0,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 1.0,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 1.0,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.24,
+   "speed": 1.0,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.25,
+   "force_n": 0,
+   "side": "none",
+   "at_s": 0.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.33,
+   "force_n": 0,
+   "side": "none",
+   "at_s": 0.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.5,
+   "force_n": 0,
+   "side": "none",
+   "at_s": 0.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.67,
+   "force_n": 0,
+   "side": "none",
+   "at_s": 0.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 1.0,
+   "force_n": 0,
+   "side": "none",
+   "at_s": 0.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.25,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.25,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.25,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.25,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.25,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.25,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.25,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.25,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.25,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.25,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.25,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.25,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.25,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.25,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.25,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.25,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.25,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.25,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.25,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.25,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.25,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.25,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.25,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.25,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.33,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.33,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.33,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.33,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.33,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.33,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.33,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.33,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.33,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.33,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.33,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.33,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.33,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.33,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.33,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.33,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.33,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.33,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.33,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.33,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.33,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.33,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.33,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.33,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.5,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.5,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.5,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.5,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.5,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.5,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.5,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.5,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.5,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.5,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.5,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.5,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.5,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.5,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.5,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.5,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.5,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.5,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.5,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.5,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.5,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.5,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.5,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.5,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.67,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.67,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.67,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.67,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.67,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.67,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.67,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.67,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.67,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.67,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.67,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.67,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.67,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.67,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.67,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.67,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.67,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.67,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.67,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.67,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.67,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.67,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.67,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 0.67,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 1.0,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 1.0,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 1.0,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 1.0,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 1.0,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 1.0,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 1.0,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 1.0,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 1.0,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 1.0,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 1.0,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 1.0,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 1.0,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 1.0,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 1.0,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 1.0,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 1.0,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 1.0,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 1.0,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 1.0,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 1.0,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 1.0,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 1.0,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.48,
+   "speed": 1.0,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.25,
+   "force_n": 0,
+   "side": "none",
+   "at_s": 0.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.33,
+   "force_n": 0,
+   "side": "none",
+   "at_s": 0.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.5,
+   "force_n": 0,
+   "side": "none",
+   "at_s": 0.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.67,
+   "force_n": 0,
+   "side": "none",
+   "at_s": 0.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 1.0,
+   "force_n": 0,
+   "side": "none",
+   "at_s": 0.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.25,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.25,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.25,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.25,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.25,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.25,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.25,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.25,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.25,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.25,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.25,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.25,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.25,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.25,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.25,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.25,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.25,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.25,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.25,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.25,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.25,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.25,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.25,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.25,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.33,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.33,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.33,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.33,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.33,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.33,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.33,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.33,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.33,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.33,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.33,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.33,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.33,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.33,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.33,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.33,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.33,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.33,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.33,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.33,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.33,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.33,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.33,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.33,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.5,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.5,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.5,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.5,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.5,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.5,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.5,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.5,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.5,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.5,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.5,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.5,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.5,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.5,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.5,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.5,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.5,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.5,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.5,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.5,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.5,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.5,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.5,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.5,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.67,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.67,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.67,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.67,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.67,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.67,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.67,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.67,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.67,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.67,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.67,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.67,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.67,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.67,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.67,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.67,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.67,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.67,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.67,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.67,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.67,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.67,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.67,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 0.67,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 1.0,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 1.0,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 1.0,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 1.0,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 1.0,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 1.0,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 1.0,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 1.0,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 1.0,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 1.0,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 1.0,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 1.0,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 1.0,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 1.0,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 1.0,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 1.0,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 1.0,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 1.0,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 1.0,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 1.0,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 1.0,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 1.0,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 1.0,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.72,
+   "speed": 1.0,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.25,
+   "force_n": 0,
+   "side": "none",
+   "at_s": 0.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.33,
+   "force_n": 0,
+   "side": "none",
+   "at_s": 0.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.5,
+   "force_n": 0,
+   "side": "none",
+   "at_s": 0.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.67,
+   "force_n": 0,
+   "side": "none",
+   "at_s": 0.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 1.0,
+   "force_n": 0,
+   "side": "none",
+   "at_s": 0.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.25,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.25,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.25,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.25,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.25,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.25,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.25,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.25,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.25,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.25,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.25,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.25,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.25,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.25,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.25,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.25,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.25,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.25,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.25,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.25,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.25,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.25,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.25,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.25,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.33,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.33,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.33,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.33,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.33,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.33,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.33,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.33,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.33,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.33,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.33,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.33,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.33,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.33,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.33,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.33,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.33,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.33,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.33,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.33,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.33,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.33,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.33,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.33,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.5,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.5,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.5,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.5,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.5,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.5,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.5,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.5,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.5,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.5,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.5,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.5,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.5,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.5,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.5,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.5,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.5,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.5,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.5,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.5,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.5,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.5,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.5,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.5,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.67,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.67,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.67,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.67,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.67,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.67,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.67,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.67,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.67,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.67,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.67,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.67,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.67,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.67,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.67,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.67,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.67,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.67,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.67,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.67,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.67,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.67,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.67,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 0.67,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 1.0,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 1.0,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 1.0,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 1.0,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 1.0,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 1.0,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 1.0,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 1.0,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 1.0,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 1.0,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 1.0,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 1.0,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 1.0,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 1.0,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 1.0,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 1.0,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 1.0,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 1.0,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 1.0,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 1.0,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 1.0,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 1.0,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 1.0,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 46.96,
+   "speed": 1.0,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.25,
+   "force_n": 0,
+   "side": "none",
+   "at_s": 0.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.33,
+   "force_n": 0,
+   "side": "none",
+   "at_s": 0.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.5,
+   "force_n": 0,
+   "side": "none",
+   "at_s": 0.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.67,
+   "force_n": 0,
+   "side": "none",
+   "at_s": 0.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 1.0,
+   "force_n": 0,
+   "side": "none",
+   "at_s": 0.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.25,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.25,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.25,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.25,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.25,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.25,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.25,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.25,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.25,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.25,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.25,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.25,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.25,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.25,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.25,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.25,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.25,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.25,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.25,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.25,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.25,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.25,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.25,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.25,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.33,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.33,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.33,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.33,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.33,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.33,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.33,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.33,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.33,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.33,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.33,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.33,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.33,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.33,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.33,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.33,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.33,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.33,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.33,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.33,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.33,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.33,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.33,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.33,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.5,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.5,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.5,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.5,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.5,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.5,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.5,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.5,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.5,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.5,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.5,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.5,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.5,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.5,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.5,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.5,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.5,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.5,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.5,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.5,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.5,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.5,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.5,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.5,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.67,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.67,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.67,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.67,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.67,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.67,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.67,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.67,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.67,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.67,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.67,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.67,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.67,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.67,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.67,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.67,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.67,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.67,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.67,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.67,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.67,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.67,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.67,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 0.67,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 1.0,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 1.0,
+   "force_n": 100,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 1.0,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 1.0,
+   "force_n": 100,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 1.0,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 1.0,
+   "force_n": 100,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 1.0,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 1.0,
+   "force_n": 100,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 1.0,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 1.0,
+   "force_n": 200,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 1.0,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 1.0,
+   "force_n": 200,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 1.0,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 1.0,
+   "force_n": 200,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 1.0,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 1.0,
+   "force_n": 200,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 1.0,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 1.0,
+   "force_n": 300,
+   "side": "front",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 1.0,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 1.0,
+   "force_n": 300,
+   "side": "back",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 1.0,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 1.0,
+   "force_n": 300,
+   "side": "left",
+   "at_s": 4.333,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 1.0,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.0,
+   "fell_at": null
+  },
+  {
+   "mass_kg": 47.2,
+   "speed": 1.0,
+   "force_n": 300,
+   "side": "right",
+   "at_s": 4.333,
+   "fell_at": null
+  }
+ ]
+}
