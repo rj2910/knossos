@@ -72,7 +72,7 @@ that it walks. Locally (Apple M-series CPU) the smoke training takes about 2 min
 ```bash
 cd training/locomotion
 uv run export_sim2real.py runs/<run>      # -> runs/<run>/export/: policy.onnx, policy_contract.json, sim2real.yaml
-# check it with minos, the owner of the contract (pinned in inputs.lock.json: v0.3.0):
+# check it with minos, the owner of the contract (pinned in inputs.lock.json: v0.4.0):
 cd ../.. && uv run tools/check_export.py training/locomotion/runs/<run>/export --minos <minos checkout at the tag>
 ```
 
@@ -84,10 +84,11 @@ Known: the position limits come from the MJCF's 6-digit joint ranges, so `sim2re
 (31 warnings on `humanoid_streamlined`), and `--strict` fails. The fix belongs in icarus's MJCF writer, not here.
 `tools/check_export.py` runs `minos.contract.load` on the export (what the runtime will run) and minos's
 `spec/sim2real.py` with the robot spec and motor catalog. That includes the MIT gains rule: kp <= 500, kd <= 5,
-t_ff +-24 N m. CI runs it with `--strict-gains`, so a gains-rule error fails the build. Since the sync from Daedalus
-f5e5b5f, the direct-drive joints pass (kp 500 / kd 5). The ankles' virtual pitch and roll joints still fail
-(kp 600 / kd 7.5 and kd 5.5): minos v0.3.0 checks them in joint space, while the robot file caps them at the two
-crank motors (worst crank kp 390 / kd 4.83). That's open between minos and Daedalus. CI exports the K1 smoke policy and runs this check on every push. The exported files go under `runs/`, which is
+t_ff +-24 N m. CI runs it with `--strict-gains`, so a gains-rule error fails the build. The parallel ankles and the waist are
+checked at their crank motors (minos 0.4.0). `export_policy.py` writes the contract's `actuators` section with
+`linkage_gains.py`: one entry per crank motor, with its worst-case kp and kd over the joints' range, as
+K_crank = J^-T K J^-1 (Daedalus `engine/ankle/rsu.py`). The kp and kd come from the robot file. At Daedalus
+f5e5b5f: ankle cranks kp 389.5 / kd 4.83, waist cranks kp 228.2 / kd 4.91, all inside 500 / 5. CI exports the K1 smoke policy and runs this check on every push. The exported files go under `runs/`, which is
 git-ignored: **policies never go into git.**
 
 ## A GPU run, and what it costs

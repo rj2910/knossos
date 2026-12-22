@@ -38,7 +38,8 @@
   "knossos_own": [
     "training/locomotion/export_policy.py",
     "training/locomotion/export_sim2real.py",
-    "training/locomotion/gains.py"
+    "training/locomotion/gains.py",
+    "training/locomotion/linkage_gains.py"
   ],
   "export_policy": {
     "file": "training/locomotion/export_policy.py",
@@ -46,7 +47,7 @@
     "commit": "835ec250fc0c2414af358cc60ccf21cf7509191e",
     "last_change": "e54c9ab 2026-12-21 K1 lessons: export policies as ONNX with a checked policy contract",
     "blob": "f6c2f1aae263d5f3fad3541cdb817acd7a3da113",
-    "copied": "verbatim; export_sim2real.py wraps it and adds sim2real.yaml (minos v0.1.0)"
+    "copied": "verbatim from PR #11, plus 4 lines in main() (knossos, 2026-12-22): the contract's `actuators` section from linkage_gains.py for minos >= 0.4.0"
   },
   "skipped": [
     "training/locomotion/deploy_parity.py"

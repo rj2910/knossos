@@ -31,7 +31,7 @@ FILES = [
 # Files under FOLDERS that knossos adds itself, kept when Daedalus doesn't have them. export_policy.py is Daedalus
 # PR #11's (claude/k1-followups, not merged into the deploy branch): once it merges, the sync takes Daedalus's copy.
 KNOSSOS_OWN = {"training/locomotion/export_policy.py", "training/locomotion/export_sim2real.py",
-               "training/locomotion/gains.py"}  # gains.py: from Daedalus #28 (closed unmerged); knossos owns it
+               "training/locomotion/gains.py", "training/locomotion/linkage_gains.py"}  # gains.py: from Daedalus #28 (closed unmerged); knossos owns it
 # Daedalus files under FOLDERS that the sync never copies. deploy_parity.py (PR #11, PR #28) imports Daedalus's
 # deploy/ runtime, which is theseus's and not in knossos, so it can't run here; the parity check belongs in theseus.
 SKIP = {"training/locomotion/deploy_parity.py"}

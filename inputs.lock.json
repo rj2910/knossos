@@ -10,8 +10,8 @@
   ],
   "minos": {
     "repo": "https://github.com/rj2910/minos.git",
-    "tag": "v0.3.0",
-    "commit": "c279ea208d6e6124bd83586ad8d3a76819131dae",
+    "tag": "v0.4.0",
+    "commit": "96a91ffd8b195db0f1f4a89e6e72bbd435f28ccf",
     "note": "owner of the policy contract; tools/check_export.py and CI check every export with it"
   }
 }
