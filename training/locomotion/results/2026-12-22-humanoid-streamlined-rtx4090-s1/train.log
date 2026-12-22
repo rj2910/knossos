@@ -1,0 +1,126 @@
+[run_on_pod] start 2026-12-22T02:08:03Z, cap 1 h, repo https://github.com/rj2910/Daedalus.git, branch claude/streamlined-strength-pages-256158, robot robots/humanoid_streamlined.toml
+name, driver_version, memory.total [MiB]
+NVIDIA GeForce RTX 4090, 595.112.13, 24564 MiB
+W: https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/InRelease: Key is stored in legacy trusted.gpg keyring (/etc/apt/trusted.gpg), see the DEPRECATION section in apt-key(8) for details.
+debconf: delaying package configuration, since apt-utils is not installed
+[run_on_pod] commit 454d610
+   Updating https://github.com/google/brax (e92ec419b7c03679733dd6d4f0a62ce9caa41125)
+Downloading numpy (15.0MiB)
+Downloading aiohttp (1.8MiB)
+Downloading pygments (1.2MiB)
+Downloading cryptography (4.7MiB)
+Downloading nvidia-cuda-nvcc-cu12 (38.7MiB)
+Downloading jaxlib (79.5MiB)
+Downloading mujoco-mjx (7.1MiB)
+Downloading grpcio (7.0MiB)
+Downloading uvloop (4.3MiB)
+Downloading kiwisolver (1.4MiB)
+Downloading scipy (33.7MiB)
+Downloading nvidia-nccl-cu12 (321.0MiB)
+Downloading fonttools (6.4MiB)
+Downloading matplotlib (9.4MiB)
+Downloading nvidia-nvshmem-cu12 (652.8MiB)
+Downloading nvidia-cuda-cupti-cu12 (10.3MiB)
+Downloading orbax-checkpoint (1.4MiB)
+Downloading tensorstore (20.9MiB)
+Downloading nvidia-cufft-cu12 (191.6MiB)
+Downloading jax (3.5MiB)
+Downloading nvidia-cublas-cu12 (554.3MiB)
+Downloading pillow (6.8MiB)
+Downloading nvidia-cuda-runtime-cu12 (3.3MiB)
+Downloading nvidia-cudnn-cu12 (688.9MiB)
+Downloading mujoco-studio-wasm (2.4MiB)
+Downloading nvidia-cusolver-cu12 (322.5MiB)
+Downloading pyopengl (3.0MiB)
+Downloading nvidia-cuda-nvrtc-cu12 (85.4MiB)
+Downloading jax-cuda12-plugin (11.3MiB)
+Downloading mujoco-studio (7.7MiB)
+Downloading nvidia-cusparse-cu12 (349.5MiB)
+Downloading nvidia-cuda-cccl-cu12 (3.0MiB)
+Downloading jax-cuda12-pjrt (181.3MiB)
+Downloading imageio-ffmpeg (64.8MiB)
+Downloading mujoco-core (9.3MiB)
+Downloading nvidia-nvjitlink-cu12 (37.9MiB)
+ Downloading kiwisolver
+    Updated https://github.com/google/brax (e92ec419b7c03679733dd6d4f0a62ce9caa41125)
+   Building brax @ git+https://github.com/google/brax@e92ec419b7c03679733dd6d4f0a62ce9caa41125
+ Downloading aiohttp
+ Downloading mujoco-studio-wasm
+ Downloading pygments
+      Built brax @ git+https://github.com/google/brax@e92ec419b7c03679733dd6d4f0a62ce9caa41125
+ Downloading nvidia-cuda-runtime-cu12
+ Downloading jax
+ Downloading uvloop
+ Downloading cryptography
+ Downloading orbax-checkpoint
+ Downloading fonttools
+ Downloading mujoco-mjx
+ Downloading pillow
+ Downloading grpcio
+ Downloading mujoco-studio
+ Downloading mujoco-core
+ Downloading nvidia-cuda-cupti-cu12
+ Downloading jax-cuda12-plugin
+ Downloading matplotlib
+ Downloading nvidia-cuda-cccl-cu12
+ Downloading numpy
+ Downloading tensorstore
+ Downloading nvidia-nvjitlink-cu12
+ Downloading nvidia-cuda-nvcc-cu12
+ Downloading imageio-ffmpeg
+ Downloading scipy
+ Downloading nvidia-cuda-nvrtc-cu12
+ Downloading jaxlib
+ Downloading nvidia-cufft-cu12
+ Downloading pyopengl
+ Downloading jax-cuda12-pjrt
+ Downloading nvidia-cusolver-cu12
+ Downloading nvidia-nccl-cu12
+ Downloading nvidia-cusparse-cu12
+ Downloading nvidia-cublas-cu12
+ Downloading nvidia-cudnn-cu12
+ Downloading nvidia-nvshmem-cu12
+Installed 113 packages in 2.53s
+Failed to import warp: No module named 'warp'
+Failed to import mujoco_warp: No module named 'warp'
+run folder /workspace/runs/humanoid_streamlined-gpu-20261222-021035
+devices ['cuda:0']
+robot humanoid_streamlined: 12 policy joints, 47.4 kg
+[     93s] step           0  reward    -1.87  len     80  vel_err 0.758 m/s  sps nan
+W1222 02:12:39.816556    1619 cuda_timer.cc:88] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+W1222 02:12:42.211761    1622 cuda_timer.cc:88] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+[    266s] step  10,158,080  reward    34.56  len    628  vel_err 0.314 m/s  sps 79,701
+[    383s] step  20,316,160  reward    28.61  len    480  vel_err 0.277 m/s  sps 92,633
+[    479s] step  30,474,240  reward    29.01  len    458  vel_err 0.258 m/s  sps 115,841
+[    574s] step  40,632,320  reward    29.31  len    449  vel_err 0.237 m/s  sps 115,816
+[    669s] step  50,790,400  reward    26.25  len    406  vel_err 0.237 m/s  sps 115,901
+[    765s] step  60,948,480  reward    75.89  len    980  vel_err 0.193 m/s  sps 115,725
+[    860s] step  71,106,560  reward    79.65  len    984  vel_err 0.163 m/s  sps 115,774
+[    956s] step  81,264,640  reward    81.66  len    990  vel_err 0.148 m/s  sps 115,842
+[   1051s] step  91,422,720  reward    83.26  len   1000  vel_err 0.145 m/s  sps 115,863
+[   1146s] step 101,580,800  reward    83.57  len   1000  vel_err 0.143 m/s  sps 115,924
+[   1242s] step 111,738,880  reward    83.76  len    996  vel_err 0.137 m/s  sps 115,910
+[   1337s] step 121,896,960  reward    83.40  len    991  vel_err 0.136 m/s  sps 115,904
+[   1432s] step 132,055,040  reward    84.65  len   1000  vel_err 0.130 m/s  sps 115,893
+[   1528s] step 142,213,120  reward    84.42  len    998  vel_err 0.134 m/s  sps 115,939
+[   1623s] step 152,371,200  reward    83.99  len    992  vel_err 0.133 m/s  sps 115,899
+[   1718s] step 162,529,280  reward    85.15  len   1000  vel_err 0.130 m/s  sps 115,917
+[   1814s] step 172,687,360  reward    84.84  len    997  vel_err 0.130 m/s  sps 115,818
+[   1909s] step 182,845,440  reward    83.75  len    986  vel_err 0.132 m/s  sps 115,811
+[   2004s] step 193,003,520  reward    85.04  len    997  vel_err 0.126 m/s  sps 115,907
+[   2100s] step 203,161,600  reward    83.97  len    985  vel_err 0.130 m/s  sps 115,907
+training done in 2100 s
+/usr/lib/python3.12/subprocess.py:1885: RuntimeWarning: os.fork() was called. os.fork() is incompatible with multithreaded code, and JAX is multithreaded, so this will likely lead to a deadlock.
+  self.pid = _fork_exec(
+{
+  "fell": false,
+  "seconds": 20.98,
+  "script_seconds": 21.0,
+  "mean_abs_err_vx": 0.061343587934970856,
+  "mean_abs_err_vy": 0.037426214665174484,
+  "mean_abs_err_wz": 0.1184685006737709,
+  "mean_speed_when_moving": 0.5562050342559814,
+  "video": "rollout.mp4"
+}
+outputs in /workspace/runs/humanoid_streamlined-gpu-20261222-021035
+[run_on_pod] finished with status 0 at 2026-12-22T02:47:06Z

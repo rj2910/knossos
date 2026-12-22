@@ -1,8 +1,11 @@
 # Plan: a learned walking policy for `humanoid_streamlined`
 
 Written 2026-12-21 against `claude/streamlined-strength-pages-256158` @ 3b66c98 (what the site deploys). Prices are
-Runpod's live list prices, read 2026-12-22 00:5x UTC. **Nothing in this plan has been started, and no GPU time is
-booked: every paid step below waits for the owner's yes.**
+Runpod's live list prices, read 2026-12-22 00:5x UTC. Every paid step below waits for the owner's yes.
+
+**Progress (2026-12-22):** free prep done (PR #3). **S1 ran and walks**: 9 of 9 sim-to-sim checks, tracks 1.0 m/s,
+~$0.72, run without `--real-motors` because that flag is not on this branch yet. Its left knee spikes past its
+motor's speed, which S2 should fix. Results: `training/locomotion/results/2026-12-22-humanoid-streamlined-rtx4090-s1/`.
 
 ## Why
 
@@ -56,7 +59,7 @@ but the policy drives the same 12 leg joints, so throughput should be similar (1
 
 | # | Run | Steps | Expected pod time | Expected cost | Hard cap (CAP_HOURS) | Worst case |
 |---|---|---|---|---|---|---|
-| S1 | **Baseline walk**: run 3's recipe on the streamlined robot, `--real-motors`, today's command ranges | 200M | ~35 min | **~$0.52** | 1 h | $1.19 |
+| S1 | **Baseline walk**: run 3's recipe on the streamlined robot, `--real-motors`, today's command ranges. **Done 22 Dec without `--real-motors`: walks, 35 min, ~$0.72** | 200M | ~35 min | **~$0.52** | 1 h | $1.19 |
 | S2 | **K1 walk**: `--skill walk_k1` (5-frame history, −0.8 to 1.5 m/s, ±0.5 m/s, ±1.8 rad/s), fine-tuned from S1 | 400M | ~60 min | **~$0.89** | 1.5 h | $1.63 |
 | S3 | Two retries of S1 or S2 after a reward or gain change (the usual case: run 1 and run 2 each needed one) | 2 × 200–400M | ~1–2 h | **~$0.89–1.78** | 1.5 h each | $3.26 |
 | | **Total** | | | **~$2.30–3.20** | | **~$6.10** |
