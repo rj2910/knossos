@@ -57,12 +57,15 @@ def copy(src: Path, dst: Path) -> None:
         shutil.copy2(src, dst)
 
 
-def sparse_checkout(url: str, rev: str, paths: list[str], t: str) -> None:
+def sparse_checkout(url: str, rev: str, paths: list[str], t: str, blobs: bool = False) -> None:
+    """Shallow sparse checkout. blobs=False fetches blobs lazily at checkout (right for a few files from big Daedalus);
+    blobs=True takes the commit's whole tree in one pack (icarus: 7 MB). Older git (e.g. 2.34 on Ubuntu 22.04 pods)
+    fetches lazy blobs one request at a time, which took ~15 min for icarus's 2,143 meshes."""
     git("init", "-q", t)
     git("remote", "add", "origin", url, cwd=t)
     git("config", "core.sparseCheckout", "true", cwd=t)
     git("sparse-checkout", "set", "--no-cone", *paths, cwd=t)
-    git("fetch", "-q", "--depth", "1", "--filter=blob:none", "origin", rev, cwd=t)
+    git("fetch", "-q", "--depth", "1", *([] if blobs else ["--filter=blob:none"]), "origin", rev, cwd=t)
     git("checkout", "-q", "FETCH_HEAD", cwd=t)
 
 
@@ -85,7 +88,7 @@ def fetch_icarus(ic: dict, local: Path | None) -> None:
             tagged = git("ls-remote", ic["repo"], f"refs/tags/{ic['tag']}^{{}}", f"refs/tags/{ic['tag']}").decode().split()
             if ic["commit"] not in tagged:
                 raise SystemExit(f"{ic['repo']}: tag {ic['tag']} is not {ic['commit'][:10]}")
-            sparse_checkout(ic["repo"], ic["commit"], list(files), t)
+            sparse_checkout(ic["repo"], ic["commit"], list(files), t, blobs=True)
         for src, dst in files.items():
             if not (Path(t) / src).exists():
                 raise SystemExit(f"icarus {src}: not found at {ic['tag']}")

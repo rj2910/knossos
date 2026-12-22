@@ -107,7 +107,8 @@ How a run works today (`training/locomotion/runpod/run_on_pod.sh`):
    `/workspace` keeps the outputs if the pod is removed). Secure Cloud was $0.89/h for both runs below.
 2. Start the script detached, with a hard cap, from the pod:
    `CAP_HOURS=2 ROBOT=robots/humanoid_streamlined.toml EXTRA_ARGS="--skill walk_k1 --real-motors --num-timesteps 400000000" nohup bash run_on_pod.sh > /workspace/train.log 2>&1 &`
-3. The script installs uv, clones the code, runs `train.py --preset gpu` (8,192 environments, about 116,000 env
+3. The script installs uv, clones the code, fetches the robot model and motor data (`tools/fetch_inputs.py`, a few
+   seconds; it stops before training, and stops the pod, if the fetch fails), runs `train.py --preset gpu` (8,192 environments, about 116,000 env
    steps/s on a 4090) under `timeout`, writes `runs/<name>/` to `/workspace`, then **stops its own pod**. A
    watchdog stops it anyway at the cap + 20 min, so billing can't outlive the cap.
 4. Copy the run folder to the owner's machine (`~/Documents/Daedalus-training-results/`) and check it there

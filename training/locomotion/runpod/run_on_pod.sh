@@ -15,6 +15,10 @@
 #                        CAP_HOURS. An empty file /workspace/HOLD stops the script before the next skill.
 #   KEEP_POD=0           1 = do not remove the pod at the end (debugging only)
 #   REPO_URL=https://github.com/rj2910/Daedalus.git   the repo that holds BRANCH (the streamlined robot is only here)
+#
+# knossos: a knossos clone has no robot model in git; tools/fetch_inputs.py fetches it (icarus) and the motor data
+# (Daedalus) at the commits in inputs.lock.json. The script runs it after the clone and stops, before any training,
+# if it fails. (This file is knossos's version of Daedalus's run_on_pod.sh: tools/sync_from_daedalus.py OVERRIDES.)
 set -uo pipefail
 
 CAP_HOURS="${CAP_HOURS:-3}"
@@ -65,6 +69,15 @@ else
 fi
 cd "$REPO/training/locomotion"
 echo "[run_on_pod] commit $(git rev-parse --short HEAD)"
+
+if [[ -f "$REPO/tools/fetch_inputs.py" ]]; then   # knossos: the robot model and motor data are not in git
+  echo "[run_on_pod] fetching inputs (inputs.lock.json) at $(date -u +%FT%TZ)"
+  if ! python3 "$REPO/tools/fetch_inputs.py"; then
+    echo "[run_on_pod] ERROR: tools/fetch_inputs.py failed; the robot model is missing. Not training." >&2
+    exit 3
+  fi
+  echo "[run_on_pod] inputs fetched at $(date -u +%FT%TZ)"
+fi
 
 export MUJOCO_GL=egl
 if [[ -n "$SKILLS" ]]; then
