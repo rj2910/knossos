@@ -109,8 +109,7 @@ closed without merging) and is moving to its owning repos: export, parity and ga
 layer to theseus, and the contract to minos. The S2 policy itself is in the theseus release `policies-v1`. All of it
 uses the robot file as it was on 22 Dec, with the MIT-limited gains of Daedalus PR #24 (kp 500 / kd 5 on hip and knee).
 S2 trained on the older gains, so these are the gains the real robot will run, not the ones it learned on. Files in
-`deploy/`. `deploy/topspeed.py` imports the Daedalus `deploy/` runtime and doesn't run in knossos as it stands; it's
-kept as a record of how the top speeds were measured.
+`deploy/`.
 
 | Check | Result |
 |---|---|
@@ -118,7 +117,9 @@ kept as a record of how the top speeds were measured.
 | Parity, deploy runtime + ONNX vs env.py + Brax, 3 s at 0.5 / 1.0 / 1.5 m/s | 2.0e-7 / 2.9e-7 / 1.6e-6 rad, nothing latched |
 | `run_mujoco`: DAMPING, READY (3 s), POLICY, 10 s at 1.0 m/s | POLICY to the end, no faults, no watchdog trips, 5.3 m |
 
-**Top speed** (deploy runtime in MuJoCo; steady speed = extra distance between a 10 s and a 14 s run, divided by 4 s):
+**Top speed** (`deploy/topspeed.json`). How it was measured: for each forward command, two runs of the deploy runtime
+in MuJoCo from standing, through DAMPING and READY to POLICY, one 10 s and one 14 s long. Steady speed is the extra
+distance the 14 s run covers, divided by the extra 4 s, so the start-up and the first steps cancel out.
 
 | Command vx, m/s | 0.5 | 1.0 | 1.2 | 1.5 | 1.8 | -0.5 | -0.8 |
 |---|---|---|---|---|---|---|---|
