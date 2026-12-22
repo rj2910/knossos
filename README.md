@@ -110,6 +110,13 @@ python3 tools/sync_from_daedalus.py ~/Daedalus fork/claude/streamlined-strength-
 Pending upstream: PR #18 adds `--ankle-crank-cap` to `train.py` and `motors.py` and a pitch-moment measure to
 `walk_checks.py`. It is not merged, so it is not here yet; the next sync after the merge brings it.
 
+Also pending: the ONNX export (`training/locomotion/export_policy.py`, which writes `policy_contract.json`) is only
+on `claude/k1-followups` (PR #11). Once it reaches knossos, it should also write `sim2real.yaml` beside
+`policy.onnx`: the same `daedalus.policy_contract` v1 document as YAML (see minos's `tools/contract_to_yaml.py`). Check
+it with minos v0.1.0: `uv run spec/sim2real.py <export>/sim2real.yaml --spec <robot>.robot.json --onnx`. Keep
+`policy_contract.json` as it is, for theseus. The contract's position limits come from the MJCF's 6-digit joint
+ranges, so `sim2real.py` warns on them and `--strict` fails. That gets fixed in icarus's MJCF writer, not here.
+
 ## Licence
 
 MIT, like Daedalus. RP1's model is GPL-3.0 and is never committed. MuJoCo, MJX, JAX and Brax are Apache-2.0.
