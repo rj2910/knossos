@@ -1,0 +1,16 @@
+# Inputs fetched by tools/fetch_inputs.py (owned by icarus, minos, iapyx): never commit
+/sim/*/
+/spec/
+/actuators/
+/engine/
+# Weights, checkpoints and videos never go into git (training/locomotion/.gitignore also ignores runs/)
+*.params
+*.onnx
+*.npz
+*.mp4
+*.webm
+ckpt/
+.venv/
+__pycache__/
+*.pyc
+MUJOCO_LOG.TXT

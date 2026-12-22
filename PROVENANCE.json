@@ -1,0 +1,38 @@
+{
+  "source_repo": "https://github.com/rj2910/Daedalus",
+  "source_branch": "claude/streamlined-strength-pages-256158",
+  "source_commit": "d4f0a6b502287b4bc182e3d27fffa847a79862d9",
+  "source_commit_date": "2026-12-22T00:23:16-05:00",
+  "last_commit_touching_knossos_paths": {
+    "sha": "21693f57ed2302e91b94c75b1819cd544452804b",
+    "date": "2026-12-22",
+    "subject": "S2 results: K1 walk with real motor limits on the streamlined humanoid"
+  },
+  "synced_on": "2026-12-22",
+  "paths": [
+    "training/locomotion/",
+    "sim/walk_zmp.py",
+    "sim/walk_zmp_streamlined.json",
+    "sim/fall_test.py",
+    "sim/streamlined_clips.py",
+    "sim/capabilities.py",
+    "sim/play_capabilities.py",
+    "docs/plans/STREAMLINED_WALKING_POLICY_PLAN.md",
+    "docs/progress/wave1-locomotion.md"
+  ],
+  "files": 73,
+  "rewrites": [],
+  "imported": {
+    "on": "2026-12-22",
+    "from_commit": "d4f0a6b502287b4bc182e3d27fffa847a79862d9",
+    "how": "git clone of rj2910/Daedalus claude/streamlined-strength-pages-256158, then git filter-repo --path <each of paths> (paths unchanged)",
+    "commits_kept": 50,
+    "weights_scan": "history checked for .params .onnx .npz .mp4 .webm .pt .pth .ckpt .safetensors, ckpt/ and runs/: none found, nothing filtered out",
+    "left_out": [
+      "deploy/ (PR #11 runtime, now in theseus)",
+      "training/locomotion/runs/ (git-ignored policies; the owner keeps them in ~/Documents/Daedalus-training-results/)",
+      "portal/public/capabilities/ (the clips' videos, served by the portal)"
+    ]
+  },
+  "inputs": "inputs.lock.json"
+}
