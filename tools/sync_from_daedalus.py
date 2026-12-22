@@ -9,7 +9,8 @@ motors.py, and the pitch-moment measure in walk_checks.py, once merged) come ove
     git diff --stat                                                  # review, then commit
 
 Files under the synced folders that no longer exist upstream are removed. Weight files are refused. Files in SKIP
-(deploy_parity.py: it needs the deploy/ runtime, which is theseus's) are never copied.
+(deploy_parity.py: it needs the deploy/ runtime, which is theseus's) are never copied. Files in OVERRIDES
+(runpod/run_on_pod.sh) are knossos's changed copies: kept, with a warning when Daedalus's copy moves on.
 """
 from __future__ import annotations
 
@@ -35,6 +36,10 @@ KNOSSOS_OWN = {"training/locomotion/export_policy.py", "training/locomotion/expo
 # Daedalus files under FOLDERS that the sync never copies. deploy_parity.py (PR #11, PR #28) imports Daedalus's
 # deploy/ runtime, which is theseus's and not in knossos, so it can't run here; the parity check belongs in theseus.
 SKIP = {"training/locomotion/deploy_parity.py"}
+# Daedalus files that knossos changes: the sync keeps knossos's copy and warns when Daedalus's copy is no longer the one
+# knossos started from (value: that Daedalus blob), so the change can be merged by hand. run_on_pod.sh: runs
+# tools/fetch_inputs.py after the clone, as a knossos clone has no robot model in git.
+OVERRIDES = {"training/locomotion/runpod/run_on_pod.sh": "f22f82365c13781d56939c9782a0d3cc6b15d392"}
 FORBIDDEN = (".params", ".onnx", ".npz", ".mp4", ".webm", ".pt", ".pth", ".ckpt", ".safetensors")
 
 
@@ -60,10 +65,17 @@ def main() -> None:
         print("warning: not in Daedalus at this commit (left as is here):", *missing, sep="\n  ")
 
     local = git(ROOT, "ls-files", "--", *FOLDERS).decode().split()
-    removed = sorted(set(local) - set(upstream) - KNOSSOS_OWN)
+    removed = sorted(set(local) - set(upstream) - KNOSSOS_OWN - set(OVERRIDES))
     for p in removed:
         (ROOT / p).unlink()
+    for p, base in OVERRIDES.items():
+        now = git(repo, "rev-parse", f"{commit}:{p}").decode().strip() if p in upstream else None
+        if now != base:
+            print(f"warning: Daedalus changed {p} (blob {base[:7]} -> {(now or 'deleted')[:7]}); "
+                  f"knossos keeps its own copy: merge the change by hand and update OVERRIDES")
     for p in upstream:
+        if p in OVERRIDES:
+            continue
         dst = ROOT / p
         dst.parent.mkdir(parents=True, exist_ok=True)
         dst.write_bytes(git(repo, "show", f"{commit}:{p}"))
@@ -83,6 +95,7 @@ def main() -> None:
         "rewrites": [],
         "knossos_own": sorted(KNOSSOS_OWN - set(upstream)),
         "skipped": sorted(SKIP),
+        "overrides": {p: {"daedalus_blob": b} for p, b in sorted(OVERRIDES.items())},
     })
     PROVENANCE.write_text(json.dumps(prov, indent=2) + "\n")
     print(f"synced {len(upstream)} files from Daedalus {commit[:10]}; removed {len(removed)}; "

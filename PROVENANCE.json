@@ -58,5 +58,10 @@
     "commit": "343567aed6fd1c67b8cf2f9b03c43a1501807359",
     "blob": "be0029c04aec95b919b7c8ff5e9a33fca0052cd6",
     "copied": "verbatim"
+  },
+  "overrides": {
+    "training/locomotion/runpod/run_on_pod.sh": {
+      "daedalus_blob": "f22f82365c13781d56939c9782a0d3cc6b15d392"
+    }
   }
 }
