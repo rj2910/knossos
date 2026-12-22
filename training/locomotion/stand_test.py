@@ -21,7 +21,7 @@ from pathlib import Path
 import mujoco
 import numpy as np
 
-from robot import build, load_config, pd_torque
+from robot import build, load_config, pd_torque, scale_to_mass
 
 
 def tilt_deg(R: np.ndarray) -> float:
@@ -34,11 +34,16 @@ def main() -> int:
     ap.add_argument("--seconds", type=float, default=5.0)
     ap.add_argument("--push", type=float, default=60.0, help="lateral push force, N, for 0.1 s")
     ap.add_argument("--png", default=None, help="render the final frame to this file")
+    ap.add_argument("--mass", type=float, default=None,
+                    help="total mass, kg, overriding the robot file's [model] total_mass_kg")
     args = ap.parse_args()
 
     cfg = load_config(args.robot)
     r = build(cfg, for_training=True)
     m = r.model
+    if args.mass:
+        scale_to_mass(m, args.mass)
+    print(f"total mass {float(m.body_mass.sum()):.1f} kg")
     d = mujoco.MjData(m)
     d.qpos[:] = r.home_qpos
     mujoco.mj_forward(m, d)

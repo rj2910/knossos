@@ -12,6 +12,7 @@
 #   PRESET=gpu
 #   EXTRA_ARGS=""        e.g. "--num-timesteps 100000000"
 #   KEEP_POD=0           1 = do not remove the pod at the end (debugging only)
+#   REPO_URL=https://github.com/rj2910/Daedalus.git   the repo that holds BRANCH (the streamlined robot is only here)
 set -uo pipefail
 
 CAP_HOURS="${CAP_HOURS:-3}"
@@ -19,6 +20,7 @@ BRANCH="${BRANCH:-wave2/locomotion}"
 ROBOT="${ROBOT:-robots/rp1.toml}"
 PRESET="${PRESET:-gpu}"
 EXTRA_ARGS="${EXTRA_ARGS:-}"
+REPO_URL="${REPO_URL:-https://github.com/rj2910/Daedalus.git}"
 WS=/workspace
 REPO="$WS/Daedalus"
 
@@ -34,7 +36,7 @@ finish() {
 }
 trap 'finish $?' EXIT
 
-echo "[run_on_pod] start $(date -u +%FT%TZ), cap ${CAP_HOURS} h, branch $BRANCH, robot $ROBOT"
+echo "[run_on_pod] start $(date -u +%FT%TZ), cap ${CAP_HOURS} h, repo $REPO_URL, branch $BRANCH, robot $ROBOT"
 
 # Backstop, independent of this script: stop the pod CAP_HOURS + 20 min from now no matter
 # what (setup hangs, the trap never runs, nobody is watching). Billing cannot outlive it.
@@ -53,9 +55,10 @@ export PATH="$HOME/.local/bin:$PATH"
 export UV_CACHE_DIR="$WS/.uv-cache"   # on the volume, so a second run starts fast
 
 if [[ -d "$REPO/.git" ]]; then
+  git -C "$REPO" remote set-url origin "$REPO_URL"
   git -C "$REPO" fetch -q origin "$BRANCH" && git -C "$REPO" checkout -q -B "$BRANCH" "origin/$BRANCH"
 else
-  git clone -q --branch "$BRANCH" https://github.com/mkchoithani/Daedalus.git "$REPO"
+  git clone -q --branch "$BRANCH" "$REPO_URL" "$REPO"
 fi
 cd "$REPO/training/locomotion"
 echo "[run_on_pod] commit $(git rev-parse --short HEAD)"

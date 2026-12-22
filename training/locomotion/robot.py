@@ -142,6 +142,20 @@ def _lowest_point(m: mujoco.MjModel, d: mujoco.MjData, g: int) -> float:
     return z - m.geom_rbound[g]
 
 
+def scale_to_mass(m: mujoco.MjModel, total_kg: float | None) -> mujoco.MjModel:
+    """Scale every body's mass and inertia together so the robot weighs total_kg (None: unchanged).
+
+    For MJCFs that hold only the drawn parts: [model] total_mass_kg adds the fasteners, wiring and covers spread in
+    proportion to each part, the way sim/walk_zmp.py's MASS does. Inertia scales with mass, so the bodies stay
+    consistent; env.py's mass_scale randomisation then varies around this total."""
+    if total_kg:
+        f = float(total_kg) / float(m.body_mass.sum())
+        m.body_mass[:] *= f
+        m.body_inertia[:] *= f
+        mujoco.mj_setConst(m, mujoco.MjData(m))
+    return m
+
+
 def build(cfg: dict, for_training: bool = True) -> Robot:
     """Compile the robot. for_training strips meshes and keeps only foot-floor contacts."""
     mjcf = fetch(cfg, quiet=True)
@@ -306,7 +320,7 @@ def build(cfg: dict, for_training: bool = True) -> Robot:
         spec.option.ls_iterations = 8
         spec.option.disableflags |= mujoco.mjtDisableBit.mjDSBL_EULERDAMP
 
-    m = spec.compile()
+    m = scale_to_mass(spec.compile(), mc.get("total_mass_kg"))
 
     names = [m.actuator(i).name for i in range(m.nu)]
     jids = [m.joint(n).id for n in names]
