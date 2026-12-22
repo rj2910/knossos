@@ -1,4 +1,7 @@
-# The slim 31-joint humanoid (docs/plans/STREAMLINED_HUMANOID_PLAN.md): 44.3 kg, parallel ankles and waist as virtual joints.
+# The slim 31-joint humanoid (docs/plans/STREAMLINED_HUMANOID_PLAN.md): parallel ankles and waist as virtual joints.
+# Mass: the MJCF holds the drawn parts only (40.3 kg). total_mass_kg below adds fasteners, wiring and covers: the spec
+# estimates 46.4 kg and the motor check uses 48.4 kg, so train at the middle, 47.4 kg; mass_scale (x0.9-1.1) and payload
+# (-1 to +3 kg) then cover about 42 to 55 kg. Plan: docs/plans/STREAMLINED_WALKING_POLICY_PLAN.md.
 #   uv run stand_test.py --robot robots/humanoid_streamlined.toml
 
 name = "humanoid_streamlined"
@@ -19,6 +22,7 @@ leg_collision_bodies = ["foot_left", "foot_right", "link_shank_left", "link_shan
 timestep = 0.005
 ctrl_dt = 0.02
 fall_height = 0.45
+total_mass_kg = 47.4                      # see the top; scales masses and inertias together (robot.py scale_to_mass)
 policy_joints = "^(hip|knee|ankle)"       # the 12 leg joints
 # No motors on the real robot: locked rigid for training (the face and hands play no part in walking).
 freeze_joints = "^(finger|thumb)"
@@ -37,8 +41,17 @@ shoulder_roll_right = -0.10
 elbow_left = -0.52                        # hands clear of the thighs
 elbow_right = -0.52
 
-# Gains for the trainer's PD (it applies torques itself). Legs about 2.3x RP1's: at RP1-like gains this 40.8 kg
-# robot tips backward within 0.5 s of standing (stand_test); from 2x it stands and takes the push. effort = the MJCF's actuator force range, i.e. the
+# Gains for the trainer's PD (it applies torques itself). Legs about 2.3x RP1's: at RP1-like gains the earlier 40.8 kg
+# design tipped backward within 0.5 s of standing (stand_test); from 2x it stands and takes the push.
+# Checked 2026-12-21 on this design: stand_test passes at 40.3, 46.4 and 48.4 kg (knee peak 19.8 of 200 N m), and at
+# 48.4 kg with a 120 N push.
+# K1's rule kp = J w^2, kd = 2 zeta J w (10 Hz, zeta 2; J = the MJCF's armature) does not fit as is, so the gains stay:
+#   hip pitch, knee  J 0.0454  ->  kp 179, kd 11.4   (here 800 / 12: 4.5x stiffer)
+#   hip yaw          J 0.0223  ->  kp  88, kd  5.6   (here 500 / 8: 5.7x)
+#   ankle pitch/roll J 0.045 / 0.034 -> kp 176 / 132 (here 600 / 450: 3.4x)
+#   hip roll (RH-25, 100:1 harmonic) J 1.318 -> kp 5202, kd 331 (here 600 / 10: 8.7x softer)
+# The rule tracks rotor inertia, which is tiny for the planetary motors and large for the harmonic. Trying it is a
+# training experiment (a retry in the plan's run S3), not a fix. effort = the MJCF's actuator force range, i.e. the
 # catalog peak torque (ankles: the RSU's virtual-joint capacity from engine/ankle/rsu.py).
 [[pd]]
 match = "^hip_pitch"                      # 200 N m peak

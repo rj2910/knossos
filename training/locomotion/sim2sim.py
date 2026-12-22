@@ -32,7 +32,7 @@ import mujoco
 import numpy as np
 
 from evaluate import SCRIPT, network_factory
-from robot import REPO_ROOT, build, load_config
+from robot import REPO_ROOT, build, load_config, scale_to_mass
 
 
 def load_policy(run: Path, obs_size: dict, act_size: int):
@@ -78,7 +78,7 @@ def full_model(robot, cfg: dict, timestep: float, default_contacts: bool, fricti
         for g in spec.geoms:
             if g.name == "floor":
                 g.friction = [friction, 0.005, 0.0001]
-    return spec.compile()
+    return scale_to_mass(spec.compile(), cfg["model"].get("total_mass_kg"))  # same total as training
 
 
 class Runner:
