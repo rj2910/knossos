@@ -1,6 +1,6 @@
 {
   "repo": "https://github.com/rj2910/Daedalus.git",
-  "commit": "f5e5b5f1420f061a8e6542ff6821ee4ef6a6c231",
+  "commit": "834813731547f29e5332f4c97c148518d8ebd527",
   "note": "Files knossos reads but does not own. Fetched by tools/fetch_inputs.py into the working tree and git-ignored. Move each to its own repo (icarus, minos, iapyx) once those publish them.",
   "paths": [
     "sim/humanoid_streamlined/",

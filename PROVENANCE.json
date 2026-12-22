@@ -1,12 +1,12 @@
 {
   "source_repo": "https://github.com/rj2910/Daedalus",
   "source_branch": "main",
-  "source_commit": "f5e5b5f1420f061a8e6542ff6821ee4ef6a6c231",
-  "source_commit_date": "2026-12-22T11:46:38-05:00",
+  "source_commit": "834813731547f29e5332f4c97c148518d8ebd527",
+  "source_commit_date": "2026-12-22T13:46:55-05:00",
   "last_commit_touching_knossos_paths": {
-    "sha": "f5e5b5f1420f061a8e6542ff6821ee4ef6a6c231",
+    "sha": "834813731547f29e5332f4c97c148518d8ebd527",
     "date": "2026-12-22",
-    "subject": "Motor peaks from MyActuator's parameter sheets; all six robots rebuilt (#33)"
+    "subject": "Walker: re-tuned mid and fast gains for the rebuilt model (hybrid) (#37)"
   },
   "synced_on": "2026-12-22",
   "paths": [
