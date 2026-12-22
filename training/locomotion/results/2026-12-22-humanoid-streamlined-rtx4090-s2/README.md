@@ -101,10 +101,35 @@ no case past what S2 trained on, so a harder push test is needed to find its lim
 
 The cap is still not met with margin. PR #18's `--ankle-crank-cap-nm 52.5` in training is the next thing to try.
 
+## Deploy checks (22 Dec, after the run)
+
+S2 put through a deploy path on the Mac, with no GPU: ONNX export, a parity check against training, and a runtime and
+safety layer in MuJoCo. That code was written on Daedalus branch `claude/streamlined-deploy` (commit 343567a, PR #28,
+closed without merging) and is moving to its owning repos: export, parity and gains to knossos, the runtime and safety
+layer to theseus, and the contract to minos. The S2 policy itself is in the theseus release `policies-v1`. All of it
+uses the robot file as it was on 22 Dec, with the MIT-limited gains of Daedalus PR #24 (kp 500 / kd 5 on hip and knee).
+S2 trained on the older gains, so these are the gains the real robot will run, not the ones it learned on. Files in
+`deploy/`. `deploy/topspeed.py` imports the Daedalus `deploy/` runtime and doesn't run in knossos as it stands; it's
+kept as a record of how the top speeds were measured.
+
+| Check | Result |
+|---|---|
+| Export: ONNX vs Brax, 256 observations | 1.6e-6 (policy.onnx 1.1 MB, observation 47 x 5) |
+| Parity, deploy runtime + ONNX vs env.py + Brax, 3 s at 0.5 / 1.0 / 1.5 m/s | 2.0e-7 / 2.9e-7 / 1.6e-6 rad, nothing latched |
+| `run_mujoco`: DAMPING, READY (3 s), POLICY, 10 s at 1.0 m/s | POLICY to the end, no faults, no watchdog trips, 5.3 m |
+
+**Top speed** (deploy runtime in MuJoCo; steady speed = extra distance between a 10 s and a 14 s run, divided by 4 s):
+
+| Command vx, m/s | 0.5 | 1.0 | 1.2 | 1.5 | 1.8 | -0.5 | -0.8 |
+|---|---|---|---|---|---|---|---|
+| Reached, m/s | 0.48 | 0.95 | 1.09 | **1.30** | 1.30 (clipped to 1.5) | -0.38 | -0.60 |
+
+S2 tops out at 1.30 m/s, 87 % of its trained maximum, and stays about 5 % under the command up to 1.0 m/s. Backwards
+it reaches about 75 % of the command. The runtime clips commands to the trained ranges, so asking for 1.8 m/s gives the
+1.5 m/s walk. For comparison, `humanoid_dynamic`'s `walk_k1` reached 1.32 m/s at 1.5 m/s in the same check.
+
 ## Not checked in this run
 
-- **Top speed.** The scripted course stops at 1.0 m/s forward and 0.8 rad/s turning; S2 trained up to 1.5 m/s and
-  1.8 rad/s. The plan asks to record where it tops out: not done yet.
 - The final CAD: `wave6/assembly-guide` still has an unmerged commit.
 - Pushes while turning or walking sideways, on low friction, or past 300 N.
 
@@ -118,5 +143,5 @@ checked against SHA-256 sums taken on the pod: 292 of 292 files match). The pod 
 
 - **S3** (the plan's retries), only on the owner's yes: S2's recipe plus `--ankle-crank-cap-nm 52.5` (PR #18), to bring
   the crank spikes under the cap, and a look at why the final eval holds at 984. Plan price ~$0.89-1.78.
-- A top-speed sweep and a harder push test on S2, both on the Mac at no cost.
+- A harder push test on S2, on the Mac at no cost. (Top speed: done, see Deploy checks.)
 - Export S2 for the site as a learned walk beside the planned walk (`export_rollout.py`).
