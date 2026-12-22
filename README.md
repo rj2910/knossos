@@ -19,6 +19,7 @@
 | `sim/fall_test.py` | Drop test: tip the standing robot four ways, report what hits and how hard |
 | `sim/capabilities.py`, `sim/streamlined_clips.py`, `sim/play_capabilities.py` | The 18 clips on the portal (poses, gestures, walks, falls), with physics checks and motion data |
 | `docs/plans/STREAMLINED_WALKING_POLICY_PLAN.md` | The S1-S4 training plan and its pass marks |
+| `training/locomotion/export_sim2real.py` | Export a trained policy for the robot: `policy.onnx` (checked against Brax on 256 observations), `policy_contract.json` (what theseus loads) and **`sim2real.yaml`**, the same contract as YAML, in the format minos defines (see below) |
 | `tools/fetch_inputs.py`, `inputs.lock.json` | Fetch the robot model and motor data this repo reads but doesn't own (see below) |
 | `tools/sync_from_daedalus.py`, `PROVENANCE.json` | Where every file came from, and how to bring later Daedalus changes over |
 
@@ -65,6 +66,25 @@ of the streamlined humanoid with randomisation (S1's walk, and S2's `walk_k1` wi
 full `scene.xml`; and the planned-step walker at 0.5 m/s with 100 N side pushes. The tiny policy barely moves; the check is that the whole loop runs and writes its files, not
 that it walks. Locally (Apple M-series CPU) the smoke training takes about 2 min, sim2sim 26 s, the walker 11 s.
 
+## Exporting a policy for the robot
+
+```bash
+cd training/locomotion
+uv run export_sim2real.py runs/<run>      # -> runs/<run>/export/: policy.onnx, policy_contract.json, sim2real.yaml
+# check the contract with minos (https://github.com/rj2910/minos, v0.1.0):
+uv run --with onnxruntime ~/minos/spec/sim2real.py runs/<run>/export/sim2real.yaml \
+  --spec ../../spec/examples/humanoid_streamlined.robot.json --onnx
+```
+
+`sim2real.yaml` is the `daedalus.policy_contract` v1 from minos (`spec/sim2real.schema.json`). It is the same document
+as `policy_contract.json`, which stays as it is so theseus loads it unchanged. A round-trip check makes sure the YAML
+holds the same values as the JSON. Each joint's kp, kd, torque, speed and position limits and armature come from the
+robot file and the model; nothing is hard-coded, so S3's MIT-range gains will come through without code changes.
+Known: the position limits come from the MJCF's 6-digit joint ranges, so `sim2real.py` warns that they look rounded
+(31 warnings on `humanoid_streamlined`), and `--strict` fails. The fix belongs in icarus's MJCF writer, not here.
+CI exports the K1 smoke policy and runs this check on every push. The exported files go under `runs/`, which is
+git-ignored: **policies never go into git.**
+
 ## A GPU run, and what it costs
 
 **GPU time costs money: give the owner the plan and the price, and get a yes, before starting a pod.**
@@ -110,12 +130,9 @@ python3 tools/sync_from_daedalus.py ~/Daedalus fork/claude/streamlined-strength-
 Pending upstream: PR #18 adds `--ankle-crank-cap` to `train.py` and `motors.py` and a pitch-moment measure to
 `walk_checks.py`. It is not merged, so it is not here yet; the next sync after the merge brings it.
 
-Also pending: the ONNX export (`training/locomotion/export_policy.py`, which writes `policy_contract.json`) is only
-on `claude/k1-followups` (PR #11). Once it reaches knossos, it should also write `sim2real.yaml` beside
-`policy.onnx`: the same `daedalus.policy_contract` v1 document as YAML (see minos's `tools/contract_to_yaml.py`). Check
-it with minos v0.1.0: `uv run spec/sim2real.py <export>/sim2real.yaml --spec <robot>.robot.json --onnx`. Keep
-`policy_contract.json` as it is, for theseus. The contract's position limits come from the MJCF's 6-digit joint
-ranges, so `sim2real.py` warns on them and `--strict` fails. That gets fixed in icarus's MJCF writer, not here.
+`export_policy.py` is PR #11's file (`claude/k1-followups`, not merged), copied verbatim; `PROVENANCE.json`
+records the commit. The sync keeps it and `export_sim2real.py` while Daedalus's deploy branch doesn't have them, and
+takes Daedalus's copy of `export_policy.py` once PR #11 merges.
 
 ## Licence
 

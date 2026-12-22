@@ -27,6 +27,9 @@ FILES = [
     "sim/capabilities.py", "sim/play_capabilities.py",
     "docs/plans/STREAMLINED_WALKING_POLICY_PLAN.md", "docs/progress/wave1-locomotion.md",
 ]
+# Files under FOLDERS that knossos adds itself, kept when Daedalus doesn't have them. export_policy.py is Daedalus
+# PR #11's (claude/k1-followups, not merged into the deploy branch): once it merges, the sync takes Daedalus's copy.
+KNOSSOS_OWN = {"training/locomotion/export_policy.py", "training/locomotion/export_sim2real.py"}
 FORBIDDEN = (".params", ".onnx", ".npz", ".mp4", ".webm", ".pt", ".pth", ".ckpt", ".safetensors")
 
 
@@ -50,7 +53,7 @@ def main() -> None:
         print("warning: not in Daedalus at this commit (left as is here):", *missing, sep="\n  ")
 
     local = git(ROOT, "ls-files", "--", *FOLDERS).decode().split()
-    removed = sorted(set(local) - set(upstream))
+    removed = sorted(set(local) - set(upstream) - KNOSSOS_OWN)
     for p in removed:
         (ROOT / p).unlink()
     for p in upstream:
@@ -71,6 +74,7 @@ def main() -> None:
         "paths": FOLDERS + FILES,
         "files": len(upstream),
         "rewrites": [],
+        "knossos_own": sorted(KNOSSOS_OWN - set(upstream)),
     })
     PROVENANCE.write_text(json.dumps(prov, indent=2) + "\n")
     print(f"synced {len(upstream)} files from Daedalus {commit[:10]}; removed {len(removed)}.")

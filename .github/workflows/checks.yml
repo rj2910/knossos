@@ -46,6 +46,16 @@ jobs:
         run: |
           uv run sim2sim.py runs/smoke --robot robots/humanoid_streamlined.toml --only training full
           test -f runs/smoke/sim2sim.json
+      - name: Export the K1 policy (ONNX checked against Brax, policy_contract.json, sim2real.yaml)
+        working-directory: training/locomotion
+        run: |
+          uv run export_sim2real.py runs/smoke_k1
+          test -f runs/smoke_k1/export/policy.onnx && test -f runs/smoke_k1/export/policy_contract.json
+      - name: Check sim2real.yaml with minos v0.1.0 (schema, robot spec, ONNX file)
+        run: |
+          git clone -q --depth 1 --branch v0.1.0 https://github.com/rj2910/minos.git /tmp/minos
+          uv run --with onnxruntime /tmp/minos/spec/sim2real.py training/locomotion/runs/smoke_k1/export/sim2real.yaml \
+            --spec spec/examples/humanoid_streamlined.robot.json --onnx
 
   zmp-walker:
     name: Planned-step walker holds 0.5 m/s and 100 N pushes
