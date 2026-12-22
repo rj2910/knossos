@@ -1,0 +1,126 @@
+[run_on_pod] start 2026-12-22T03:56:03Z, cap 1.5 h, repo https://github.com/rj2910/Daedalus.git, branch claude/streamlined-strength-pages-256158, robot robots/humanoid_streamlined.toml
+name, driver_version, memory.total [MiB]
+NVIDIA GeForce RTX 4090, 595.112.13, 24564 MiB
+W: https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/InRelease: Key is stored in legacy trusted.gpg keyring (/etc/apt/trusted.gpg), see the DEPRECATION section in apt-key(8) for details.
+debconf: delaying package configuration, since apt-utils is not installed
+[run_on_pod] commit 4b04997
+   Updating https://github.com/google/brax (e92ec419b7c03679733dd6d4f0a62ce9caa41125)
+Downloading cryptography (4.7MiB)
+Downloading grpcio (7.0MiB)
+Downloading pygments (1.2MiB)
+Downloading uvloop (4.3MiB)
+Downloading fonttools (6.4MiB)
+Downloading kiwisolver (1.4MiB)
+Downloading matplotlib (9.4MiB)
+Downloading imageio-ffmpeg (64.8MiB)
+Downloading nvidia-cuda-runtime-cu12 (3.3MiB)
+Downloading scipy (33.7MiB)
+Downloading aiohttp (1.8MiB)
+Downloading numpy (15.0MiB)
+Downloading nvidia-nccl-cu12 (321.0MiB)
+Downloading pillow (6.8MiB)
+Downloading mujoco-mjx (7.1MiB)
+Downloading nvidia-cuda-cccl-cu12 (3.0MiB)
+Downloading nvidia-cuda-nvcc-cu12 (38.7MiB)
+Downloading nvidia-cuda-nvrtc-cu12 (85.4MiB)
+Downloading nvidia-cublas-cu12 (554.3MiB)
+Downloading jaxlib (79.5MiB)
+Downloading nvidia-cusolver-cu12 (322.5MiB)
+Downloading jax (3.5MiB)
+Downloading nvidia-cusparse-cu12 (349.5MiB)
+Downloading nvidia-cuda-cupti-cu12 (10.3MiB)
+Downloading nvidia-cudnn-cu12 (688.9MiB)
+Downloading mujoco-studio-wasm (2.4MiB)
+Downloading nvidia-cufft-cu12 (191.6MiB)
+Downloading pyopengl (3.0MiB)
+Downloading nvidia-nvjitlink-cu12 (37.9MiB)
+Downloading jax-cuda12-pjrt (181.3MiB)
+Downloading mujoco-studio (7.7MiB)
+Downloading orbax-checkpoint (1.4MiB)
+Downloading jax-cuda12-plugin (11.3MiB)
+Downloading nvidia-nvshmem-cu12 (652.8MiB)
+Downloading mujoco-core (9.3MiB)
+Downloading tensorstore (20.9MiB)
+ Downloading kiwisolver
+ Downloading aiohttp
+ Downloading pygments
+ Downloading mujoco-studio-wasm
+ Downloading nvidia-cuda-runtime-cu12
+ Downloading jax
+ Downloading uvloop
+ Downloading orbax-checkpoint
+ Downloading cryptography
+    Updated https://github.com/google/brax (e92ec419b7c03679733dd6d4f0a62ce9caa41125)
+   Building brax @ git+https://github.com/google/brax@e92ec419b7c03679733dd6d4f0a62ce9caa41125
+ Downloading fonttools
+ Downloading mujoco-mjx
+ Downloading pillow
+ Downloading grpcio
+ Downloading mujoco-studio
+      Built brax @ git+https://github.com/google/brax@e92ec419b7c03679733dd6d4f0a62ce9caa41125
+ Downloading nvidia-cuda-cccl-cu12
+ Downloading mujoco-core
+ Downloading nvidia-cuda-cupti-cu12
+ Downloading matplotlib
+ Downloading jax-cuda12-plugin
+ Downloading numpy
+ Downloading pyopengl
+ Downloading tensorstore
+ Downloading scipy
+ Downloading nvidia-nvjitlink-cu12
+ Downloading nvidia-cuda-nvcc-cu12
+ Downloading imageio-ffmpeg
+ Downloading nvidia-cuda-nvrtc-cu12
+ Downloading jaxlib
+ Downloading jax-cuda12-pjrt
+ Downloading nvidia-cufft-cu12
+ Downloading nvidia-nccl-cu12
+ Downloading nvidia-cusolver-cu12
+ Downloading nvidia-cusparse-cu12
+ Downloading nvidia-cublas-cu12
+ Downloading nvidia-nvshmem-cu12
+ Downloading nvidia-cudnn-cu12
+Installed 113 packages in 2.90s
+Failed to import warp: No module named 'warp'
+Failed to import mujoco_warp: No module named 'warp'
+run folder /workspace/runs/S2-walk_k1
+devices ['cuda:0']
+robot humanoid_streamlined: 12 policy joints, 47.4 kg
+[     93s] step           0  reward    -2.35  len     86  vel_err 0.952 m/s  sps nan
+W1222 04:00:37.284910    1580 cuda_timer.cc:88] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+[    356s] step  20,152,320  reward    12.84  len    268  vel_err 0.310 m/s  sps 93,342
+[    564s] step  40,304,640  reward     7.01  len    187  vel_err 0.406 m/s  sps 100,986
+[    745s] step  60,456,960  reward    49.52  len    852  vel_err 0.392 m/s  sps 115,995
+[    926s] step  80,609,280  reward    72.17  len    989  vel_err 0.222 m/s  sps 116,052
+[   1109s] step 100,761,600  reward    75.07  len    985  vel_err 0.196 m/s  sps 116,041
+[   1290s] step 120,913,920  reward    77.00  len    995  vel_err 0.178 m/s  sps 115,933
+[   1472s] step 141,066,240  reward    77.13  len    986  vel_err 0.172 m/s  sps 115,848
+[   1654s] step 161,218,560  reward    77.24  len    989  vel_err 0.177 m/s  sps 115,617
+[   1836s] step 181,370,880  reward    78.34  len    993  vel_err 0.168 m/s  sps 115,662
+[   2018s] step 201,523,200  reward    77.59  len    990  vel_err 0.183 m/s  sps 115,608
+[   2200s] step 221,675,520  reward    79.39  len    999  vel_err 0.169 m/s  sps 115,502
+[   2382s] step 241,827,840  reward    78.20  len    987  vel_err 0.172 m/s  sps 115,560
+[   2565s] step 261,980,160  reward    78.23  len    984  vel_err 0.167 m/s  sps 115,407
+[   2747s] step 282,132,480  reward    77.84  len    980  vel_err 0.166 m/s  sps 115,478
+[   2929s] step 302,284,800  reward    78.19  len    982  vel_err 0.170 m/s  sps 115,767
+[   3110s] step 322,437,120  reward    78.73  len    986  vel_err 0.170 m/s  sps 115,764
+[   3292s] step 342,589,440  reward    77.93  len    973  vel_err 0.166 m/s  sps 115,931
+[   3474s] step 362,741,760  reward    78.64  len    985  vel_err 0.166 m/s  sps 115,908
+[   3657s] step 382,894,080  reward    79.01  len    988  vel_err 0.165 m/s  sps 115,707
+[   3839s] step 403,046,400  reward    78.91  len    984  vel_err 0.165 m/s  sps 115,686
+training done in 3839 s
+/usr/lib/python3.12/subprocess.py:1885: RuntimeWarning: os.fork() was called. os.fork() is incompatible with multithreaded code, and JAX is multithreaded, so this will likely lead to a deadlock.
+  self.pid = _fork_exec(
+{
+  "fell": false,
+  "seconds": 20.98,
+  "script_seconds": 21.0,
+  "mean_abs_err_vx": 0.05849035829305649,
+  "mean_abs_err_vy": 0.03856191039085388,
+  "mean_abs_err_wz": 0.13490213453769684,
+  "mean_speed_when_moving": 0.5497046709060669,
+  "video": "rollout.mp4"
+}
+demand capture skipped: obs_history > 1 (deploy_parity.py and deploy/run_mujoco.py follow the contract)
+outputs in /workspace/runs/S2-walk_k1
+[run_on_pod] finished with status 0 at 2026-12-22T05:04:14Z
