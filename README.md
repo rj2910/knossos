@@ -19,6 +19,7 @@
 | `sim/fall_test.py` | Drop test: tip the standing robot four ways, report what hits and how hard |
 | `sim/capabilities.py`, `sim/streamlined_clips.py`, `sim/play_capabilities.py` | The 18 clips on the portal (poses, gestures, walks, falls), with physics checks and motion data |
 | `docs/plans/STREAMLINED_WALKING_POLICY_PLAN.md` | The S1-S4 training plan and its pass marks |
+| `training/locomotion/gains.py` | Gains report: each joint's kp and kd in the robot file against the K1 rule from its rotor inertia (kp = I w^2, kd = 2 zeta I w, 10 Hz, zeta 2). From Daedalus PR #28 (closed unmerged), copied verbatim |
 | `training/locomotion/export_sim2real.py` | Export a trained policy for the robot: `policy.onnx` (checked against Brax on 256 observations), `policy_contract.json` (what theseus loads) and **`sim2real.yaml`**, the same contract as YAML, in the format minos defines (see below) |
 | `tools/fetch_inputs.py`, `inputs.lock.json` | Fetch the robot model and motor data this repo reads but doesn't own (see below) |
 | `tools/sync_from_daedalus.py`, `PROVENANCE.json` | Where every file came from, and how to bring later Daedalus changes over |

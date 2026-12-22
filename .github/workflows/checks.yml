@@ -30,6 +30,11 @@ jobs:
       - uses: astral-sh/setup-uv@v5
       - name: Fetch the robot model and motor data (pinned in inputs.lock.json)
         run: python3 tools/fetch_inputs.py
+      - name: Gains report (robot file's PD gains against the K1 rule from rotor inertia)
+        working-directory: training/locomotion
+        run: |
+          uv run gains.py --robot robots/humanoid_streamlined.toml --json gains.json
+          python3 -c "import json; d=json.load(open('gains.json')); assert d['joints'], 'no joints'; print(len(d['joints']), 'joints')"
       - name: Smoke training, 2,560 steps with randomisation
         working-directory: training/locomotion
         run: |
