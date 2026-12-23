@@ -71,3 +71,12 @@ jobs:
       - uses: astral-sh/setup-uv@v5
       - run: python3 tools/fetch_inputs.py
       - run: uv run tools/check_zmp_walk.py
+
+  pod-script:
+    name: Pod script packs its results (dry run)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash -n training/locomotion/runpod/run_on_pod.sh
+      - run: bash tools/test_pod_script.sh
