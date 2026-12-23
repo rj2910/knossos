@@ -24,8 +24,9 @@
 | `tools/fetch_inputs.py`, `inputs.lock.json` | Fetch the robot model and motor data this repo reads but doesn't own (see below) |
 | `tools/sync_from_daedalus.py`, `PROVENANCE.json` | Where every file came from, and how to bring later Daedalus changes over |
 
-The history of these files was kept from Daedalus with `git filter-repo` (50 commits, paths unchanged). The code
-is byte-identical to Daedalus's deploy branch at the commit in `PROVENANCE.json`. **No weights are in git, in any
+The history of these files was kept from Daedalus with `git filter-repo` (50 commits, paths unchanged). The synced code
+is byte-identical to Daedalus `main` at the commit in `PROVENANCE.json`, apart from the files knossos owns or
+overrides (below). **No weights are in git, in any
 commit**: `runs/` (policies and checkpoints) is git-ignored, and the imported history was checked for `.params`,
 `.onnx`, `.npz`, `.mp4` and checkpoint files; there were none.
 
