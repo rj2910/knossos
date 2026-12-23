@@ -74,7 +74,21 @@
       "training/locomotion/results/2026-12-22-humanoid-streamlined-rtx4090-s2/deploy/parity_1.5.json",
       "training/locomotion/results/2026-12-22-humanoid-streamlined-rtx4090-s2/deploy/policy_contract.json",
       "training/locomotion/results/2026-12-22-humanoid-streamlined-rtx4090-s2/deploy/run_mujoco.json",
-      "training/locomotion/results/2026-12-22-humanoid-streamlined-rtx4090-s2/deploy/topspeed.json"
+      "training/locomotion/results/2026-12-22-humanoid-streamlined-rtx4090-s2/deploy/topspeed.json",
+      "training/locomotion/results/2026-12-22-humanoid-streamlined-rtx4090-s3a/README.md",
+      "training/locomotion/results/2026-12-22-humanoid-streamlined-rtx4090-s3a/ankle_cranks.json",
+      "training/locomotion/results/2026-12-22-humanoid-streamlined-rtx4090-s3a/capped_course.json",
+      "training/locomotion/results/2026-12-22-humanoid-streamlined-rtx4090-s3a/capped_course.py",
+      "training/locomotion/results/2026-12-22-humanoid-streamlined-rtx4090-s3a/curves.png",
+      "training/locomotion/results/2026-12-22-humanoid-streamlined-rtx4090-s3a/eval.json",
+      "training/locomotion/results/2026-12-22-humanoid-streamlined-rtx4090-s3a/gait_stats.json",
+      "training/locomotion/results/2026-12-22-humanoid-streamlined-rtx4090-s3a/metrics.jsonl",
+      "training/locomotion/results/2026-12-22-humanoid-streamlined-rtx4090-s3a/run.json",
+      "training/locomotion/results/2026-12-22-humanoid-streamlined-rtx4090-s3a/s2_on_same_model.json",
+      "training/locomotion/results/2026-12-22-humanoid-streamlined-rtx4090-s3a/sim2sim.json",
+      "training/locomotion/results/2026-12-22-humanoid-streamlined-rtx4090-s3a/tracking.png",
+      "training/locomotion/results/2026-12-22-humanoid-streamlined-rtx4090-s3a/train.attempt1.log",
+      "training/locomotion/results/2026-12-22-humanoid-streamlined-rtx4090-s3a/train.log"
     ],
     "edited_in_knossos": [
       "training/locomotion/results/2026-12-22-humanoid-streamlined-rtx4090-s2/README.md"
