@@ -6,6 +6,10 @@
 > as many pushes with it as without (960 / 958 of 990), while the cap costs S2 18 runs (973 -> 955). The right knee's
 > 9.9 rad/s was an artefact of checks without motor limits. With them, as on the robot, it passes no-load by 0.07
 > rad/s for 2 ms at a time, while the motor gives no torque. It does not matter on the robot.
+>
+> **Deploy checks passed** (section "Deploy checks", below): export, parity on theseus's runtime, the 21 s course
+> and a 1.0 m/s walk in theseus's MuJoCo backend, top speed 1.42 m/s (S2: 1.30), and the contract under minos v0.4.0
+> with strict gains. At 40 V S3a still walks at 1.5 m/s. No speed limit is needed.
 
 **Result: S3a does what the cap was for, in the case that matters.** With the cranks hard-capped at 52.5 N m on the
 full model, as in training, S3a stays up through all 12 sideways shoves up to 400 N. It needs the cap for at most
@@ -214,6 +218,53 @@ knee would run on its line more often at 1.0 m/s. That limits speed, not safety.
 a policy on a nearly empty pack; training at a lower voltage (the task's `bus_voltage`, env.py) or capping the command
 at about 0.9 m/s would cover it.
 
+## Deploy checks (22-23 Dec, Mac, no pods)
+
+S3a put through the same deploy path as S2 (S2 README, "Deploy checks"), on the model knossos pins today (icarus
+v0.2.0). The training code and robot file are unchanged from the run's commit, 622c9ad. The runtime is theseus `main`
+@ a839184 (MuJoCo backend: simulated motors with their torque-speed lines, kokalos's MIT frame, the crank guard aiming
+2 N m under the 52.5 N m cap). S2's figures came from the earlier runtime on Daedalus PR #28, so the comparisons below
+cross runtimes. Files in `deploy/`; the tool is `deploy_checks.py`.
+
+| Check | Result |
+|---|---|
+| Export (`export_sim2real.py`): ONNX vs Brax, 256 observations | **3.0e-6** (policy.onnx 1.1 MB, observation 47 x 5; S2: 1.6e-6) |
+| Contract (`tools/check_export.py`, minos v0.4.0, `--strict-gains`) | **0 errors, 0 gains-rule errors.** 54 warnings, all known: rounded position limits (icarus's MJCF writer) and no speed limit on the joints the policy holds |
+| Parity: theseus runtime + ONNX vs env.py + Brax, 150 steps (vx 0.5, then 0.3 / vy 0.2, then wz 0.5) | **observation 1.1e-6, action 1.1e-6, target 2.7e-7 rad**, nothing latched (`parity.json`; S2: 2.0e-7-1.6e-6 rad) |
+| `theseus-sim`, DAMPING -> READY_POSE (3 s) -> WALK, 10 s at 1.0 m/s | WALK to the end, no faults, no watchdog trips, 6.5 m (S2: 5.3 m). Real crank peak 52.4 N m, never over the cap (`run_mujoco.json`) |
+| `theseus-sim`, the 21 s course | WALK to the end, no faults, 10.1 m walked. Crank guard cut push-off on 33 / 116 of 12,000 ticks (left / right); real crank peak 50.7 N m (`run_mujoco_course.json`) |
+
+**Top speed** (`deploy/topspeed.json`), measured as for S2: a 10 s and a 14 s run per command, steady speed from the
+extra 4 s.
+
+| Command vx, m/s | 0.5 | 1.0 | 1.2 | 1.5 | 1.8 | -0.5 | -0.8 |
+|---|---|---|---|---|---|---|---|
+| S3a reached, m/s | 0.56 | 1.04 | 1.22 | **1.42** | 1.42 (clipped to 1.5) | -0.39 | -0.61 |
+| S2 reached (old runtime) | 0.48 | 0.95 | 1.09 | 1.30 | 1.30 | -0.38 | -0.60 |
+
+S3a tracks forward commands within 5 % up to 1.2 m/s and tops out at 1.42 m/s, 95 % of its trained maximum. Backwards
+it reaches about 77 % of the command, like S2. Every run stayed in WALK with nothing latched.
+
+**The 40 V check** (`deploy/demand_40v.json`, from `demand.py` via `demand_s3a.py`). Full model, real motor lines,
+2 s still, 3 s at half speed, 10 s at the top speed, 2 s still. At 40 V the X10-200 knee's no-load speed falls from
+8.38 to 6.98 rad/s, and the X8-120 crank's from 16.6 to 13.8 rad/s.
+
+| | 1.0 m/s | 1.2 m/s | 1.5 m/s |
+|---|---|---|---|
+| 48 V: speed reached; right knee past no-load | 1.05 m/s; 0.15 % | 1.23; 0.18 % | 1.48; 0.13 % |
+| **40 V**: speed reached; right knee past no-load | **1.05 m/s; 0.56 %** | **1.23; 0.86 %** | **1.48; 1.58 %** |
+| 40 V: peak crank speed / no-load | 12.3 / 13.8 rad/s | 11.9 / 13.8 | 11.5 / 13.8 |
+
+**No speed limit is needed for a sagging pack.** At 40 V S3a still walks at every speed up to 1.5 m/s and reaches
+the same speeds as at 48 V. The knee rides its (lower) line more often, up to 1.6 % of the time at 1.5 m/s, carried
+past by the leg as before. The cranks keep at least 1.5 rad/s in hand. If the owner wants margin anyway, clamp the
+command to 1.2 m/s below about 42 V: that keeps the knee past no-load under 1 % of the time.
+
+**Not in git:** policy.onnx (the weights) and sim2real.yaml (the same document as the contract). They are in
+`~/Documents/Daedalus-training-results/2026-12-22-humanoid-streamlined-S3a/export/` on the owner's Mac, with the
+parity record `parity_s3a.npz`. The ONNX's SHA-256 is in `deploy/policy_contract.json` (1a99ea72...). The contract's
+`source.daedalus_commit` holds knossos's 622c9ad: the field name predates the split.
+
 ## Not checked in this run
 
 - Pushes while turning or walking sideways, on low friction, or past 400 N.
@@ -230,12 +281,12 @@ check outputs, and `capped_course.py` with its results.
 
 ## Next
 
-*(Superseded by the free checks: see the recommendation sent with them. In short, the knee needs no S3 run 2.)*
-
-- **S3 run 2 is worth it only to fix the knees,** on the owner's yes. Same recipe and cap, plus a term that keeps
-  joint speed under the motor's rated speed: a soft penalty above rated, or a hard limit at no-load in
-  `motors.py`'s lines. Same price as S3a's training, about $1.00-1.10 with the new pod script, if nothing goes wrong.
-- Before that, on the Mac at no cost:
-  - the full push test with the cap in place, to confirm S3a's lead over S2 with more than 24 shoves;
-  - add the motor limits as an option to `walk_checks.py` / `sim2sim.py`, so the checks match training. That code is
-    Daedalus's, so it is a change there or a knossos override.
+S3 run 2 is skipped (owner, 22 Dec). S3a goes to theseus:
+- **The handoff:** publish policy.onnx as a theseus release asset, beside S1/S2's `policies-v1`, with the contract
+  from `deploy/`. Then theseus runs its own tests on it (parity record: `parity_s3a.npz`).
+- **When knossos moves to icarus v0.3.0** (Daedalus #42, +0.11 kg drawn, training mass stays 46.3 kg): rerun the
+  short sim2sim. The push test already covers 46.0-47.2 kg.
+- **On the robot:** the crank guard must stay on. At 1.0 m/s the real crank peak is 52.4 N m against the 52.5 cap,
+  so the guard's 2 N m margin is used up by the crank motors' own PD.
+- Optional: add the motor limits to `walk_checks.py` / `sim2sim.py`, so the checks match training. That code is
+  Daedalus's, so it is a change there or a knossos override.

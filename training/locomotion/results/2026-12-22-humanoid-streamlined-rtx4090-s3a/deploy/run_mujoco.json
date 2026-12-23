@@ -1,0 +1,86 @@
+{
+ "command_vx": 1.0,
+ "seconds": 10.0,
+ "final_mode": "walk",
+ "latched": [],
+ "transitions": [
+  [
+   0.0,
+   "damping",
+   "ready_pose",
+   "ready requested"
+  ],
+  [
+   3.0019999999997804,
+   "ready_pose",
+   "walk",
+   "walk started"
+  ]
+ ],
+ "stats": {
+  "ticks": 5000,
+  "inferences": 350,
+  "rejected": 0,
+  "commands_clipped": 0
+ },
+ "guards": {
+  "ankle_left": {
+   "cuts": {
+    "peak": 0,
+    "speed": 0,
+    "pushoff": 35
+   },
+   "both_over_cap_asked_ticks": 0,
+   "both_over_cap_sent_ticks": 0,
+   "max_motor_nm": 50.5,
+   "cap_nm": [
+    52.5,
+    52.5
+   ],
+   "ticks": 5000,
+   "min_scale": 0.723
+  },
+  "ankle_right": {
+   "cuts": {
+    "peak": 0,
+    "speed": 0,
+    "pushoff": 132
+   },
+   "both_over_cap_asked_ticks": 0,
+   "both_over_cap_sent_ticks": 0,
+   "max_motor_nm": 50.5,
+   "cap_nm": [
+    52.5,
+    52.5
+   ],
+   "ticks": 5000,
+   "min_scale": 0.667
+  },
+  "waist": {
+   "cuts": {
+    "peak": 0,
+    "speed": 0,
+    "pushoff": 0
+   },
+   "both_over_cap_asked_ticks": 0,
+   "both_over_cap_sent_ticks": 0,
+   "max_motor_nm": 14.2,
+   "cap_nm": [
+    120.0,
+    120.0
+   ],
+   "ticks": 5000,
+   "min_scale": 1.0
+  }
+ },
+ "watchdog_trips": 0,
+ "motor_line_cuts": 152,
+ "frame_clamps_in_motor": 0,
+ "gains_cut": {},
+ "actual_crank_peak_nm": 52.4,
+ "actual_crank_over_cap_motor_steps": 0,
+ "actual_both_cranks_over_cap_steps": 0,
+ "max_crank_speed_rad_s": 9.56,
+ "min_base_z": 0.663,
+ "distance_x": 6.54
+}

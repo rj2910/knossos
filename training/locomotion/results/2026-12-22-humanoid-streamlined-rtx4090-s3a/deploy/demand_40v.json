@@ -1,0 +1,297 @@
+{
+ "note": "demand.py (via demand_s3a.py) on the full model with the real motor lines at 48 V and 40 V (a 12S pack nearly empty, under load), walking 2 s still, 3 s at half, 10 s at the top speed, 2 s still. speed: knee and ankle crank motors, peak speed against the no-load speed scaled to the bus voltage (X10-200 80 rpm, X8-120 158 rpm at 48 V).",
+ "48V_1.0": {
+  "result": {
+   "fell": false,
+   "seconds": 17.0,
+   "peak_ground_force_bw": 2.55,
+   "target_m_s": 1.0,
+   "speed_m_s": 1.05,
+   "flight_share": 0.007,
+   "worked": true
+  },
+  "speed": {
+   "knee_left": {
+    "peak": 6.94,
+    "no_load": 8.38,
+    "over_no_load_pct": 0.0,
+    "over_rated_pct": 0.0
+   },
+   "knee_right": {
+    "peak": 8.62,
+    "no_load": 8.38,
+    "over_no_load_pct": 0.15,
+    "over_rated_pct": 1.85
+   },
+   "ankle_a_left": {
+    "peak": 10.92,
+    "no_load": 16.55,
+    "over_no_load_pct": 0.0,
+    "over_rated_pct": 0.0
+   },
+   "ankle_b_left": {
+    "peak": 7.09,
+    "no_load": 16.55,
+    "over_no_load_pct": 0.0,
+    "over_rated_pct": 0.0
+   },
+   "ankle_a_right": {
+    "peak": 12.03,
+    "no_load": 16.55,
+    "over_no_load_pct": 0.0,
+    "over_rated_pct": 0.0
+   },
+   "ankle_b_right": {
+    "peak": 5.82,
+    "no_load": 16.55,
+    "over_no_load_pct": 0.0,
+    "over_rated_pct": 0.0
+   }
+  }
+ },
+ "48V_1.2": {
+  "result": {
+   "fell": false,
+   "seconds": 17.0,
+   "peak_ground_force_bw": 2.64,
+   "target_m_s": 1.2000000476837158,
+   "speed_m_s": 1.23,
+   "flight_share": 0.003,
+   "worked": true
+  },
+  "speed": {
+   "knee_left": {
+    "peak": 8.19,
+    "no_load": 8.38,
+    "over_no_load_pct": 0.0,
+    "over_rated_pct": 0.09
+   },
+   "knee_right": {
+    "peak": 8.52,
+    "no_load": 8.38,
+    "over_no_load_pct": 0.18,
+    "over_rated_pct": 1.92
+   },
+   "ankle_a_left": {
+    "peak": 10.36,
+    "no_load": 16.55,
+    "over_no_load_pct": 0.0,
+    "over_rated_pct": 0.0
+   },
+   "ankle_b_left": {
+    "peak": 7.52,
+    "no_load": 16.55,
+    "over_no_load_pct": 0.0,
+    "over_rated_pct": 0.0
+   },
+   "ankle_a_right": {
+    "peak": 11.8,
+    "no_load": 16.55,
+    "over_no_load_pct": 0.0,
+    "over_rated_pct": 0.0
+   },
+   "ankle_b_right": {
+    "peak": 7.41,
+    "no_load": 16.55,
+    "over_no_load_pct": 0.0,
+    "over_rated_pct": 0.0
+   }
+  }
+ },
+ "48V_1.5": {
+  "result": {
+   "fell": false,
+   "seconds": 17.0,
+   "peak_ground_force_bw": 2.44,
+   "target_m_s": 1.5,
+   "speed_m_s": 1.48,
+   "flight_share": 0.022,
+   "worked": true
+  },
+  "speed": {
+   "knee_left": {
+    "peak": 8.34,
+    "no_load": 8.38,
+    "over_no_load_pct": 0.0,
+    "over_rated_pct": 0.2
+   },
+   "knee_right": {
+    "peak": 8.52,
+    "no_load": 8.38,
+    "over_no_load_pct": 0.13,
+    "over_rated_pct": 1.47
+   },
+   "ankle_a_left": {
+    "peak": 10.97,
+    "no_load": 16.55,
+    "over_no_load_pct": 0.0,
+    "over_rated_pct": 0.0
+   },
+   "ankle_b_left": {
+    "peak": 10.18,
+    "no_load": 16.55,
+    "over_no_load_pct": 0.0,
+    "over_rated_pct": 0.0
+   },
+   "ankle_a_right": {
+    "peak": 11.39,
+    "no_load": 16.55,
+    "over_no_load_pct": 0.0,
+    "over_rated_pct": 0.0
+   },
+   "ankle_b_right": {
+    "peak": 9.13,
+    "no_load": 16.55,
+    "over_no_load_pct": 0.0,
+    "over_rated_pct": 0.0
+   }
+  }
+ },
+ "40V_1.0": {
+  "result": {
+   "fell": false,
+   "seconds": 17.0,
+   "peak_ground_force_bw": 2.42,
+   "target_m_s": 1.0,
+   "speed_m_s": 1.05,
+   "flight_share": 0.007,
+   "worked": true
+  },
+  "speed": {
+   "knee_left": {
+    "peak": 6.94,
+    "no_load": 6.98,
+    "over_no_load_pct": 0.0,
+    "over_rated_pct": 0.31
+   },
+   "knee_right": {
+    "peak": 7.29,
+    "no_load": 6.98,
+    "over_no_load_pct": 0.56,
+    "over_rated_pct": 3.54
+   },
+   "ankle_a_left": {
+    "peak": 10.82,
+    "no_load": 13.79,
+    "over_no_load_pct": 0.0,
+    "over_rated_pct": 0.0
+   },
+   "ankle_b_left": {
+    "peak": 7.09,
+    "no_load": 13.79,
+    "over_no_load_pct": 0.0,
+    "over_rated_pct": 0.0
+   },
+   "ankle_a_right": {
+    "peak": 12.26,
+    "no_load": 13.79,
+    "over_no_load_pct": 0.0,
+    "over_rated_pct": 0.06
+   },
+   "ankle_b_right": {
+    "peak": 5.72,
+    "no_load": 13.79,
+    "over_no_load_pct": 0.0,
+    "over_rated_pct": 0.0
+   }
+  }
+ },
+ "40V_1.2": {
+  "result": {
+   "fell": false,
+   "seconds": 17.0,
+   "peak_ground_force_bw": 2.5,
+   "target_m_s": 1.2000000476837158,
+   "speed_m_s": 1.23,
+   "flight_share": 0.005,
+   "worked": true
+  },
+  "speed": {
+   "knee_left": {
+    "peak": 7.16,
+    "no_load": 6.98,
+    "over_no_load_pct": 0.02,
+    "over_rated_pct": 0.42
+   },
+   "knee_right": {
+    "peak": 7.29,
+    "no_load": 6.98,
+    "over_no_load_pct": 0.86,
+    "over_rated_pct": 3.47
+   },
+   "ankle_a_left": {
+    "peak": 10.55,
+    "no_load": 13.79,
+    "over_no_load_pct": 0.0,
+    "over_rated_pct": 0.0
+   },
+   "ankle_b_left": {
+    "peak": 8.04,
+    "no_load": 13.79,
+    "over_no_load_pct": 0.0,
+    "over_rated_pct": 0.0
+   },
+   "ankle_a_right": {
+    "peak": 11.91,
+    "no_load": 13.79,
+    "over_no_load_pct": 0.0,
+    "over_rated_pct": 0.06
+   },
+   "ankle_b_right": {
+    "peak": 8.12,
+    "no_load": 13.79,
+    "over_no_load_pct": 0.0,
+    "over_rated_pct": 0.0
+   }
+  }
+ },
+ "40V_1.5": {
+  "result": {
+   "fell": false,
+   "seconds": 17.0,
+   "peak_ground_force_bw": 2.45,
+   "target_m_s": 1.5,
+   "speed_m_s": 1.48,
+   "flight_share": 0.02,
+   "worked": true
+  },
+  "speed": {
+   "knee_left": {
+    "peak": 7.28,
+    "no_load": 6.98,
+    "over_no_load_pct": 0.45,
+    "over_rated_pct": 1.94
+   },
+   "knee_right": {
+    "peak": 7.52,
+    "no_load": 6.98,
+    "over_no_load_pct": 1.58,
+    "over_rated_pct": 3.34
+   },
+   "ankle_a_left": {
+    "peak": 10.91,
+    "no_load": 13.79,
+    "over_no_load_pct": 0.0,
+    "over_rated_pct": 0.0
+   },
+   "ankle_b_left": {
+    "peak": 10.07,
+    "no_load": 13.79,
+    "over_no_load_pct": 0.0,
+    "over_rated_pct": 0.0
+   },
+   "ankle_a_right": {
+    "peak": 11.49,
+    "no_load": 13.79,
+    "over_no_load_pct": 0.0,
+    "over_rated_pct": 0.04
+   },
+   "ankle_b_right": {
+    "peak": 8.92,
+    "no_load": 13.79,
+    "over_no_load_pct": 0.0,
+    "over_rated_pct": 0.0
+   }
+  }
+ }
+}
