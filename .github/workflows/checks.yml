@@ -18,6 +18,8 @@ jobs:
           if [ -n "$bad" ]; then echo "weights in history:"; echo "$bad"; exit 1; fi
       - name: Provenance and lock parse
         run: python3 -c "import json; json.load(open('PROVENANCE.json')); json.load(open('inputs.lock.json'))"
+      - name: The Daedalus sync keeps knossos's own results (fake repos)
+        run: python3 tools/test_sync.py
 
   train-smoke:
     name: CPU smoke training + sim2sim (humanoid_streamlined)

@@ -8,7 +8,11 @@ motors.py, and the pitch-moment measure in walk_checks.py, once merged) come ove
     python3 tools/sync_from_daedalus.py /path/to/Daedalus [REV]      # REV defaults to fork/main
     git diff --stat                                                  # review, then commit
 
-Files under the synced folders that no longer exist upstream are removed. Weight files are refused. Files in SKIP
+Files under the synced folders that no longer exist upstream are removed, except under KEEP_LOCAL
+(training/locomotion/results/: knossos adds results of its own, e.g. the S2 deploy checks); those are kept and listed.
+Files that exist upstream are updated, results included, except a results file knossos itself edited since the last
+sync (it differs from Daedalus's copy at PROVENANCE's source_commit): that one is kept, with a warning if Daedalus
+changed it too. Weight files are refused. Files in SKIP
 (deploy_parity.py: it needs the deploy/ runtime, which is theseus's) are never copied. Files in OVERRIDES
 (runpod/run_on_pod.sh) are knossos's changed copies: kept, with a warning when Daedalus's copy moves on.
 """
@@ -41,6 +45,9 @@ SKIP = {"training/locomotion/deploy_parity.py"}
 # tools/fetch_inputs.py after the clone (a knossos clone has no robot model in git), and packs, checks and copies the
 # results, then writes /workspace/DONE, before it stops the pod (tools/test_pod_script.sh tests that).
 OVERRIDES = {"training/locomotion/runpod/run_on_pod.sh": "f22f82365c13781d56939c9782a0d3cc6b15d392"}
+# Folders whose knossos-only files (not in Daedalus) the sync keeps instead of removing: knossos adds results of its
+# own there. Files Daedalus does have are still updated.
+KEEP_LOCAL = ("training/locomotion/results/",)
 FORBIDDEN = (".params", ".onnx", ".npz", ".mp4", ".webm", ".pt", ".pth", ".ckpt", ".safetensors")
 
 
@@ -65,8 +72,12 @@ def main() -> None:
     if missing:
         print("warning: not in Daedalus at this commit (left as is here):", *missing, sep="\n  ")
 
+    prov = json.loads(PROVENANCE.read_text()) if PROVENANCE.exists() else {}
+    prev = prov.get("source_commit")  # the Daedalus commit of the last sync: the base for knossos's own edits
     local = git(ROOT, "ls-files", "--", *FOLDERS).decode().split()
-    removed = sorted(set(local) - set(upstream) - KNOSSOS_OWN - set(OVERRIDES))
+    not_upstream = set(local) - set(upstream) - KNOSSOS_OWN - set(OVERRIDES)
+    kept_local = sorted(p for p in not_upstream if p.startswith(KEEP_LOCAL))
+    removed = sorted(not_upstream - set(kept_local))
     for p in removed:
         (ROOT / p).unlink()
     for p, base in OVERRIDES.items():
@@ -74,16 +85,28 @@ def main() -> None:
         if now != base:
             print(f"warning: Daedalus changed {p} (blob {base[:7]} -> {(now or 'deleted')[:7]}); "
                   f"knossos keeps its own copy: merge the change by hand and update OVERRIDES")
+    edited_local = []
     for p in upstream:
         if p in OVERRIDES:
             continue
         dst = ROOT / p
+        if p.startswith(KEEP_LOCAL) and p in local and prev:
+            new, mine = git(repo, "show", f"{commit}:{p}"), dst.read_bytes()
+            try:
+                base = git(repo, "show", f"{prev}:{p}")
+            except subprocess.CalledProcessError:
+                base = None
+            if mine != new and mine != base:  # knossos edited it since the last sync: keep knossos's copy
+                edited_local.append(p)
+                if base is not None and new != base:
+                    print(f"warning: {p}: edited in knossos and in Daedalus since {prev[:10]}; kept knossos's copy, "
+                          f"merge Daedalus's change by hand")
+                continue
         dst.parent.mkdir(parents=True, exist_ok=True)
         dst.write_bytes(git(repo, "show", f"{commit}:{p}"))
 
     last = git(repo, "log", "-1", "--format=%H%x09%ad%x09%s", "--date=short", commit, "--",
                *FOLDERS, *FILES).decode().strip().split("\t")
-    prov = json.loads(PROVENANCE.read_text()) if PROVENANCE.exists() else {}
     prov.update({
         "source_repo": "https://github.com/rj2910/Daedalus",
         "source_branch": "main",
@@ -97,8 +120,14 @@ def main() -> None:
         "knossos_own": sorted(KNOSSOS_OWN - set(upstream)),
         "skipped": sorted(SKIP),
         "overrides": {p: {"daedalus_blob": b} for p, b in sorted(OVERRIDES.items())},
+        "kept_local": {"folders": list(KEEP_LOCAL), "files": kept_local, "edited_in_knossos": sorted(edited_local)},
     })
     PROVENANCE.write_text(json.dumps(prov, indent=2) + "\n")
+    if edited_local:
+        print(f"kept {len(edited_local)} results files knossos edited since the last sync:", *edited_local, sep="\n  ")
+    if kept_local:
+        print(f"kept {len(kept_local)} knossos-only files under {', '.join(KEEP_LOCAL)} (not in Daedalus):",
+              *kept_local, sep="\n  ")
     print(f"synced {len(upstream)} files from Daedalus {commit[:10]}; removed {len(removed)}; "
           f"skipped {len(skipped)}{': ' + ', '.join(skipped) if skipped else ''}.")
     print("Also check inputs.lock.json: bump its commit if the robot model or motor catalog changed.")
