@@ -183,6 +183,12 @@ gains), `gains.py` (PR #28's, verbatim), `export_sim2real.py` and `linkage_gains
 copies `deploy_parity.py` (`SKIP`: it needs theseus's deploy runtime). It keeps knossos's own copy of
 `runpod/run_on_pod.sh` (`OVERRIDES`) and warns when Daedalus's copy changes.
 
+Results (`training/locomotion/results/`, `KEEP_LOCAL`): knossos adds results of its own, such as S2's `deploy/` files.
+The sync never removes a results file that Daedalus doesn't have; it lists the ones it kept. Results files Daedalus has
+are updated, unless knossos edited its copy since the last sync (S2's README, with the deploy checks): those are kept,
+with a warning if Daedalus changed them too. `PROVENANCE.json` lists both under `kept_local`. Elsewhere, a file
+Daedalus deleted is still removed. `tools/test_sync.py` tests this in CI against fake repos.
+
 The sync never copies `training/locomotion/deploy_parity.py` (PR #11, and Daedalus PR #28). It checks the deploy
 runtime against training, so it imports Daedalus's `deploy/`, which is now theseus's and isn't in knossos. That
 check belongs in theseus, run against a knossos export.

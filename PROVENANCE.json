@@ -63,5 +63,21 @@
     "training/locomotion/runpod/run_on_pod.sh": {
       "daedalus_blob": "f22f82365c13781d56939c9782a0d3cc6b15d392"
     }
+  },
+  "kept_local": {
+    "folders": [
+      "training/locomotion/results/"
+    ],
+    "files": [
+      "training/locomotion/results/2026-12-22-humanoid-streamlined-rtx4090-s2/deploy/parity_0.5.json",
+      "training/locomotion/results/2026-12-22-humanoid-streamlined-rtx4090-s2/deploy/parity_1.0.json",
+      "training/locomotion/results/2026-12-22-humanoid-streamlined-rtx4090-s2/deploy/parity_1.5.json",
+      "training/locomotion/results/2026-12-22-humanoid-streamlined-rtx4090-s2/deploy/policy_contract.json",
+      "training/locomotion/results/2026-12-22-humanoid-streamlined-rtx4090-s2/deploy/run_mujoco.json",
+      "training/locomotion/results/2026-12-22-humanoid-streamlined-rtx4090-s2/deploy/topspeed.json"
+    ],
+    "edited_in_knossos": [
+      "training/locomotion/results/2026-12-22-humanoid-streamlined-rtx4090-s2/README.md"
+    ]
   }
 }
