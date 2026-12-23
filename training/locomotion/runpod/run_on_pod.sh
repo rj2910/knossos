@@ -7,14 +7,14 @@
 #
 # Env (all optional):
 #   CAP_HOURS=3          hard limit on the training command (GNU timeout)
-#   BRANCH=wave2/locomotion
+#   BRANCH=main
 #   ROBOT=robots/rp1.toml
 #   PRESET=gpu
 #   EXTRA_ARGS=""        e.g. "--num-timesteps 100000000"
 #   SKILLS=""            e.g. "walk run jump drop": one training run per [skills.*] table, in this order, within one
 #                        CAP_HOURS. An empty file /workspace/HOLD stops the script before the next skill.
 #   KEEP_POD=0           1 = do not remove the pod at the end (debugging only)
-#   REPO_URL=https://github.com/rj2910/Daedalus.git   the repo that holds BRANCH (the streamlined robot is only here)
+#   REPO_URL=https://github.com/rj2910/knossos.git    the repo that holds BRANCH (cloned to /workspace/<repo name>)
 #   RUN_NAME=knossos-<UTC time>-<pod id>   names the results pack
 #   RESULTS_DIR=""       a second place for the pack, e.g. a network volume mounted elsewhere than /workspace;
 #                        empty = /runpod-volume/results if /runpod-volume is a mount point, else nowhere
@@ -33,14 +33,14 @@
 set -uo pipefail
 
 CAP_HOURS="${CAP_HOURS:-3}"
-BRANCH="${BRANCH:-wave2/locomotion}"
+BRANCH="${BRANCH:-main}"
 ROBOT="${ROBOT:-robots/rp1.toml}"
 PRESET="${PRESET:-gpu}"
 EXTRA_ARGS="${EXTRA_ARGS:-}"
 SKILLS="${SKILLS:-}"
-REPO_URL="${REPO_URL:-https://github.com/rj2910/Daedalus.git}"
+REPO_URL="${REPO_URL:-https://github.com/rj2910/knossos.git}"   # knossos: was Daedalus, wave2/locomotion
 WS="${WS:-/workspace}"
-REPO="$WS/Daedalus"
+REPO="$WS/$(basename "$REPO_URL" .git)"
 RUN_NAME="${RUN_NAME:-knossos-$(date -u +%Y%m%dT%H%M%SZ)-${RUNPOD_POD_ID:-nopod}}"
 RESULTS_DIR="${RESULTS_DIR:-}"
 TRAIN_LOG="${TRAIN_LOG:-$WS/train.log}"

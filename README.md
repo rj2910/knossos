@@ -162,23 +162,25 @@ but its left knee reached 10.0 rad/s, past the motor's rated speed. S2 trains wi
 over its rated speed, and it stays up in all 750 push runs, including 300 N. It misses two plan marks (episode 984
 against 990, velocity error 0.162 against 0.15 m/s); both are reported as misses.
 
-**Not yet here:** today `run_on_pod.sh` clones Daedalus (its `REPO_URL` default), which has the models in the
-tree. A pod run of knossos itself needs `tools/fetch_inputs.py` after the clone; that hasn't been run on a GPU.
+`run_on_pod.sh` clones knossos `main` by default (`REPO_URL`, `BRANCH`) and fetches the inputs after the clone.
+S3 was the first pod run from knossos.
 
 ## Keeping in step with Daedalus
 
 Until Daedalus drops these folders, changes land there first and come over with:
 
 ```bash
-python3 tools/sync_from_daedalus.py ~/Daedalus fork/claude/streamlined-strength-pages-256158
+python3 tools/sync_from_daedalus.py ~/Daedalus fork/main     # fork/main is also the default
 ```
 
-Pending upstream: PR #18 adds `--ankle-crank-cap` to `train.py` and `motors.py` and a pitch-moment measure to
-`walk_checks.py`. It is not merged, so it is not here yet; the next sync after the merge brings it.
+Daedalus PR #18 (`--ankle-crank-cap-nm` in `train.py` and `motors.py`, the pitch-moment measure in
+`walk_checks.py`) is merged and here.
 
-`export_policy.py` is PR #11's file (`claude/k1-followups`, not merged), copied verbatim; `PROVENANCE.json`
-records the commit. The sync keeps it and `export_sim2real.py` while Daedalus's deploy branch doesn't have them, and
-takes Daedalus's copy of `export_policy.py` once PR #11 merges.
+Files knossos owns under the synced folder (`KNOSSOS_OWN` in the sync script; `PROVENANCE.json` records where each
+came from): `export_policy.py` (Daedalus PR #11 / #28's file, both closed unmerged, plus 4 lines for the crank
+gains), `gains.py` (PR #28's, verbatim), `export_sim2real.py` and `linkage_gains.py`. The sync keeps them. It never
+copies `deploy_parity.py` (`SKIP`: it needs theseus's deploy runtime). It keeps knossos's own copy of
+`runpod/run_on_pod.sh` (`OVERRIDES`) and warns when Daedalus's copy changes.
 
 The sync never copies `training/locomotion/deploy_parity.py` (PR #11, and Daedalus PR #28). It checks the deploy
 runtime against training, so it imports Daedalus's `deploy/`, which is now theseus's and isn't in knossos. That
