@@ -38,7 +38,8 @@ KNOSSOS_OWN = {"training/locomotion/export_policy.py", "training/locomotion/expo
 SKIP = {"training/locomotion/deploy_parity.py"}
 # Daedalus files that knossos changes: the sync keeps knossos's copy and warns when Daedalus's copy is no longer the one
 # knossos started from (value: that Daedalus blob), so the change can be merged by hand. run_on_pod.sh: runs
-# tools/fetch_inputs.py after the clone, as a knossos clone has no robot model in git.
+# tools/fetch_inputs.py after the clone (a knossos clone has no robot model in git), and packs, checks and copies the
+# results, then writes /workspace/DONE, before it stops the pod (tools/test_pod_script.sh tests that).
 OVERRIDES = {"training/locomotion/runpod/run_on_pod.sh": "f22f82365c13781d56939c9782a0d3cc6b15d392"}
 FORBIDDEN = (".params", ".onnx", ".npz", ".mp4", ".webm", ".pt", ".pth", ".ckpt", ".safetensors")
 
