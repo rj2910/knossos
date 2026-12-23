@@ -126,6 +126,12 @@ if [[ "${KEEP_POD:-0}" != "1" && -n "${RUNPOD_POD_ID:-}" ]]; then
     > "$WS/watchdog.log" 2>&1 < /dev/null &
   echo "[run_on_pod] watchdog armed: pod stopped in $WATCHDOG_S s at the latest"
 fi
+# capped <seconds> cmd...: SIGINT at the cap, SIGKILL 120 s later if the command is still running. Two timeouts, not
+# `timeout --kill-after`: uutils coreutils' timeout (0.10, Ubuntu 26.04) sends SIGKILL at the cap with --kill-after.
+capped() {
+  local s=$1; shift
+  timeout --signal=KILL "$(awk -v s="$s" 'BEGIN { print s + 120 }')" timeout --signal=INT "$s" "$@"
+}
 TRAIN=(uv run train.py)
 if [[ "$DRY_RUN" == 1 ]]; then
   echo "[run_on_pod] DRY_RUN: no setup, no clone, training replaced by: $DRY_RUN_TRAIN"
@@ -167,7 +173,7 @@ if [[ -n "$SKILLS" ]]; then
     [[ -e "$WS/HOLD" ]] && { echo "[run_on_pod] HOLD: stopping before $skill"; break; }
     [[ $left -lt 60 ]] && { echo "[run_on_pod] no time left for $skill"; status=124; break; }
     echo "[run_on_pod] skill $skill at $(date -u +%FT%TZ), $left s left"
-    timeout --signal=INT --kill-after=120 "$left" \
+    capped "$left" \
       "${TRAIN[@]}" --preset "$PRESET" --robot "$ROBOT" --skill "$skill" --name "$skill" --out "$WS/runs" $EXTRA_ARGS
     s=$?
     echo "[run_on_pod] skill $skill ended with status $s"
@@ -175,7 +181,7 @@ if [[ -n "$SKILLS" ]]; then
   done
   exit $status
 fi
-timeout --signal=INT --kill-after=120 "${CAP_HOURS}h" \
+capped "$(awk -v h="$CAP_HOURS" 'BEGIN { print h * 3600 }')" \
   "${TRAIN[@]}" --preset "$PRESET" --robot "$ROBOT" --out "$WS/runs" $EXTRA_ARGS
 status=$?
 [[ $status -eq 124 ]] && echo "[run_on_pod] hit the ${CAP_HOURS} h cap; packing the checkpoints there are (runs/*/ckpt)"

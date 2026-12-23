@@ -46,6 +46,12 @@ tar -tf "$ws/cap.tar.zst" | grep -q "runs/walk/ckpt/000100/params.bin" || fail "
 grep -q "hit the 0.001 h cap" "$ws/train.log" || fail "cap: no cap message"
 echo "PASS  cap: timeout's 124, and the checkpoint written before the cap is packed and checked"
 
+# At the cap the training gets SIGINT and time to finish (not SIGKILL): it writes a last file, which must be packed.
+WRAP='trap "sleep 1; echo wrapped > \"\$WS/runs/walk/after_int.txt\"; exit 130" INT; '"$FAKE_DONE"'; sleep 60 & wait'
+ws=$(run cap-int 124 CAP_HOURS=0.001 DRY_RUN_TRAIN="$WRAP" | tail -1)
+tar -tf "$ws/cap-int.tar.zst" | grep -q "runs/walk/after_int.txt" || fail "cap-int: the training got no time after SIGINT"
+echo "PASS  cap-int: at the cap the training gets SIGINT and finishes its own exit; what it wrote then is packed"
+
 ws=$(run error 7 DRY_RUN_TRAIN="echo training broke >&2; exit 7" | tail -1)
 [[ -z $(key "$ws" results_dir) ]] || fail "error: results_dir should be empty"
 tar -tf "$ws/error.tar.zst" | grep -q "^runs/" && fail "error: runs/ should be absent"
