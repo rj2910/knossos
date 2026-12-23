@@ -1,0 +1,67 @@
+{
+ "run": "S3a_v030",
+ "cap_nm": 52.5,
+ "strength": 1.0,
+ "shove": null,
+ "shove_applied": false,
+ "fell": false,
+ "seconds": 21.0,
+ "distance_m": 10.05,
+ "err_vx": 0.067,
+ "ankles": {
+  "left": {
+   "pitch_moment_peak_nm": 86.9,
+   "cranks": [
+    {
+     "asked_peak_nm": 52.6,
+     "given_peak_nm": 49.3,
+     "given_p99_nm": 41.7,
+     "time_at_cap_pct": 0.01
+    },
+    {
+     "asked_peak_nm": 76.9,
+     "given_peak_nm": 52.5,
+     "given_p99_nm": 42.3,
+     "time_at_cap_pct": 0.19
+    }
+   ],
+   "both_at_cap_pct": 0.0
+  },
+  "right": {
+   "pitch_moment_peak_nm": 91.5,
+   "cranks": [
+    {
+     "asked_peak_nm": 56.8,
+     "given_peak_nm": 52.5,
+     "given_p99_nm": 40.5,
+     "time_at_cap_pct": 0.05
+    },
+    {
+     "asked_peak_nm": 76.9,
+     "given_peak_nm": 52.5,
+     "given_p99_nm": 49.9,
+     "time_at_cap_pct": 0.91
+    }
+   ],
+   "both_at_cap_pct": 0.0
+  },
+  "waist_pitch": {
+   "pitch_moment_peak_nm": 11.7,
+   "cranks": [
+    {
+     "asked_peak_nm": 15.2,
+     "given_peak_nm": 15.2,
+     "given_p99_nm": 10.9,
+     "time_at_cap_pct": 0.0
+    },
+    {
+     "asked_peak_nm": 17.9,
+     "given_peak_nm": 17.9,
+     "given_p99_nm": 12.1,
+     "time_at_cap_pct": 0.0
+    }
+   ],
+   "both_at_cap_pct": 0.0
+  }
+ }
+}

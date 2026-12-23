@@ -265,6 +265,22 @@ command to 1.2 m/s below about 42 V: that keeps the knee past no-load under 1 % 
 parity record `parity_s3a.npz`. The ONNX's SHA-256 is in `deploy/policy_contract.json` (1a99ea72...). The contract's
 `source.daedalus_commit` holds knossos's 622c9ad: the field name predates the split.
 
+## On icarus v0.3.0 (23 Dec)
+
+knossos moved its model pin to icarus v0.3.0 (df1237a, from Daedalus 571175e, #42: covers, straps and screws). The
+drawn model goes from 41.18 to 41.29 kg: each shank +42.1 g, the torso frame (`waist_frame`) +23.0 g, CoM 0.8 mm
+lower. Training still scales the robot to 46.3 kg, so the policy sees the same total mass. S3a re-checked on the new
+model (files in `icarus-v0.3.0/`):
+
+| Check | v0.2.0 | **v0.3.0** |
+|---|---|---|
+| sim2sim, 9 variants | 9/9, full model 10.05 m, peak 0.74 | **9/9**, full model 10.07 m, peak 0.73 |
+| Capped course (cap 52.5): most time a crank is at the cap; both at once | 0.86 %; 0 % | **0.91 %; 0 %**, 10.05 m |
+| theseus-sim, 21 s course | no faults, crank peak 50.7 N m | **no faults**, crank peak 50.7 N m, never over the cap |
+
+The other checks are not rerun. The push test already covered 46.0-47.2 kg; the export and contract don't depend on
+the MJCF masses. CI's planned walker runs its six weights on the new model.
+
 ## Not checked in this run
 
 - Pushes while turning or walking sideways, on low friction, or past 400 N.
