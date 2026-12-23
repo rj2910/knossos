@@ -37,8 +37,8 @@ from the commits pinned in `inputs.lock.json`:
 
 | Path | Fetched from (pinned) | Owner in the family |
 |---|---|---|
-| `sim/humanoid_streamlined/` (MJCF, `scene.xml`, meshes, `checks.json`) | icarus v0.2.0 | icarus |
-| `spec/examples/humanoid_streamlined.robot.json` | icarus v0.2.0 | icarus / minos |
+| `sim/humanoid_streamlined/` (MJCF, `scene.xml`, meshes, `checks.json`) | icarus v0.3.0 | icarus |
+| `spec/examples/humanoid_streamlined.robot.json` | icarus v0.3.0 | icarus / minos |
 | `actuators/catalog.json` (rated speeds and torques for `--real-motors`) | Daedalus | iapyx |
 | `engine/ankle/rsu.py` (parallel-ankle crank kinematics) | Daedalus | theseus / iapyx |
 
