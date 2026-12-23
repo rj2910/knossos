@@ -59,3 +59,18 @@ ws=$(run error 7 DRY_RUN_TRAIN="echo training broke >&2; exit 7" | tail -1)
 [[ -z $(key "$ws" results_dir) ]] || fail "error: results_dir should be empty"
 list=$(tar -tf "$ws/error.tar.zst"); grep -q "^runs/" <<< "$list" && fail "error: runs/ should be absent"
 echo "PASS  error: exit 7, no runs/, the logs are packed and checked, the stale DONE is replaced"
+
+# A failing pack (tar cannot read a file): DONE says pack_ok=0, and no pack appears under its final name.
+ws="$T/badpack/ws"; mkdir -p "$ws"
+set +e
+env -u RUNPOD_POD_ID WS="$ws" RUN_NAME=badpack DRY_RUN=1 TRAIN_LOG="$ws/train.log" \
+  DRY_RUN_TRAIN='mkdir -p "$WS/runs/walk" && echo x > "$WS/runs/walk/secret" && chmod 000 "$WS/runs/walk/secret"' \
+  bash "$SCRIPT" > "$ws/train.log" 2>&1
+got=$?
+set -e
+chmod -R u+rw "$ws/runs"
+[[ $got == 0 ]] || fail "badpack: exit $got, expected 0 (the training succeeded)"
+[[ $(key "$ws" pack_ok) == 0 ]] || { cat "$ws/train.log" >&2; fail "badpack: pack_ok should be 0"; }
+[[ ! -e "$ws/badpack.tar.zst" && ! -e "$ws/badpack.sha256" ]] || fail "badpack: a pack or sum under its final name"
+grep -q "ERROR: tar exit" "$ws/train.log" || fail "badpack: no tar error in the log"
+echo "PASS  badpack: tar fails, DONE says pack_ok=0, no pack under its final name"

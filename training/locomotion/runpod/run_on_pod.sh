@@ -63,19 +63,28 @@ pack_results() {
   local parts=(-C "$stage" logs)
   [[ -d "$WS/runs" ]] && parts=(-C "$WS" runs "${parts[@]}") || echo "[run_on_pod] no $WS/runs: packing the logs only"
   command -v zstd > /dev/null || { ext=tar.gz; echo "[run_on_pod] WARNING: no zstd, packing as .tar.gz"; }
-  local pack="$RUN_NAME.$ext"
+  # Written to .tmp files first and renamed only once tar and zstd both exited 0 and the check below passed, so a
+  # watcher never sees a partial pack under its final name. A failed pack stays as .tmp for a look.
+  local pack="$RUN_NAME.$ext" tmp="$WS/.$RUN_NAME.$ext.tmp" sums="$WS/.$RUN_NAME.sha256.tmp"
+  local files="$WS/.$RUN_NAME.files.sha256.tmp" rc
   if [[ $ext == tar.zst ]]; then
-    tar -cf - "${parts[@]}" | zstd -q -T0 -3 -o "$WS/$pack" -f || ok=0
+    tar -cf - "${parts[@]}" | zstd -q -T0 -3 -f -o "$tmp"
+    rc=("${PIPESTATUS[@]}")
+    [[ ${rc[0]} == 0 && ${rc[1]} == 0 ]] || { ok=0; echo "[run_on_pod] ERROR: tar exit ${rc[0]}, zstd exit ${rc[1]}" >&2; }
   else
-    tar -czf "$WS/$pack" "${parts[@]}" || ok=0
+    tar -czf "$tmp" "${parts[@]}" || { ok=0; echo "[run_on_pod] ERROR: tar exit $?" >&2; }
   fi
-  { [[ -d "$WS/runs" ]] && (cd "$WS" && find runs -type f -exec sha256sum {} +)
-    (cd "$stage" && find logs -type f -exec sha256sum {} +); } | sort -k2 > "$WS/$RUN_NAME.files.sha256" || ok=0
-  (cd "$WS" && sha256sum "$pack" > "$RUN_NAME.sha256") || ok=0
-  # The check: the pack matches its sum, and unpacked, every file matches files.sha256.
+  { if [[ -d "$WS/runs" ]]; then (cd "$WS" && find runs -type f -exec sha256sum {} +) || exit 1; fi
+    (cd "$stage" && find logs -type f -exec sha256sum {} +) || exit 1; } | sort -k2 > "$files"
+  rc=("${PIPESTATUS[@]}")
+  [[ ${rc[0]} == 0 && ${rc[1]} == 0 ]] || { ok=0; echo "[run_on_pod] ERROR: per-file sums failed" >&2; }
+  local h=""
+  [[ $ok == 1 ]] && h=$(sha256sum < "$tmp" | cut -d' ' -f1) && echo "$h  $pack" > "$sums" || ok=0
+  # The check: unpacked, every file matches files.sha256.
   mkdir -p "$stage/check"
-  if [[ $ok == 1 ]] && (cd "$WS" && sha256sum -c --quiet "$RUN_NAME.sha256") && tar -xf "$WS/$pack" -C "$stage/check" \
-     && (cd "$stage/check" && sha256sum -c --quiet "$WS/$RUN_NAME.files.sha256"); then
+  if [[ $ok == 1 && -n "$h" ]] && tar -xf "$tmp" -C "$stage/check" && (cd "$stage/check" && sha256sum -c --quiet "$files") \
+     && mv -f "$tmp" "$WS/$pack" && mv -f "$files" "$WS/$RUN_NAME.files.sha256" && mv -f "$sums" "$WS/$RUN_NAME.sha256" \
+     && (cd "$WS" && sha256sum -c --quiet "$RUN_NAME.sha256"); then
     echo "[run_on_pod] packed and checked: $WS/$pack ($(du -h "$WS/$pack" | cut -f1), $(wc -l < "$WS/$RUN_NAME.files.sha256") files)"
   else
     ok=0; echo "[run_on_pod] ERROR: the results pack failed its check; runs/ is left as it is in $WS" >&2
