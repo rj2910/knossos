@@ -1,5 +1,12 @@
 # GPU run S3a: streamlined humanoid, K1 walk with the ankle crank cap, RTX 4090, 2026-12-22
 
+> **Updated after the free checks** (section "Free checks after the merge", below). The full push test, 990 runs per
+> policy, replaces the 24-shove comparison. Both policies survive all 100-300 N pushes with the cap in place, and
+> S3a and S2 survive about equally overall. What sets S3a apart is that it **does not depend on the cap**: it survives
+> as many pushes with it as without (960 / 958 of 990), while the cap costs S2 18 runs (973 -> 955). The right knee's
+> 9.9 rad/s was an artefact of checks without motor limits. With them, as on the robot, it passes no-load by 0.07
+> rad/s for 2 ms at a time, while the motor gives no torque. It does not matter on the robot.
+
 **Result: S3a does what the cap was for, in the case that matters.** With the cranks hard-capped at 52.5 N m on the
 full model, as in training, S3a stays up through all 12 sideways shoves up to 400 N. It needs the cap for at most
 1.3 % of the course on any crank, and both cranks of one ankle are at the cap together for at most 0.08 %. S2 falls
@@ -11,7 +18,8 @@ mark: 0.168 m, where S2 on the same model is at 0.154.
 - The final eval's episode length is 980 against 990, and its velocity error 0.173 against 0.15 m/s. Both are
   slightly worse than S2's (984, 0.162).
 - **The right knee now goes past its motor's no-load speed:** 9.9 rad/s against 8.38, for 0.47 % of the course.
-  S2 on the same model peaks at 8.1. This is a new regression.
+  S2 on the same model peaks at 8.1. *(Resolved by the free checks: with the motor limits applied it is 8.45 rad/s
+  for 8 ms in all, with no motor torque; see below.)*
 - Without the cap, the PD law still asks a crank for up to 77 N m. Only the cap keeps it at 52.5. The firmware
   must enforce the cap on the robot, as training did.
 
@@ -136,11 +144,80 @@ being driven faster than that, and no reward term keeps joint speed down.
 S2 on the same model passes rated speed only briefly (0.05-0.09 %), and never no-load. On the old model S2's knees
 were at 0 %, so part of the change comes from the rebuilt model, part from S3a.
 
+## Free checks after the merge (Mac, no pods)
+
+### Full push test with the motor limits (`capped_push.json`, from `capped_push.py`)
+
+`walk_checks.py push`'s protocol (walk at a held speed, push the pelvis for 0.1 s in the robot's own heading, at 4.0 s
+or half a gait cycle later, up 4.6 s after it), with 400 N added. That is 6 weights (46.0-47.2 kg) x (5 undisturbed
++ 5 speeds x 4 forces x 4 sides x 2 moments) = 990 runs per policy, on today's model, with the motor limits training
+used. Each policy ran twice: crank cap 52.5 N m, and the crank motors' own lines with no cap.
+
+| Stayed up | Undisturbed | 100 N | 200 N | 300 N | 400 N | All |
+|---|---|---|---|---|---|---|
+| **S3a, cap 52.5** | 30/30 | 240/240 | 240/240 | 240/240 | **210/240** | **960/990** |
+| S3a, no cap | 30/30 | 240/240 | 240/240 | 240/240 | 208/240 | 958/990 |
+| **S2, cap 52.5** | 30/30 | 240/240 | 240/240 | 240/240 | **205/240** | **955/990** |
+| S2, no cap | 30/30 | 240/240 | 240/240 | 239/240 | 223/240 | 973/990 |
+
+- **Front and back: every push up to 400 N stays up, for both policies, with and without the cap.**
+- **Weight makes no difference:** each weight loses 4-6 of 160 pushes.
+- **400 N sideways** is where the falls are. Each policy has one weak case:
+
+  | 400 N, 30 runs each | Left at 4.0 s | Left at 4.33 s | Right at 4.0 s | Right at 4.33 s |
+  |---|---|---|---|---|
+  | S3a, cap 52.5 (no cap) | 29 (27) | 30 (30) | 29 (30) | **2 (1)** |
+  | S2, cap 52.5 (no cap) | **0 (24)** | 30 (30) | 25 (24) | 30 (26) |
+
+  - S3a's weak case, a push to the right half a cycle in, fails with or without the cap. So it is a limit of the
+    policy, not of the cap.
+  - S2's weak case, a push to the left at 4.0 s, is **caused by the cap**: 24 of 30 stay up without it, none with it.
+- **Time at the cap**, as a share of each run, for the crank that sits there longest:
+
+  | | Undisturbed (max) | 100-300 N (median) | 400 N (median / max) | Both cranks of one ankle (median / max) |
+  |---|---|---|---|---|
+  | S3a | 4.1 % at 1.0 m/s; 0.1-0.8 % below | 0.6-0.7 % | 1.4 / 9.3 % | 0.02-0.04 / 3.2 % |
+  | S2 | 1.9 % | 1.3 % | 1.7 / 9.9 % | 0.00 / 2.9 % |
+
+  S3a usually spends less time at the cap than S2, but more at 1.0 m/s undisturbed. Runs that fell had a crank at the
+  cap for a median 7.5 % of the time, against 1.0-1.5 % for 400 N runs that stayed up.
+
+The 24-shove comparison above (12/12 against 10/12) pointed the right way only in part. Over 990 runs, survival under
+the cap is about even. The real difference is that S3a learned to recover within the cap, while S2 needs more than
+52.5 N m in one of its recoveries.
+
+### Knee speed (`knee_speed.json`, from `knee_speed.py`)
+
+The X10-200's no-load speed is 80 rpm, 8.38 rad/s (rated speed: 74 rpm, 7.75 rad/s). On the 21 s course, full model:
+
+| | Peak | Past no-load | Past rated |
+|---|---|---|---|
+| S3a right knee, joint efforts only (as `gait_stats.py`) | 9.86 rad/s | 98 ms (0.47 %), 6 times | 0.89 % |
+| **S3a right knee, motor limits (as training and the robot)** | **8.45 rad/s** | **8 ms (0.04 %), 4 times x 2 ms** | 0.75 % |
+| S3a left knee, motor limits | 8.40 | 2 ms | 0.15 % |
+| S2 knees, either way | 8.14-8.16 | 0 | 0.05-0.10 % |
+
+- **When:** only in the 1.0 m/s stretch of the course (6-10 s), once a gait cycle, at the right leg's phase 0.47-0.50.
+  That is toe-off: the knee bends fast as the foot leaves the ground (on the ground in half the cases, just off it in
+  the other half).
+- **Without motor limits,** the PD law keeps pushing the knee along (2-31 N m in the direction of motion, 57-100 % of
+  the time past no-load), which no real motor can do. That is where the 9.9 rad/s came from.
+- **With motor limits,** the PD law asks for 16-40 N m, but past no-load the motor's line gives **0 N m**, so the knee
+  is carried 0.07 rad/s (0.8 %) past no-load by the leg's momentum for 2 ms, then slows.
+
+**Judgement: it does not matter on the robot.** The motor cannot drive the knee past no-load, and the model already
+says so: training used the same lines, so the policy has learned to walk with them. A 0.8 % overshoot for 2 ms means
+the back-EMF is briefly about 0.4 V above a 48 V bus. That is a tiny regenerated current with no risk to the driver
+or the bus. The cost is a few milliseconds of knee tracking error at toe-off, which the policy already sees in
+training. One caveat: on a sagging battery the no-load speed falls with the voltage (about 7.7 rad/s at 44 V), so the
+knee would run on its line more often at 1.0 m/s. That limits speed, not safety. `demand.py --bus-voltage 40` checks
+a policy on a nearly empty pack; training at a lower voltage (the task's `bus_voltage`, env.py) or capping the command
+at about 0.9 m/s would cover it.
+
 ## Not checked in this run
 
-- The planned walker's full push test (`walk_checks.py push`: 750 runs, front, back and sides, six weights). The
-  shoves above are sideways only, at one weight.
 - Pushes while turning or walking sideways, on low friction, or past 400 N.
+- The knee and cranks at a sagging bus voltage.
 - Top speed, and the deploy path (export, parity, `run_mujoco`) for S3a.
 
 ## Files
@@ -152,6 +229,8 @@ in git. This folder has the small files: `run.json`, `eval.json`, `metrics.jsonl
 check outputs, and `capped_course.py` with its results.
 
 ## Next
+
+*(Superseded by the free checks: see the recommendation sent with them. In short, the knee needs no S3 run 2.)*
 
 - **S3 run 2 is worth it only to fix the knees,** on the owner's yes. Same recipe and cap, plus a term that keeps
   joint speed under the motor's rated speed: a soft penalty above rated, or a hard limit at no-load in
