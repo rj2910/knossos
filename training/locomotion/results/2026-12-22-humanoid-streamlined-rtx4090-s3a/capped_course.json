@@ -1,0 +1,3887 @@
+{
+ "note": "capped_course.py: the 21 s course on the full model with the training-time motor limits (leg motor lines, ankle and waist crank motors, cap_nm 0 = no cap). course: no shove, motor strength 1.0 and 0.85. shoves: sideways dv at 8.0 or 8.34 s (half a gait cycle apart), +-0.43 / 0.65 / 0.86 m/s (200 / 300 / 400 N for 0.1 s).",
+ "course": [
+  {
+   "run": "S2",
+   "cap_nm": 0.0,
+   "strength": 0.85,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 9.28,
+   "err_vx": 0.063,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 89.6,
+     "cranks": [
+      {
+       "asked_peak_nm": 51.3,
+       "given_peak_nm": 51.3,
+       "given_p99_nm": 42.7,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 77.7,
+       "given_peak_nm": 77.7,
+       "given_p99_nm": 46.8,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "right": {
+     "pitch_moment_peak_nm": 88.5,
+     "cranks": [
+      {
+       "asked_peak_nm": 77.8,
+       "given_peak_nm": 77.8,
+       "given_p99_nm": 44.2,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 62.5,
+       "given_peak_nm": 62.5,
+       "given_p99_nm": 41.9,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 13.1,
+     "cranks": [
+      {
+       "asked_peak_nm": 18.1,
+       "given_peak_nm": 18.1,
+       "given_p99_nm": 10.6,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 15.9,
+       "given_peak_nm": 15.9,
+       "given_p99_nm": 11.0,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    }
+   }
+  },
+  {
+   "run": "S2",
+   "cap_nm": 0.0,
+   "strength": 1.0,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 9.28,
+   "err_vx": 0.063,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 89.6,
+     "cranks": [
+      {
+       "asked_peak_nm": 51.3,
+       "given_peak_nm": 51.3,
+       "given_p99_nm": 42.7,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 77.7,
+       "given_peak_nm": 77.7,
+       "given_p99_nm": 46.8,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "right": {
+     "pitch_moment_peak_nm": 88.5,
+     "cranks": [
+      {
+       "asked_peak_nm": 77.8,
+       "given_peak_nm": 77.8,
+       "given_p99_nm": 44.2,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 62.5,
+       "given_peak_nm": 62.5,
+       "given_p99_nm": 41.9,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 13.1,
+     "cranks": [
+      {
+       "asked_peak_nm": 18.1,
+       "given_peak_nm": 18.1,
+       "given_p99_nm": 10.6,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 15.9,
+       "given_peak_nm": 15.9,
+       "given_p99_nm": 11.0,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    }
+   }
+  },
+  {
+   "run": "S2",
+   "cap_nm": 52.5,
+   "strength": 0.85,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 9.25,
+   "err_vx": 0.064,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 71.6,
+     "cranks": [
+      {
+       "asked_peak_nm": 51.7,
+       "given_peak_nm": 44.6,
+       "given_p99_nm": 42.9,
+       "time_at_cap_pct": 0.0
+      },
+      {
+       "asked_peak_nm": 80.4,
+       "given_peak_nm": 44.6,
+       "given_p99_nm": 43.6,
+       "time_at_cap_pct": 0.84
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "right": {
+     "pitch_moment_peak_nm": 81.8,
+     "cranks": [
+      {
+       "asked_peak_nm": 77.9,
+       "given_peak_nm": 44.6,
+       "given_p99_nm": 43.9,
+       "time_at_cap_pct": 0.15
+      },
+      {
+       "asked_peak_nm": 62.6,
+       "given_peak_nm": 44.6,
+       "given_p99_nm": 43.1,
+       "time_at_cap_pct": 0.35
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 13.0,
+     "cranks": [
+      {
+       "asked_peak_nm": 17.4,
+       "given_peak_nm": 17.4,
+       "given_p99_nm": 10.6,
+       "time_at_cap_pct": 0.0
+      },
+      {
+       "asked_peak_nm": 16.1,
+       "given_peak_nm": 16.1,
+       "given_p99_nm": 11.0,
+       "time_at_cap_pct": 0.0
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    }
+   }
+  },
+  {
+   "run": "S2",
+   "cap_nm": 52.5,
+   "strength": 1.0,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 9.27,
+   "err_vx": 0.064,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 78.0,
+     "cranks": [
+      {
+       "asked_peak_nm": 51.2,
+       "given_peak_nm": 51.2,
+       "given_p99_nm": 42.6,
+       "time_at_cap_pct": 0.0
+      },
+      {
+       "asked_peak_nm": 77.2,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 47.8,
+       "time_at_cap_pct": 0.69
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "right": {
+     "pitch_moment_peak_nm": 84.5,
+     "cranks": [
+      {
+       "asked_peak_nm": 74.1,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 44.2,
+       "time_at_cap_pct": 0.13
+      },
+      {
+       "asked_peak_nm": 62.5,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 42.7,
+       "time_at_cap_pct": 0.29
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 13.1,
+     "cranks": [
+      {
+       "asked_peak_nm": 17.5,
+       "given_peak_nm": 17.5,
+       "given_p99_nm": 10.6,
+       "time_at_cap_pct": 0.0
+      },
+      {
+       "asked_peak_nm": 15.9,
+       "given_peak_nm": 15.9,
+       "given_p99_nm": 11.0,
+       "time_at_cap_pct": 0.0
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    }
+   }
+  },
+  {
+   "run": "S3a",
+   "cap_nm": 0.0,
+   "strength": 0.85,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 10.06,
+   "err_vx": 0.067,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 106.4,
+     "cranks": [
+      {
+       "asked_peak_nm": 52.6,
+       "given_peak_nm": 52.6,
+       "given_p99_nm": 41.7,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 73.4,
+       "given_peak_nm": 73.4,
+       "given_p99_nm": 42.6,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "right": {
+     "pitch_moment_peak_nm": 111.8,
+     "cranks": [
+      {
+       "asked_peak_nm": 56.1,
+       "given_peak_nm": 56.1,
+       "given_p99_nm": 40.8,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 75.8,
+       "given_peak_nm": 75.8,
+       "given_p99_nm": 48.0,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 11.7,
+     "cranks": [
+      {
+       "asked_peak_nm": 15.2,
+       "given_peak_nm": 15.2,
+       "given_p99_nm": 10.9,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 17.9,
+       "given_peak_nm": 17.9,
+       "given_p99_nm": 12.1,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    }
+   }
+  },
+  {
+   "run": "S3a",
+   "cap_nm": 0.0,
+   "strength": 1.0,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 10.05,
+   "err_vx": 0.067,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 106.3,
+     "cranks": [
+      {
+       "asked_peak_nm": 51.9,
+       "given_peak_nm": 51.9,
+       "given_p99_nm": 41.8,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 73.4,
+       "given_peak_nm": 73.4,
+       "given_p99_nm": 42.5,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "right": {
+     "pitch_moment_peak_nm": 111.4,
+     "cranks": [
+      {
+       "asked_peak_nm": 55.8,
+       "given_peak_nm": 55.8,
+       "given_p99_nm": 40.6,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 76.5,
+       "given_peak_nm": 76.5,
+       "given_p99_nm": 47.7,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 11.8,
+     "cranks": [
+      {
+       "asked_peak_nm": 15.1,
+       "given_peak_nm": 15.1,
+       "given_p99_nm": 10.9,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 17.9,
+       "given_peak_nm": 17.9,
+       "given_p99_nm": 12.2,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    }
+   }
+  },
+  {
+   "run": "S3a",
+   "cap_nm": 52.5,
+   "strength": 0.85,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 10.01,
+   "err_vx": 0.065,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 79.3,
+     "cranks": [
+      {
+       "asked_peak_nm": 52.1,
+       "given_peak_nm": 44.6,
+       "given_p99_nm": 41.5,
+       "time_at_cap_pct": 0.0
+      },
+      {
+       "asked_peak_nm": 79.7,
+       "given_peak_nm": 44.6,
+       "given_p99_nm": 42.9,
+       "time_at_cap_pct": 0.22
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "right": {
+     "pitch_moment_peak_nm": 83.2,
+     "cranks": [
+      {
+       "asked_peak_nm": 55.7,
+       "given_peak_nm": 44.6,
+       "given_p99_nm": 40.8,
+       "time_at_cap_pct": 0.05
+      },
+      {
+       "asked_peak_nm": 79.8,
+       "given_peak_nm": 44.6,
+       "given_p99_nm": 44.0,
+       "time_at_cap_pct": 1.02
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 11.8,
+     "cranks": [
+      {
+       "asked_peak_nm": 15.1,
+       "given_peak_nm": 15.1,
+       "given_p99_nm": 10.9,
+       "time_at_cap_pct": 0.0
+      },
+      {
+       "asked_peak_nm": 17.6,
+       "given_peak_nm": 17.6,
+       "given_p99_nm": 11.9,
+       "time_at_cap_pct": 0.0
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    }
+   }
+  },
+  {
+   "run": "S3a",
+   "cap_nm": 52.5,
+   "strength": 1.0,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 10.04,
+   "err_vx": 0.066,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 86.9,
+     "cranks": [
+      {
+       "asked_peak_nm": 53.4,
+       "given_peak_nm": 49.3,
+       "given_p99_nm": 41.3,
+       "time_at_cap_pct": 0.01
+      },
+      {
+       "asked_peak_nm": 76.6,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 42.2,
+       "time_at_cap_pct": 0.21
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "right": {
+     "pitch_moment_peak_nm": 93.6,
+     "cranks": [
+      {
+       "asked_peak_nm": 55.6,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 40.6,
+       "time_at_cap_pct": 0.05
+      },
+      {
+       "asked_peak_nm": 77.1,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 49.2,
+       "time_at_cap_pct": 0.86
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 11.7,
+     "cranks": [
+      {
+       "asked_peak_nm": 15.2,
+       "given_peak_nm": 15.2,
+       "given_p99_nm": 10.9,
+       "time_at_cap_pct": 0.0
+      },
+      {
+       "asked_peak_nm": 17.9,
+       "given_peak_nm": 17.9,
+       "given_p99_nm": 12.1,
+       "time_at_cap_pct": 0.0
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    }
+   }
+  }
+ ],
+ "shoves": [
+  {
+   "run": "S2",
+   "cap_nm": 0.0,
+   "strength": 1.0,
+   "shove": [
+    8.0,
+    -0.43
+   ],
+   "shove_applied": true,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 9.47,
+   "err_vx": 0.064,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 96.1,
+     "cranks": [
+      {
+       "asked_peak_nm": 51.5,
+       "given_peak_nm": 51.5,
+       "given_p99_nm": 42.6,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 84.4,
+       "given_peak_nm": 84.4,
+       "given_p99_nm": 45.2,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "right": {
+     "pitch_moment_peak_nm": 100.2,
+     "cranks": [
+      {
+       "asked_peak_nm": 77.8,
+       "given_peak_nm": 77.8,
+       "given_p99_nm": 44.1,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 94.4,
+       "given_peak_nm": 94.4,
+       "given_p99_nm": 43.0,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 12.8,
+     "cranks": [
+      {
+       "asked_peak_nm": 18.0,
+       "given_peak_nm": 18.0,
+       "given_p99_nm": 11.2,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 15.7,
+       "given_peak_nm": 15.7,
+       "given_p99_nm": 12.1,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    }
+   }
+  },
+  {
+   "run": "S2",
+   "cap_nm": 0.0,
+   "strength": 1.0,
+   "shove": [
+    8.34,
+    -0.43
+   ],
+   "shove_applied": true,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 9.49,
+   "err_vx": 0.065,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 85.9,
+     "cranks": [
+      {
+       "asked_peak_nm": 53.4,
+       "given_peak_nm": 53.4,
+       "given_p99_nm": 42.7,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 77.7,
+       "given_peak_nm": 77.7,
+       "given_p99_nm": 45.7,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "right": {
+     "pitch_moment_peak_nm": 94.9,
+     "cranks": [
+      {
+       "asked_peak_nm": 77.8,
+       "given_peak_nm": 77.8,
+       "given_p99_nm": 44.1,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 96.7,
+       "given_peak_nm": 96.7,
+       "given_p99_nm": 43.8,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 12.7,
+     "cranks": [
+      {
+       "asked_peak_nm": 17.6,
+       "given_peak_nm": 17.6,
+       "given_p99_nm": 11.4,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 15.9,
+       "given_peak_nm": 15.9,
+       "given_p99_nm": 11.5,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    }
+   }
+  },
+  {
+   "run": "S2",
+   "cap_nm": 0.0,
+   "strength": 1.0,
+   "shove": [
+    8.0,
+    -0.65
+   ],
+   "shove_applied": true,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 9.55,
+   "err_vx": 0.066,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 96.4,
+     "cranks": [
+      {
+       "asked_peak_nm": 51.4,
+       "given_peak_nm": 51.4,
+       "given_p99_nm": 42.6,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 82.6,
+       "given_peak_nm": 82.6,
+       "given_p99_nm": 45.6,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "right": {
+     "pitch_moment_peak_nm": 105.6,
+     "cranks": [
+      {
+       "asked_peak_nm": 77.8,
+       "given_peak_nm": 77.8,
+       "given_p99_nm": 44.2,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 107.2,
+       "given_peak_nm": 98.9,
+       "given_p99_nm": 43.3,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 13.3,
+     "cranks": [
+      {
+       "asked_peak_nm": 17.4,
+       "given_peak_nm": 17.4,
+       "given_p99_nm": 11.7,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 16.6,
+       "given_peak_nm": 16.6,
+       "given_p99_nm": 12.2,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    }
+   }
+  },
+  {
+   "run": "S2",
+   "cap_nm": 0.0,
+   "strength": 1.0,
+   "shove": [
+    8.34,
+    -0.65
+   ],
+   "shove_applied": true,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 9.61,
+   "err_vx": 0.069,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 86.8,
+     "cranks": [
+      {
+       "asked_peak_nm": 50.1,
+       "given_peak_nm": 50.1,
+       "given_p99_nm": 42.8,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 77.7,
+       "given_peak_nm": 77.7,
+       "given_p99_nm": 47.1,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "right": {
+     "pitch_moment_peak_nm": 95.3,
+     "cranks": [
+      {
+       "asked_peak_nm": 77.8,
+       "given_peak_nm": 77.8,
+       "given_p99_nm": 44.1,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 86.8,
+       "given_peak_nm": 86.8,
+       "given_p99_nm": 44.6,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 13.4,
+     "cranks": [
+      {
+       "asked_peak_nm": 17.8,
+       "given_peak_nm": 17.8,
+       "given_p99_nm": 11.1,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 16.1,
+       "given_peak_nm": 16.1,
+       "given_p99_nm": 11.5,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    }
+   }
+  },
+  {
+   "run": "S2",
+   "cap_nm": 0.0,
+   "strength": 1.0,
+   "shove": [
+    8.0,
+    -0.86
+   ],
+   "shove_applied": true,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 9.64,
+   "err_vx": 0.07,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 85.9,
+     "cranks": [
+      {
+       "asked_peak_nm": 59.8,
+       "given_peak_nm": 59.8,
+       "given_p99_nm": 43.6,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 77.7,
+       "given_peak_nm": 77.7,
+       "given_p99_nm": 44.7,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "right": {
+     "pitch_moment_peak_nm": 107.2,
+     "cranks": [
+      {
+       "asked_peak_nm": 77.8,
+       "given_peak_nm": 77.8,
+       "given_p99_nm": 44.1,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 113.1,
+       "given_peak_nm": 103.7,
+       "given_p99_nm": 44.5,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 14.3,
+     "cranks": [
+      {
+       "asked_peak_nm": 17.7,
+       "given_peak_nm": 17.7,
+       "given_p99_nm": 11.3,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 16.6,
+       "given_peak_nm": 16.6,
+       "given_p99_nm": 13.2,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    }
+   }
+  },
+  {
+   "run": "S2",
+   "cap_nm": 0.0,
+   "strength": 1.0,
+   "shove": [
+    8.34,
+    -0.86
+   ],
+   "shove_applied": true,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 9.64,
+   "err_vx": 0.071,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 88.4,
+     "cranks": [
+      {
+       "asked_peak_nm": 67.3,
+       "given_peak_nm": 67.3,
+       "given_p99_nm": 43.6,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 77.7,
+       "given_peak_nm": 77.7,
+       "given_p99_nm": 48.1,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "right": {
+     "pitch_moment_peak_nm": 88.5,
+     "cranks": [
+      {
+       "asked_peak_nm": 77.8,
+       "given_peak_nm": 77.8,
+       "given_p99_nm": 44.2,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 69.7,
+       "given_peak_nm": 69.7,
+       "given_p99_nm": 43.5,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 23.8,
+     "cranks": [
+      {
+       "asked_peak_nm": 19.2,
+       "given_peak_nm": 19.2,
+       "given_p99_nm": 13.0,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 22.8,
+       "given_peak_nm": 22.8,
+       "given_p99_nm": 13.6,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    }
+   }
+  },
+  {
+   "run": "S2",
+   "cap_nm": 0.0,
+   "strength": 1.0,
+   "shove": [
+    8.0,
+    0.43
+   ],
+   "shove_applied": true,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 9.18,
+   "err_vx": 0.07,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 89.1,
+     "cranks": [
+      {
+       "asked_peak_nm": 51.3,
+       "given_peak_nm": 51.3,
+       "given_p99_nm": 42.7,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 81.4,
+       "given_peak_nm": 81.4,
+       "given_p99_nm": 47.0,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "right": {
+     "pitch_moment_peak_nm": 88.5,
+     "cranks": [
+      {
+       "asked_peak_nm": 77.8,
+       "given_peak_nm": 77.8,
+       "given_p99_nm": 44.0,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 76.7,
+       "given_peak_nm": 76.7,
+       "given_p99_nm": 41.2,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 12.9,
+     "cranks": [
+      {
+       "asked_peak_nm": 17.4,
+       "given_peak_nm": 17.4,
+       "given_p99_nm": 11.1,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 15.7,
+       "given_peak_nm": 15.7,
+       "given_p99_nm": 11.6,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    }
+   }
+  },
+  {
+   "run": "S2",
+   "cap_nm": 0.0,
+   "strength": 1.0,
+   "shove": [
+    8.34,
+    0.43
+   ],
+   "shove_applied": true,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 9.31,
+   "err_vx": 0.065,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 85.9,
+     "cranks": [
+      {
+       "asked_peak_nm": 52.1,
+       "given_peak_nm": 52.1,
+       "given_p99_nm": 42.8,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 77.7,
+       "given_peak_nm": 77.7,
+       "given_p99_nm": 46.2,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "right": {
+     "pitch_moment_peak_nm": 88.5,
+     "cranks": [
+      {
+       "asked_peak_nm": 77.8,
+       "given_peak_nm": 77.8,
+       "given_p99_nm": 44.2,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 60.9,
+       "given_peak_nm": 60.9,
+       "given_p99_nm": 41.2,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 13.9,
+     "cranks": [
+      {
+       "asked_peak_nm": 17.3,
+       "given_peak_nm": 17.3,
+       "given_p99_nm": 11.1,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 15.8,
+       "given_peak_nm": 15.8,
+       "given_p99_nm": 11.7,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    }
+   }
+  },
+  {
+   "run": "S2",
+   "cap_nm": 0.0,
+   "strength": 1.0,
+   "shove": [
+    8.0,
+    0.65
+   ],
+   "shove_applied": true,
+   "fell": true,
+   "seconds": 9.6,
+   "distance_m": 5.58,
+   "err_vx": 0.139,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 183.2,
+     "cranks": [
+      {
+       "asked_peak_nm": 133.2,
+       "given_peak_nm": 115.4,
+       "given_p99_nm": 58.4,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 182.5,
+       "given_peak_nm": 120.0,
+       "given_p99_nm": 80.4,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "right": {
+     "pitch_moment_peak_nm": 183.2,
+     "cranks": [
+      {
+       "asked_peak_nm": 104.7,
+       "given_peak_nm": 104.7,
+       "given_p99_nm": 58.3,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 112.0,
+       "given_peak_nm": 111.0,
+       "given_p99_nm": 54.4,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 34.6,
+     "cranks": [
+      {
+       "asked_peak_nm": 33.4,
+       "given_peak_nm": 33.4,
+       "given_p99_nm": 18.1,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 34.1,
+       "given_peak_nm": 34.1,
+       "given_p99_nm": 15.9,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    }
+   }
+  },
+  {
+   "run": "S2",
+   "cap_nm": 0.0,
+   "strength": 1.0,
+   "shove": [
+    8.34,
+    0.65
+   ],
+   "shove_applied": true,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 9.26,
+   "err_vx": 0.069,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 90.4,
+     "cranks": [
+      {
+       "asked_peak_nm": 51.9,
+       "given_peak_nm": 51.9,
+       "given_p99_nm": 42.8,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 80.9,
+       "given_peak_nm": 80.9,
+       "given_p99_nm": 48.3,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "right": {
+     "pitch_moment_peak_nm": 88.5,
+     "cranks": [
+      {
+       "asked_peak_nm": 77.8,
+       "given_peak_nm": 77.8,
+       "given_p99_nm": 44.2,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 60.9,
+       "given_peak_nm": 60.9,
+       "given_p99_nm": 40.4,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 12.6,
+     "cranks": [
+      {
+       "asked_peak_nm": 17.2,
+       "given_peak_nm": 17.2,
+       "given_p99_nm": 11.6,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 21.0,
+       "given_peak_nm": 21.0,
+       "given_p99_nm": 12.0,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    }
+   }
+  },
+  {
+   "run": "S2",
+   "cap_nm": 0.0,
+   "strength": 1.0,
+   "shove": [
+    8.0,
+    0.86
+   ],
+   "shove_applied": true,
+   "fell": true,
+   "seconds": 9.24,
+   "distance_m": 5.34,
+   "err_vx": 0.136,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 183.2,
+     "cranks": [
+      {
+       "asked_peak_nm": 188.0,
+       "given_peak_nm": 120.0,
+       "given_p99_nm": 54.6,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 139.5,
+       "given_peak_nm": 120.0,
+       "given_p99_nm": 101.8,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "right": {
+     "pitch_moment_peak_nm": 172.3,
+     "cranks": [
+      {
+       "asked_peak_nm": 91.6,
+       "given_peak_nm": 91.6,
+       "given_p99_nm": 44.8,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 154.6,
+       "given_peak_nm": 120.0,
+       "given_p99_nm": 44.7,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 36.2,
+     "cranks": [
+      {
+       "asked_peak_nm": 29.1,
+       "given_peak_nm": 29.1,
+       "given_p99_nm": 20.5,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 28.4,
+       "given_peak_nm": 28.4,
+       "given_p99_nm": 20.4,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    }
+   }
+  },
+  {
+   "run": "S2",
+   "cap_nm": 0.0,
+   "strength": 1.0,
+   "shove": [
+    8.34,
+    0.86
+   ],
+   "shove_applied": true,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 9.32,
+   "err_vx": 0.072,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 96.5,
+     "cranks": [
+      {
+       "asked_peak_nm": 52.0,
+       "given_peak_nm": 52.0,
+       "given_p99_nm": 43.1,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 77.7,
+       "given_peak_nm": 77.7,
+       "given_p99_nm": 48.1,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "right": {
+     "pitch_moment_peak_nm": 88.5,
+     "cranks": [
+      {
+       "asked_peak_nm": 77.8,
+       "given_peak_nm": 77.8,
+       "given_p99_nm": 44.4,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 70.2,
+       "given_peak_nm": 70.2,
+       "given_p99_nm": 40.7,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 12.6,
+     "cranks": [
+      {
+       "asked_peak_nm": 17.8,
+       "given_peak_nm": 17.8,
+       "given_p99_nm": 11.9,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 19.8,
+       "given_peak_nm": 19.8,
+       "given_p99_nm": 12.4,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    }
+   }
+  },
+  {
+   "run": "S2",
+   "cap_nm": 52.5,
+   "strength": 1.0,
+   "shove": [
+    8.0,
+    -0.43
+   ],
+   "shove_applied": true,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 9.46,
+   "err_vx": 0.064,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 82.2,
+     "cranks": [
+      {
+       "asked_peak_nm": 52.1,
+       "given_peak_nm": 52.1,
+       "given_p99_nm": 42.4,
+       "time_at_cap_pct": 0.0
+      },
+      {
+       "asked_peak_nm": 87.4,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 46.5,
+       "time_at_cap_pct": 0.68
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "right": {
+     "pitch_moment_peak_nm": 84.5,
+     "cranks": [
+      {
+       "asked_peak_nm": 74.1,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 44.3,
+       "time_at_cap_pct": 0.14
+      },
+      {
+       "asked_peak_nm": 95.1,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 43.7,
+       "time_at_cap_pct": 0.36
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 12.9,
+     "cranks": [
+      {
+       "asked_peak_nm": 17.2,
+       "given_peak_nm": 17.2,
+       "given_p99_nm": 11.2,
+       "time_at_cap_pct": 0.0
+      },
+      {
+       "asked_peak_nm": 15.8,
+       "given_peak_nm": 15.8,
+       "given_p99_nm": 11.9,
+       "time_at_cap_pct": 0.0
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    }
+   }
+  },
+  {
+   "run": "S2",
+   "cap_nm": 52.5,
+   "strength": 1.0,
+   "shove": [
+    8.34,
+    -0.43
+   ],
+   "shove_applied": true,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 9.47,
+   "err_vx": 0.064,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 83.7,
+     "cranks": [
+      {
+       "asked_peak_nm": 51.5,
+       "given_peak_nm": 51.5,
+       "given_p99_nm": 42.6,
+       "time_at_cap_pct": 0.0
+      },
+      {
+       "asked_peak_nm": 77.2,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 46.3,
+       "time_at_cap_pct": 0.64
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "right": {
+     "pitch_moment_peak_nm": 84.5,
+     "cranks": [
+      {
+       "asked_peak_nm": 74.1,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 44.2,
+       "time_at_cap_pct": 0.14
+      },
+      {
+       "asked_peak_nm": 95.9,
+       "given_peak_nm": 52.4,
+       "given_p99_nm": 44.3,
+       "time_at_cap_pct": 0.42
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 12.9,
+     "cranks": [
+      {
+       "asked_peak_nm": 17.4,
+       "given_peak_nm": 17.4,
+       "given_p99_nm": 11.3,
+       "time_at_cap_pct": 0.0
+      },
+      {
+       "asked_peak_nm": 15.9,
+       "given_peak_nm": 15.9,
+       "given_p99_nm": 11.2,
+       "time_at_cap_pct": 0.0
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    }
+   }
+  },
+  {
+   "run": "S2",
+   "cap_nm": 52.5,
+   "strength": 1.0,
+   "shove": [
+    8.0,
+    -0.65
+   ],
+   "shove_applied": true,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 9.53,
+   "err_vx": 0.066,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 83.1,
+     "cranks": [
+      {
+       "asked_peak_nm": 51.4,
+       "given_peak_nm": 51.4,
+       "given_p99_nm": 42.6,
+       "time_at_cap_pct": 0.0
+      },
+      {
+       "asked_peak_nm": 81.5,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 46.5,
+       "time_at_cap_pct": 0.7
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "right": {
+     "pitch_moment_peak_nm": 84.5,
+     "cranks": [
+      {
+       "asked_peak_nm": 74.1,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 44.3,
+       "time_at_cap_pct": 0.15
+      },
+      {
+       "asked_peak_nm": 111.8,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 43.5,
+       "time_at_cap_pct": 0.38
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 13.1,
+     "cranks": [
+      {
+       "asked_peak_nm": 17.3,
+       "given_peak_nm": 17.3,
+       "given_p99_nm": 11.5,
+       "time_at_cap_pct": 0.0
+      },
+      {
+       "asked_peak_nm": 16.3,
+       "given_peak_nm": 16.3,
+       "given_p99_nm": 11.8,
+       "time_at_cap_pct": 0.0
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    }
+   }
+  },
+  {
+   "run": "S2",
+   "cap_nm": 52.5,
+   "strength": 1.0,
+   "shove": [
+    8.34,
+    -0.65
+   ],
+   "shove_applied": true,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 9.59,
+   "err_vx": 0.068,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 78.0,
+     "cranks": [
+      {
+       "asked_peak_nm": 51.9,
+       "given_peak_nm": 51.9,
+       "given_p99_nm": 42.4,
+       "time_at_cap_pct": 0.0
+      },
+      {
+       "asked_peak_nm": 83.9,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 47.6,
+       "time_at_cap_pct": 0.71
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "right": {
+     "pitch_moment_peak_nm": 84.5,
+     "cranks": [
+      {
+       "asked_peak_nm": 74.1,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 44.1,
+       "time_at_cap_pct": 0.12
+      },
+      {
+       "asked_peak_nm": 96.2,
+       "given_peak_nm": 52.4,
+       "given_p99_nm": 44.2,
+       "time_at_cap_pct": 0.37
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 13.1,
+     "cranks": [
+      {
+       "asked_peak_nm": 17.1,
+       "given_peak_nm": 17.1,
+       "given_p99_nm": 11.5,
+       "time_at_cap_pct": 0.0
+      },
+      {
+       "asked_peak_nm": 15.7,
+       "given_peak_nm": 15.7,
+       "given_p99_nm": 11.1,
+       "time_at_cap_pct": 0.0
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    }
+   }
+  },
+  {
+   "run": "S2",
+   "cap_nm": 52.5,
+   "strength": 1.0,
+   "shove": [
+    8.0,
+    -0.86
+   ],
+   "shove_applied": true,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 9.58,
+   "err_vx": 0.071,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 78.0,
+     "cranks": [
+      {
+       "asked_peak_nm": 68.9,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 43.8,
+       "time_at_cap_pct": 0.24
+      },
+      {
+       "asked_peak_nm": 77.2,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 48.2,
+       "time_at_cap_pct": 0.74
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "right": {
+     "pitch_moment_peak_nm": 84.5,
+     "cranks": [
+      {
+       "asked_peak_nm": 74.1,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 44.2,
+       "time_at_cap_pct": 0.13
+      },
+      {
+       "asked_peak_nm": 118.8,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 44.9,
+       "time_at_cap_pct": 0.49
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 14.5,
+     "cranks": [
+      {
+       "asked_peak_nm": 17.2,
+       "given_peak_nm": 17.2,
+       "given_p99_nm": 11.7,
+       "time_at_cap_pct": 0.0
+      },
+      {
+       "asked_peak_nm": 17.4,
+       "given_peak_nm": 17.4,
+       "given_p99_nm": 12.9,
+       "time_at_cap_pct": 0.0
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    }
+   }
+  },
+  {
+   "run": "S2",
+   "cap_nm": 52.5,
+   "strength": 1.0,
+   "shove": [
+    8.34,
+    -0.86
+   ],
+   "shove_applied": true,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 9.64,
+   "err_vx": 0.07,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 78.0,
+     "cranks": [
+      {
+       "asked_peak_nm": 66.4,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 43.6,
+       "time_at_cap_pct": 0.2
+      },
+      {
+       "asked_peak_nm": 79.4,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 49.6,
+       "time_at_cap_pct": 0.8
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "right": {
+     "pitch_moment_peak_nm": 85.1,
+     "cranks": [
+      {
+       "asked_peak_nm": 74.1,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 44.1,
+       "time_at_cap_pct": 0.14
+      },
+      {
+       "asked_peak_nm": 68.0,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 44.1,
+       "time_at_cap_pct": 0.34
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 22.6,
+     "cranks": [
+      {
+       "asked_peak_nm": 18.8,
+       "given_peak_nm": 18.8,
+       "given_p99_nm": 12.8,
+       "time_at_cap_pct": 0.0
+      },
+      {
+       "asked_peak_nm": 22.1,
+       "given_peak_nm": 22.1,
+       "given_p99_nm": 13.4,
+       "time_at_cap_pct": 0.0
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    }
+   }
+  },
+  {
+   "run": "S2",
+   "cap_nm": 52.5,
+   "strength": 1.0,
+   "shove": [
+    8.0,
+    0.43
+   ],
+   "shove_applied": true,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 9.16,
+   "err_vx": 0.07,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 78.0,
+     "cranks": [
+      {
+       "asked_peak_nm": 51.4,
+       "given_peak_nm": 51.4,
+       "given_p99_nm": 42.6,
+       "time_at_cap_pct": 0.0
+      },
+      {
+       "asked_peak_nm": 82.0,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 48.8,
+       "time_at_cap_pct": 0.82
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "right": {
+     "pitch_moment_peak_nm": 84.5,
+     "cranks": [
+      {
+       "asked_peak_nm": 74.1,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 44.2,
+       "time_at_cap_pct": 0.14
+      },
+      {
+       "asked_peak_nm": 76.3,
+       "given_peak_nm": 52.4,
+       "given_p99_nm": 41.4,
+       "time_at_cap_pct": 0.25
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 13.2,
+     "cranks": [
+      {
+       "asked_peak_nm": 17.6,
+       "given_peak_nm": 17.6,
+       "given_p99_nm": 10.8,
+       "time_at_cap_pct": 0.0
+      },
+      {
+       "asked_peak_nm": 15.9,
+       "given_peak_nm": 15.9,
+       "given_p99_nm": 11.5,
+       "time_at_cap_pct": 0.0
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    }
+   }
+  },
+  {
+   "run": "S2",
+   "cap_nm": 52.5,
+   "strength": 1.0,
+   "shove": [
+    8.34,
+    0.43
+   ],
+   "shove_applied": true,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 9.3,
+   "err_vx": 0.065,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 81.4,
+     "cranks": [
+      {
+       "asked_peak_nm": 52.1,
+       "given_peak_nm": 52.1,
+       "given_p99_nm": 42.8,
+       "time_at_cap_pct": 0.0
+      },
+      {
+       "asked_peak_nm": 77.2,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 46.3,
+       "time_at_cap_pct": 0.63
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "right": {
+     "pitch_moment_peak_nm": 84.5,
+     "cranks": [
+      {
+       "asked_peak_nm": 74.1,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 44.3,
+       "time_at_cap_pct": 0.14
+      },
+      {
+       "asked_peak_nm": 60.7,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 41.6,
+       "time_at_cap_pct": 0.2
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 13.7,
+     "cranks": [
+      {
+       "asked_peak_nm": 17.3,
+       "given_peak_nm": 17.3,
+       "given_p99_nm": 11.2,
+       "time_at_cap_pct": 0.0
+      },
+      {
+       "asked_peak_nm": 15.7,
+       "given_peak_nm": 15.7,
+       "given_p99_nm": 11.6,
+       "time_at_cap_pct": 0.0
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    }
+   }
+  },
+  {
+   "run": "S2",
+   "cap_nm": 52.5,
+   "strength": 1.0,
+   "shove": [
+    8.0,
+    0.65
+   ],
+   "shove_applied": true,
+   "fell": true,
+   "seconds": 9.3,
+   "distance_m": 4.9,
+   "err_vx": 0.125,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 97.1,
+     "cranks": [
+      {
+       "asked_peak_nm": 179.3,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 52.5,
+       "time_at_cap_pct": 3.66
+      },
+      {
+       "asked_peak_nm": 193.2,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 52.5,
+       "time_at_cap_pct": 4.28
+      }
+     ],
+     "both_at_cap_pct": 0.47
+    },
+    "right": {
+     "pitch_moment_peak_nm": 104.7,
+     "cranks": [
+      {
+       "asked_peak_nm": 78.7,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 44.4,
+       "time_at_cap_pct": 0.24
+      },
+      {
+       "asked_peak_nm": 119.9,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 52.5,
+       "time_at_cap_pct": 3.44
+      }
+     ],
+     "both_at_cap_pct": 0.04
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 30.5,
+     "cranks": [
+      {
+       "asked_peak_nm": 25.9,
+       "given_peak_nm": 25.9,
+       "given_p99_nm": 17.4,
+       "time_at_cap_pct": 0.0
+      },
+      {
+       "asked_peak_nm": 24.0,
+       "given_peak_nm": 24.0,
+       "given_p99_nm": 15.5,
+       "time_at_cap_pct": 0.0
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    }
+   }
+  },
+  {
+   "run": "S2",
+   "cap_nm": 52.5,
+   "strength": 1.0,
+   "shove": [
+    8.34,
+    0.65
+   ],
+   "shove_applied": true,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 9.25,
+   "err_vx": 0.069,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 83.2,
+     "cranks": [
+      {
+       "asked_peak_nm": 52.0,
+       "given_peak_nm": 52.0,
+       "given_p99_nm": 42.9,
+       "time_at_cap_pct": 0.0
+      },
+      {
+       "asked_peak_nm": 85.6,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 48.9,
+       "time_at_cap_pct": 0.81
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "right": {
+     "pitch_moment_peak_nm": 84.5,
+     "cranks": [
+      {
+       "asked_peak_nm": 74.1,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 44.3,
+       "time_at_cap_pct": 0.14
+      },
+      {
+       "asked_peak_nm": 60.7,
+       "given_peak_nm": 52.4,
+       "given_p99_nm": 40.3,
+       "time_at_cap_pct": 0.2
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 12.9,
+     "cranks": [
+      {
+       "asked_peak_nm": 17.2,
+       "given_peak_nm": 17.2,
+       "given_p99_nm": 11.4,
+       "time_at_cap_pct": 0.0
+      },
+      {
+       "asked_peak_nm": 21.0,
+       "given_peak_nm": 21.0,
+       "given_p99_nm": 12.2,
+       "time_at_cap_pct": 0.0
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    }
+   }
+  },
+  {
+   "run": "S2",
+   "cap_nm": 52.5,
+   "strength": 1.0,
+   "shove": [
+    8.0,
+    0.86
+   ],
+   "shove_applied": true,
+   "fell": true,
+   "seconds": 9.06,
+   "distance_m": 5.01,
+   "err_vx": 0.113,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 105.4,
+     "cranks": [
+      {
+       "asked_peak_nm": 210.5,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 47.6,
+       "time_at_cap_pct": 1.72
+      },
+      {
+       "asked_peak_nm": 183.5,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 52.5,
+       "time_at_cap_pct": 3.69
+      }
+     ],
+     "both_at_cap_pct": 0.66
+    },
+    "right": {
+     "pitch_moment_peak_nm": 96.7,
+     "cranks": [
+      {
+       "asked_peak_nm": 77.8,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 44.4,
+       "time_at_cap_pct": 0.26
+      },
+      {
+       "asked_peak_nm": 149.7,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 45.7,
+       "time_at_cap_pct": 0.91
+      }
+     ],
+     "both_at_cap_pct": 0.04
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 42.8,
+     "cranks": [
+      {
+       "asked_peak_nm": 30.4,
+       "given_peak_nm": 30.4,
+       "given_p99_nm": 22.6,
+       "time_at_cap_pct": 0.0
+      },
+      {
+       "asked_peak_nm": 27.1,
+       "given_peak_nm": 27.1,
+       "given_p99_nm": 17.5,
+       "time_at_cap_pct": 0.0
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    }
+   }
+  },
+  {
+   "run": "S2",
+   "cap_nm": 52.5,
+   "strength": 1.0,
+   "shove": [
+    8.34,
+    0.86
+   ],
+   "shove_applied": true,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 9.31,
+   "err_vx": 0.071,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 81.1,
+     "cranks": [
+      {
+       "asked_peak_nm": 51.4,
+       "given_peak_nm": 51.4,
+       "given_p99_nm": 43.0,
+       "time_at_cap_pct": 0.0
+      },
+      {
+       "asked_peak_nm": 92.5,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 48.7,
+       "time_at_cap_pct": 0.81
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "right": {
+     "pitch_moment_peak_nm": 84.5,
+     "cranks": [
+      {
+       "asked_peak_nm": 74.1,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 44.3,
+       "time_at_cap_pct": 0.13
+      },
+      {
+       "asked_peak_nm": 68.3,
+       "given_peak_nm": 52.4,
+       "given_p99_nm": 40.4,
+       "time_at_cap_pct": 0.25
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 12.9,
+     "cranks": [
+      {
+       "asked_peak_nm": 17.6,
+       "given_peak_nm": 17.6,
+       "given_p99_nm": 11.9,
+       "time_at_cap_pct": 0.0
+      },
+      {
+       "asked_peak_nm": 19.6,
+       "given_peak_nm": 19.6,
+       "given_p99_nm": 12.2,
+       "time_at_cap_pct": 0.0
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    }
+   }
+  },
+  {
+   "run": "S3a",
+   "cap_nm": 0.0,
+   "strength": 1.0,
+   "shove": [
+    8.0,
+    -0.43
+   ],
+   "shove_applied": true,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 10.03,
+   "err_vx": 0.066,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 106.3,
+     "cranks": [
+      {
+       "asked_peak_nm": 53.8,
+       "given_peak_nm": 53.8,
+       "given_p99_nm": 41.9,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 73.4,
+       "given_peak_nm": 73.4,
+       "given_p99_nm": 42.6,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "right": {
+     "pitch_moment_peak_nm": 111.4,
+     "cranks": [
+      {
+       "asked_peak_nm": 55.8,
+       "given_peak_nm": 55.8,
+       "given_p99_nm": 40.8,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 76.5,
+       "given_peak_nm": 76.5,
+       "given_p99_nm": 46.6,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 11.7,
+     "cranks": [
+      {
+       "asked_peak_nm": 15.2,
+       "given_peak_nm": 15.2,
+       "given_p99_nm": 11.4,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 17.9,
+       "given_peak_nm": 17.9,
+       "given_p99_nm": 12.1,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    }
+   }
+  },
+  {
+   "run": "S3a",
+   "cap_nm": 0.0,
+   "strength": 1.0,
+   "shove": [
+    8.34,
+    -0.43
+   ],
+   "shove_applied": true,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 10.11,
+   "err_vx": 0.068,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 106.3,
+     "cranks": [
+      {
+       "asked_peak_nm": 53.7,
+       "given_peak_nm": 53.7,
+       "given_p99_nm": 41.9,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 73.4,
+       "given_peak_nm": 73.4,
+       "given_p99_nm": 43.6,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "right": {
+     "pitch_moment_peak_nm": 115.4,
+     "cranks": [
+      {
+       "asked_peak_nm": 55.8,
+       "given_peak_nm": 55.8,
+       "given_p99_nm": 41.1,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 88.3,
+       "given_peak_nm": 88.3,
+       "given_p99_nm": 47.7,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 11.7,
+     "cranks": [
+      {
+       "asked_peak_nm": 16.0,
+       "given_peak_nm": 16.0,
+       "given_p99_nm": 11.5,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 17.9,
+       "given_peak_nm": 17.9,
+       "given_p99_nm": 12.1,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    }
+   }
+  },
+  {
+   "run": "S3a",
+   "cap_nm": 0.0,
+   "strength": 1.0,
+   "shove": [
+    8.0,
+    -0.65
+   ],
+   "shove_applied": true,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 10.06,
+   "err_vx": 0.067,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 106.3,
+     "cranks": [
+      {
+       "asked_peak_nm": 52.0,
+       "given_peak_nm": 52.0,
+       "given_p99_nm": 42.0,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 73.4,
+       "given_peak_nm": 73.4,
+       "given_p99_nm": 42.6,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "right": {
+     "pitch_moment_peak_nm": 111.4,
+     "cranks": [
+      {
+       "asked_peak_nm": 56.1,
+       "given_peak_nm": 56.1,
+       "given_p99_nm": 41.3,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 76.8,
+       "given_peak_nm": 76.8,
+       "given_p99_nm": 46.5,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 11.8,
+     "cranks": [
+      {
+       "asked_peak_nm": 16.8,
+       "given_peak_nm": 16.8,
+       "given_p99_nm": 11.6,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 17.9,
+       "given_peak_nm": 17.9,
+       "given_p99_nm": 12.7,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    }
+   }
+  },
+  {
+   "run": "S3a",
+   "cap_nm": 0.0,
+   "strength": 1.0,
+   "shove": [
+    8.34,
+    -0.65
+   ],
+   "shove_applied": true,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 10.28,
+   "err_vx": 0.075,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 106.3,
+     "cranks": [
+      {
+       "asked_peak_nm": 52.3,
+       "given_peak_nm": 52.3,
+       "given_p99_nm": 41.8,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 73.4,
+       "given_peak_nm": 73.4,
+       "given_p99_nm": 43.1,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "right": {
+     "pitch_moment_peak_nm": 120.4,
+     "cranks": [
+      {
+       "asked_peak_nm": 55.8,
+       "given_peak_nm": 55.8,
+       "given_p99_nm": 40.6,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 99.2,
+       "given_peak_nm": 99.2,
+       "given_p99_nm": 46.7,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 12.3,
+     "cranks": [
+      {
+       "asked_peak_nm": 21.2,
+       "given_peak_nm": 21.2,
+       "given_p99_nm": 12.6,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 17.9,
+       "given_peak_nm": 17.9,
+       "given_p99_nm": 12.5,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    }
+   }
+  },
+  {
+   "run": "S3a",
+   "cap_nm": 0.0,
+   "strength": 1.0,
+   "shove": [
+    8.0,
+    -0.86
+   ],
+   "shove_applied": true,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 10.13,
+   "err_vx": 0.068,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 106.3,
+     "cranks": [
+      {
+       "asked_peak_nm": 52.6,
+       "given_peak_nm": 52.6,
+       "given_p99_nm": 41.7,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 73.4,
+       "given_peak_nm": 73.4,
+       "given_p99_nm": 42.7,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "right": {
+     "pitch_moment_peak_nm": 111.4,
+     "cranks": [
+      {
+       "asked_peak_nm": 58.6,
+       "given_peak_nm": 58.6,
+       "given_p99_nm": 41.3,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 76.5,
+       "given_peak_nm": 76.5,
+       "given_p99_nm": 46.1,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 11.7,
+     "cranks": [
+      {
+       "asked_peak_nm": 18.0,
+       "given_peak_nm": 18.0,
+       "given_p99_nm": 12.1,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 17.9,
+       "given_peak_nm": 17.9,
+       "given_p99_nm": 13.1,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    }
+   }
+  },
+  {
+   "run": "S3a",
+   "cap_nm": 0.0,
+   "strength": 1.0,
+   "shove": [
+    8.34,
+    -0.86
+   ],
+   "shove_applied": true,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 10.29,
+   "err_vx": 0.074,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 106.3,
+     "cranks": [
+      {
+       "asked_peak_nm": 64.0,
+       "given_peak_nm": 64.0,
+       "given_p99_nm": 43.2,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 73.4,
+       "given_peak_nm": 73.4,
+       "given_p99_nm": 43.1,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "right": {
+     "pitch_moment_peak_nm": 126.7,
+     "cranks": [
+      {
+       "asked_peak_nm": 55.8,
+       "given_peak_nm": 55.8,
+       "given_p99_nm": 40.5,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 131.3,
+       "given_peak_nm": 120.0,
+       "given_p99_nm": 45.4,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 16.0,
+     "cranks": [
+      {
+       "asked_peak_nm": 15.2,
+       "given_peak_nm": 15.2,
+       "given_p99_nm": 11.6,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 17.9,
+       "given_peak_nm": 17.9,
+       "given_p99_nm": 13.6,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    }
+   }
+  },
+  {
+   "run": "S3a",
+   "cap_nm": 0.0,
+   "strength": 1.0,
+   "shove": [
+    8.0,
+    0.43
+   ],
+   "shove_applied": true,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 10.0,
+   "err_vx": 0.065,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 106.3,
+     "cranks": [
+      {
+       "asked_peak_nm": 53.4,
+       "given_peak_nm": 53.4,
+       "given_p99_nm": 42.1,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 110.2,
+       "given_peak_nm": 107.7,
+       "given_p99_nm": 43.9,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "right": {
+     "pitch_moment_peak_nm": 111.4,
+     "cranks": [
+      {
+       "asked_peak_nm": 64.8,
+       "given_peak_nm": 64.8,
+       "given_p99_nm": 40.6,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 79.4,
+       "given_peak_nm": 79.4,
+       "given_p99_nm": 45.9,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 11.7,
+     "cranks": [
+      {
+       "asked_peak_nm": 15.1,
+       "given_peak_nm": 15.1,
+       "given_p99_nm": 11.3,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 17.9,
+       "given_peak_nm": 17.9,
+       "given_p99_nm": 13.6,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    }
+   }
+  },
+  {
+   "run": "S3a",
+   "cap_nm": 0.0,
+   "strength": 1.0,
+   "shove": [
+    8.34,
+    0.43
+   ],
+   "shove_applied": true,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 10.02,
+   "err_vx": 0.065,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 106.3,
+     "cranks": [
+      {
+       "asked_peak_nm": 52.5,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 41.7,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 73.4,
+       "given_peak_nm": 73.4,
+       "given_p99_nm": 42.9,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "right": {
+     "pitch_moment_peak_nm": 111.4,
+     "cranks": [
+      {
+       "asked_peak_nm": 55.8,
+       "given_peak_nm": 55.8,
+       "given_p99_nm": 41.3,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 76.5,
+       "given_peak_nm": 76.5,
+       "given_p99_nm": 46.4,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 11.7,
+     "cranks": [
+      {
+       "asked_peak_nm": 15.2,
+       "given_peak_nm": 15.2,
+       "given_p99_nm": 11.4,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 17.9,
+       "given_peak_nm": 17.9,
+       "given_p99_nm": 12.1,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    }
+   }
+  },
+  {
+   "run": "S3a",
+   "cap_nm": 0.0,
+   "strength": 1.0,
+   "shove": [
+    8.0,
+    0.65
+   ],
+   "shove_applied": true,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 9.98,
+   "err_vx": 0.065,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 160.1,
+     "cranks": [
+      {
+       "asked_peak_nm": 52.6,
+       "given_peak_nm": 52.6,
+       "given_p99_nm": 41.7,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 125.4,
+       "given_peak_nm": 120.0,
+       "given_p99_nm": 45.7,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "right": {
+     "pitch_moment_peak_nm": 111.4,
+     "cranks": [
+      {
+       "asked_peak_nm": 55.8,
+       "given_peak_nm": 55.8,
+       "given_p99_nm": 42.8,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 76.5,
+       "given_peak_nm": 76.5,
+       "given_p99_nm": 44.2,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 13.4,
+     "cranks": [
+      {
+       "asked_peak_nm": 15.2,
+       "given_peak_nm": 15.2,
+       "given_p99_nm": 12.0,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 17.9,
+       "given_peak_nm": 17.9,
+       "given_p99_nm": 13.4,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    }
+   }
+  },
+  {
+   "run": "S3a",
+   "cap_nm": 0.0,
+   "strength": 1.0,
+   "shove": [
+    8.34,
+    0.65
+   ],
+   "shove_applied": true,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 10.02,
+   "err_vx": 0.065,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 106.3,
+     "cranks": [
+      {
+       "asked_peak_nm": 52.5,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 41.8,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 73.4,
+       "given_peak_nm": 73.4,
+       "given_p99_nm": 43.1,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "right": {
+     "pitch_moment_peak_nm": 111.4,
+     "cranks": [
+      {
+       "asked_peak_nm": 56.2,
+       "given_peak_nm": 56.2,
+       "given_p99_nm": 41.3,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 76.5,
+       "given_peak_nm": 76.5,
+       "given_p99_nm": 45.4,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 11.9,
+     "cranks": [
+      {
+       "asked_peak_nm": 15.2,
+       "given_peak_nm": 15.2,
+       "given_p99_nm": 11.5,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 17.9,
+       "given_peak_nm": 17.9,
+       "given_p99_nm": 13.1,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    }
+   }
+  },
+  {
+   "run": "S3a",
+   "cap_nm": 0.0,
+   "strength": 1.0,
+   "shove": [
+    8.0,
+    0.86
+   ],
+   "shove_applied": true,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 9.93,
+   "err_vx": 0.073,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 183.2,
+     "cranks": [
+      {
+       "asked_peak_nm": 91.3,
+       "given_peak_nm": 91.3,
+       "given_p99_nm": 43.4,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 143.9,
+       "given_peak_nm": 120.0,
+       "given_p99_nm": 49.8,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "right": {
+     "pitch_moment_peak_nm": 113.2,
+     "cranks": [
+      {
+       "asked_peak_nm": 100.9,
+       "given_peak_nm": 100.9,
+       "given_p99_nm": 42.8,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 76.5,
+       "given_peak_nm": 76.5,
+       "given_p99_nm": 45.6,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 31.3,
+     "cranks": [
+      {
+       "asked_peak_nm": 29.1,
+       "given_peak_nm": 29.1,
+       "given_p99_nm": 12.8,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 37.4,
+       "given_peak_nm": 37.4,
+       "given_p99_nm": 16.2,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    }
+   }
+  },
+  {
+   "run": "S3a",
+   "cap_nm": 0.0,
+   "strength": 1.0,
+   "shove": [
+    8.34,
+    0.86
+   ],
+   "shove_applied": true,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 10.08,
+   "err_vx": 0.066,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 106.3,
+     "cranks": [
+      {
+       "asked_peak_nm": 52.3,
+       "given_peak_nm": 52.3,
+       "given_p99_nm": 41.9,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 87.6,
+       "given_peak_nm": 87.6,
+       "given_p99_nm": 44.6,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "right": {
+     "pitch_moment_peak_nm": 111.4,
+     "cranks": [
+      {
+       "asked_peak_nm": 55.8,
+       "given_peak_nm": 55.8,
+       "given_p99_nm": 41.8,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 76.5,
+       "given_peak_nm": 76.5,
+       "given_p99_nm": 43.8,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 14.0,
+     "cranks": [
+      {
+       "asked_peak_nm": 15.2,
+       "given_peak_nm": 15.2,
+       "given_p99_nm": 11.5,
+       "time_at_cap_pct": null
+      },
+      {
+       "asked_peak_nm": 21.7,
+       "given_peak_nm": 21.7,
+       "given_p99_nm": 13.5,
+       "time_at_cap_pct": null
+      }
+     ],
+     "both_at_cap_pct": null
+    }
+   }
+  },
+  {
+   "run": "S3a",
+   "cap_nm": 52.5,
+   "strength": 1.0,
+   "shove": [
+    8.0,
+    -0.43
+   ],
+   "shove_applied": true,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 10.01,
+   "err_vx": 0.065,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 86.9,
+     "cranks": [
+      {
+       "asked_peak_nm": 51.7,
+       "given_peak_nm": 49.2,
+       "given_p99_nm": 41.6,
+       "time_at_cap_pct": 0.0
+      },
+      {
+       "asked_peak_nm": 76.6,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 42.2,
+       "time_at_cap_pct": 0.21
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "right": {
+     "pitch_moment_peak_nm": 93.6,
+     "cranks": [
+      {
+       "asked_peak_nm": 56.5,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 41.1,
+       "time_at_cap_pct": 0.04
+      },
+      {
+       "asked_peak_nm": 77.1,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 48.1,
+       "time_at_cap_pct": 0.8
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 11.8,
+     "cranks": [
+      {
+       "asked_peak_nm": 15.1,
+       "given_peak_nm": 15.1,
+       "given_p99_nm": 11.3,
+       "time_at_cap_pct": 0.0
+      },
+      {
+       "asked_peak_nm": 17.9,
+       "given_peak_nm": 17.9,
+       "given_p99_nm": 12.1,
+       "time_at_cap_pct": 0.0
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    }
+   }
+  },
+  {
+   "run": "S3a",
+   "cap_nm": 52.5,
+   "strength": 1.0,
+   "shove": [
+    8.34,
+    -0.43
+   ],
+   "shove_applied": true,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 10.08,
+   "err_vx": 0.067,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 86.9,
+     "cranks": [
+      {
+       "asked_peak_nm": 53.5,
+       "given_peak_nm": 50.2,
+       "given_p99_nm": 41.9,
+       "time_at_cap_pct": 0.01
+      },
+      {
+       "asked_peak_nm": 76.6,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 43.2,
+       "time_at_cap_pct": 0.23
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "right": {
+     "pitch_moment_peak_nm": 93.6,
+     "cranks": [
+      {
+       "asked_peak_nm": 56.2,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 40.8,
+       "time_at_cap_pct": 0.04
+      },
+      {
+       "asked_peak_nm": 93.4,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 49.5,
+       "time_at_cap_pct": 0.92
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 11.8,
+     "cranks": [
+      {
+       "asked_peak_nm": 15.1,
+       "given_peak_nm": 15.1,
+       "given_p99_nm": 11.2,
+       "time_at_cap_pct": 0.0
+      },
+      {
+       "asked_peak_nm": 17.9,
+       "given_peak_nm": 17.9,
+       "given_p99_nm": 12.0,
+       "time_at_cap_pct": 0.0
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    }
+   }
+  },
+  {
+   "run": "S3a",
+   "cap_nm": 52.5,
+   "strength": 1.0,
+   "shove": [
+    8.0,
+    -0.65
+   ],
+   "shove_applied": true,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 10.04,
+   "err_vx": 0.066,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 86.9,
+     "cranks": [
+      {
+       "asked_peak_nm": 53.4,
+       "given_peak_nm": 49.3,
+       "given_p99_nm": 41.2,
+       "time_at_cap_pct": 0.01
+      },
+      {
+       "asked_peak_nm": 76.6,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 42.5,
+       "time_at_cap_pct": 0.21
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "right": {
+     "pitch_moment_peak_nm": 93.6,
+     "cranks": [
+      {
+       "asked_peak_nm": 73.8,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 41.6,
+       "time_at_cap_pct": 0.14
+      },
+      {
+       "asked_peak_nm": 77.1,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 47.7,
+       "time_at_cap_pct": 0.78
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 11.7,
+     "cranks": [
+      {
+       "asked_peak_nm": 17.7,
+       "given_peak_nm": 17.7,
+       "given_p99_nm": 11.8,
+       "time_at_cap_pct": 0.0
+      },
+      {
+       "asked_peak_nm": 17.9,
+       "given_peak_nm": 17.9,
+       "given_p99_nm": 12.7,
+       "time_at_cap_pct": 0.0
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    }
+   }
+  },
+  {
+   "run": "S3a",
+   "cap_nm": 52.5,
+   "strength": 1.0,
+   "shove": [
+    8.34,
+    -0.65
+   ],
+   "shove_applied": true,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 10.27,
+   "err_vx": 0.075,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 86.9,
+     "cranks": [
+      {
+       "asked_peak_nm": 52.0,
+       "given_peak_nm": 49.2,
+       "given_p99_nm": 41.7,
+       "time_at_cap_pct": 0.0
+      },
+      {
+       "asked_peak_nm": 76.6,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 42.7,
+       "time_at_cap_pct": 0.23
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "right": {
+     "pitch_moment_peak_nm": 93.6,
+     "cranks": [
+      {
+       "asked_peak_nm": 55.9,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 40.8,
+       "time_at_cap_pct": 0.04
+      },
+      {
+       "asked_peak_nm": 93.9,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 48.3,
+       "time_at_cap_pct": 0.83
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 12.0,
+     "cranks": [
+      {
+       "asked_peak_nm": 20.6,
+       "given_peak_nm": 20.6,
+       "given_p99_nm": 12.1,
+       "time_at_cap_pct": 0.0
+      },
+      {
+       "asked_peak_nm": 17.9,
+       "given_peak_nm": 17.9,
+       "given_p99_nm": 12.2,
+       "time_at_cap_pct": 0.0
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    }
+   }
+  },
+  {
+   "run": "S3a",
+   "cap_nm": 52.5,
+   "strength": 1.0,
+   "shove": [
+    8.0,
+    -0.86
+   ],
+   "shove_applied": true,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 10.12,
+   "err_vx": 0.068,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 86.9,
+     "cranks": [
+      {
+       "asked_peak_nm": 51.9,
+       "given_peak_nm": 49.2,
+       "given_p99_nm": 41.2,
+       "time_at_cap_pct": 0.0
+      },
+      {
+       "asked_peak_nm": 76.6,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 42.2,
+       "time_at_cap_pct": 0.25
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "right": {
+     "pitch_moment_peak_nm": 93.6,
+     "cranks": [
+      {
+       "asked_peak_nm": 80.1,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 41.3,
+       "time_at_cap_pct": 0.12
+      },
+      {
+       "asked_peak_nm": 77.1,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 47.7,
+       "time_at_cap_pct": 0.74
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 11.8,
+     "cranks": [
+      {
+       "asked_peak_nm": 18.8,
+       "given_peak_nm": 18.8,
+       "given_p99_nm": 12.4,
+       "time_at_cap_pct": 0.0
+      },
+      {
+       "asked_peak_nm": 17.9,
+       "given_peak_nm": 17.9,
+       "given_p99_nm": 13.0,
+       "time_at_cap_pct": 0.0
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    }
+   }
+  },
+  {
+   "run": "S3a",
+   "cap_nm": 52.5,
+   "strength": 1.0,
+   "shove": [
+    8.34,
+    -0.86
+   ],
+   "shove_applied": true,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 10.3,
+   "err_vx": 0.075,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 86.9,
+     "cranks": [
+      {
+       "asked_peak_nm": 60.3,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 43.0,
+       "time_at_cap_pct": 0.1
+      },
+      {
+       "asked_peak_nm": 76.6,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 43.0,
+       "time_at_cap_pct": 0.29
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "right": {
+     "pitch_moment_peak_nm": 93.6,
+     "cranks": [
+      {
+       "asked_peak_nm": 56.1,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 41.7,
+       "time_at_cap_pct": 0.06
+      },
+      {
+       "asked_peak_nm": 128.1,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 48.2,
+       "time_at_cap_pct": 0.82
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 14.6,
+     "cranks": [
+      {
+       "asked_peak_nm": 15.2,
+       "given_peak_nm": 15.2,
+       "given_p99_nm": 11.7,
+       "time_at_cap_pct": 0.0
+      },
+      {
+       "asked_peak_nm": 17.9,
+       "given_peak_nm": 17.9,
+       "given_p99_nm": 13.2,
+       "time_at_cap_pct": 0.0
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    }
+   }
+  },
+  {
+   "run": "S3a",
+   "cap_nm": 52.5,
+   "strength": 1.0,
+   "shove": [
+    8.0,
+    0.43
+   ],
+   "shove_applied": true,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 9.97,
+   "err_vx": 0.064,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 86.9,
+     "cranks": [
+      {
+       "asked_peak_nm": 51.9,
+       "given_peak_nm": 49.2,
+       "given_p99_nm": 41.6,
+       "time_at_cap_pct": 0.0
+      },
+      {
+       "asked_peak_nm": 117.8,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 44.2,
+       "time_at_cap_pct": 0.58
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "right": {
+     "pitch_moment_peak_nm": 93.6,
+     "cranks": [
+      {
+       "asked_peak_nm": 64.5,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 41.6,
+       "time_at_cap_pct": 0.05
+      },
+      {
+       "asked_peak_nm": 77.1,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 48.1,
+       "time_at_cap_pct": 0.82
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 11.8,
+     "cranks": [
+      {
+       "asked_peak_nm": 15.1,
+       "given_peak_nm": 15.1,
+       "given_p99_nm": 11.1,
+       "time_at_cap_pct": 0.0
+      },
+      {
+       "asked_peak_nm": 17.9,
+       "given_peak_nm": 17.9,
+       "given_p99_nm": 12.1,
+       "time_at_cap_pct": 0.0
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    }
+   }
+  },
+  {
+   "run": "S3a",
+   "cap_nm": 52.5,
+   "strength": 1.0,
+   "shove": [
+    8.34,
+    0.43
+   ],
+   "shove_applied": true,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 9.99,
+   "err_vx": 0.064,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 86.9,
+     "cranks": [
+      {
+       "asked_peak_nm": 52.5,
+       "given_peak_nm": 49.3,
+       "given_p99_nm": 41.6,
+       "time_at_cap_pct": 0.0
+      },
+      {
+       "asked_peak_nm": 76.6,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 42.7,
+       "time_at_cap_pct": 0.26
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "right": {
+     "pitch_moment_peak_nm": 93.6,
+     "cranks": [
+      {
+       "asked_peak_nm": 55.7,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 41.4,
+       "time_at_cap_pct": 0.05
+      },
+      {
+       "asked_peak_nm": 77.1,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 47.0,
+       "time_at_cap_pct": 0.72
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 11.7,
+     "cranks": [
+      {
+       "asked_peak_nm": 15.2,
+       "given_peak_nm": 15.2,
+       "given_p99_nm": 11.3,
+       "time_at_cap_pct": 0.0
+      },
+      {
+       "asked_peak_nm": 17.9,
+       "given_peak_nm": 17.9,
+       "given_p99_nm": 12.0,
+       "time_at_cap_pct": 0.0
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    }
+   }
+  },
+  {
+   "run": "S3a",
+   "cap_nm": 52.5,
+   "strength": 1.0,
+   "shove": [
+    8.0,
+    0.65
+   ],
+   "shove_applied": true,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 9.98,
+   "err_vx": 0.065,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 90.3,
+     "cranks": [
+      {
+       "asked_peak_nm": 52.0,
+       "given_peak_nm": 49.2,
+       "given_p99_nm": 41.8,
+       "time_at_cap_pct": 0.0
+      },
+      {
+       "asked_peak_nm": 135.4,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 46.6,
+       "time_at_cap_pct": 0.68
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "right": {
+     "pitch_moment_peak_nm": 93.6,
+     "cranks": [
+      {
+       "asked_peak_nm": 55.9,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 42.0,
+       "time_at_cap_pct": 0.04
+      },
+      {
+       "asked_peak_nm": 77.1,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 45.7,
+       "time_at_cap_pct": 0.64
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 13.3,
+     "cranks": [
+      {
+       "asked_peak_nm": 15.1,
+       "given_peak_nm": 15.1,
+       "given_p99_nm": 11.6,
+       "time_at_cap_pct": 0.0
+      },
+      {
+       "asked_peak_nm": 17.9,
+       "given_peak_nm": 17.9,
+       "given_p99_nm": 12.4,
+       "time_at_cap_pct": 0.0
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    }
+   }
+  },
+  {
+   "run": "S3a",
+   "cap_nm": 52.5,
+   "strength": 1.0,
+   "shove": [
+    8.34,
+    0.65
+   ],
+   "shove_applied": true,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 10.01,
+   "err_vx": 0.065,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 86.9,
+     "cranks": [
+      {
+       "asked_peak_nm": 51.8,
+       "given_peak_nm": 49.2,
+       "given_p99_nm": 41.6,
+       "time_at_cap_pct": 0.0
+      },
+      {
+       "asked_peak_nm": 76.6,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 43.0,
+       "time_at_cap_pct": 0.28
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "right": {
+     "pitch_moment_peak_nm": 93.6,
+     "cranks": [
+      {
+       "asked_peak_nm": 55.6,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 41.5,
+       "time_at_cap_pct": 0.04
+      },
+      {
+       "asked_peak_nm": 77.1,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 46.5,
+       "time_at_cap_pct": 0.71
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 11.9,
+     "cranks": [
+      {
+       "asked_peak_nm": 15.1,
+       "given_peak_nm": 15.1,
+       "given_p99_nm": 11.4,
+       "time_at_cap_pct": 0.0
+      },
+      {
+       "asked_peak_nm": 17.9,
+       "given_peak_nm": 17.9,
+       "given_p99_nm": 12.9,
+       "time_at_cap_pct": 0.0
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    }
+   }
+  },
+  {
+   "run": "S3a",
+   "cap_nm": 52.5,
+   "strength": 1.0,
+   "shove": [
+    8.0,
+    0.86
+   ],
+   "shove_applied": true,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 10.13,
+   "err_vx": 0.071,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 106.5,
+     "cranks": [
+      {
+       "asked_peak_nm": 90.1,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 42.8,
+       "time_at_cap_pct": 0.12
+      },
+      {
+       "asked_peak_nm": 107.8,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 50.7,
+       "time_at_cap_pct": 1.28
+      }
+     ],
+     "both_at_cap_pct": 0.08
+    },
+    "right": {
+     "pitch_moment_peak_nm": 99.4,
+     "cranks": [
+      {
+       "asked_peak_nm": 74.7,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 42.5,
+       "time_at_cap_pct": 0.1
+      },
+      {
+       "asked_peak_nm": 77.1,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 48.2,
+       "time_at_cap_pct": 0.77
+      }
+     ],
+     "both_at_cap_pct": 0.01
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 26.3,
+     "cranks": [
+      {
+       "asked_peak_nm": 19.0,
+       "given_peak_nm": 19.0,
+       "given_p99_nm": 12.8,
+       "time_at_cap_pct": 0.0
+      },
+      {
+       "asked_peak_nm": 25.5,
+       "given_peak_nm": 25.5,
+       "given_p99_nm": 16.3,
+       "time_at_cap_pct": 0.0
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    }
+   }
+  },
+  {
+   "run": "S3a",
+   "cap_nm": 52.5,
+   "strength": 1.0,
+   "shove": [
+    8.34,
+    0.86
+   ],
+   "shove_applied": true,
+   "fell": false,
+   "seconds": 21.0,
+   "distance_m": 10.04,
+   "err_vx": 0.065,
+   "ankles": {
+    "left": {
+     "pitch_moment_peak_nm": 86.9,
+     "cranks": [
+      {
+       "asked_peak_nm": 52.5,
+       "given_peak_nm": 49.3,
+       "given_p99_nm": 41.7,
+       "time_at_cap_pct": 0.0
+      },
+      {
+       "asked_peak_nm": 94.4,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 43.9,
+       "time_at_cap_pct": 0.4
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "right": {
+     "pitch_moment_peak_nm": 93.6,
+     "cranks": [
+      {
+       "asked_peak_nm": 55.9,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 41.5,
+       "time_at_cap_pct": 0.05
+      },
+      {
+       "asked_peak_nm": 77.7,
+       "given_peak_nm": 52.5,
+       "given_p99_nm": 45.5,
+       "time_at_cap_pct": 0.59
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    },
+    "waist_pitch": {
+     "pitch_moment_peak_nm": 14.0,
+     "cranks": [
+      {
+       "asked_peak_nm": 15.2,
+       "given_peak_nm": 15.2,
+       "given_p99_nm": 11.5,
+       "time_at_cap_pct": 0.0
+      },
+      {
+       "asked_peak_nm": 21.2,
+       "given_peak_nm": 21.2,
+       "given_p99_nm": 13.2,
+       "time_at_cap_pct": 0.0
+      }
+     ],
+     "both_at_cap_pct": 0.0
+    }
+   }
+  }
+ ]
+}
