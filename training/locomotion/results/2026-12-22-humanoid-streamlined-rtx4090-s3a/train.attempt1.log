@@ -1,0 +1,84 @@
+[run_on_pod] start 2026-12-22T22:33:21Z, cap 1.5 h, repo https://github.com/rj2910/knossos.git, branch main, robot robots/humanoid_streamlined.toml
+name, driver_version, memory.total [MiB]
+NVIDIA GeForce RTX 4090, 595.112.13, 24564 MiB
+W: https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/InRelease: Key is stored in legacy trusted.gpg keyring (/etc/apt/trusted.gpg), see the DEPRECATION section in apt-key(8) for details.
+debconf: delaying package configuration, since apt-utils is not installed
+[run_on_pod] commit 622c9ad
+   Updating https://github.com/google/brax (e92ec419b7c03679733dd6d4f0a62ce9caa41125)
+Downloading matplotlib (9.4MiB)
+Downloading aiohttp (1.8MiB)
+Downloading pygments (1.2MiB)
+Downloading fonttools (6.4MiB)
+Downloading jaxlib (79.5MiB)
+Downloading numpy (15.0MiB)
+Downloading scipy (33.7MiB)
+Downloading cryptography (4.7MiB)
+Downloading pillow (6.8MiB)
+Downloading grpcio (7.0MiB)
+Downloading jax (3.5MiB)
+Downloading mujoco-studio-wasm (2.4MiB)
+Downloading tensorstore (20.9MiB)
+Downloading nvidia-cuda-nvrtc-cu12 (85.4MiB)
+Downloading kiwisolver (1.4MiB)
+Downloading nvidia-cuda-cccl-cu12 (3.0MiB)
+Downloading nvidia-cudnn-cu12 (688.9MiB)
+Downloading mujoco-studio (7.7MiB)
+Downloading nvidia-cufft-cu12 (191.6MiB)
+Downloading orbax-checkpoint (1.4MiB)
+Downloading mujoco-core (9.3MiB)
+Downloading nvidia-cuda-cupti-cu12 (10.3MiB)
+Downloading uvloop (4.3MiB)
+Downloading imageio-ffmpeg (64.8MiB)
+Downloading nvidia-nvjitlink-cu12 (37.9MiB)
+Downloading nvidia-cuda-runtime-cu12 (3.3MiB)
+Downloading nvidia-nvshmem-cu12 (652.8MiB)
+Downloading mujoco-mjx (7.1MiB)
+Downloading jax-cuda12-plugin (11.3MiB)
+Downloading nvidia-cuda-nvcc-cu12 (38.7MiB)
+Downloading nvidia-cusparse-cu12 (349.5MiB)
+Downloading nvidia-nccl-cu12 (321.0MiB)
+Downloading pyopengl (3.0MiB)
+Downloading jax-cuda12-pjrt (181.3MiB)
+Downloading nvidia-cusolver-cu12 (322.5MiB)
+Downloading nvidia-cublas-cu12 (554.3MiB)
+ Downloading kiwisolver
+ Downloading aiohttp
+ Downloading mujoco-studio-wasm
+ Downloading pygments
+ Downloading nvidia-cuda-runtime-cu12
+    Updated https://github.com/google/brax (e92ec419b7c03679733dd6d4f0a62ce9caa41125)
+   Building brax @ git+https://github.com/google/brax@e92ec419b7c03679733dd6d4f0a62ce9caa41125
+ Downloading jax
+ Downloading uvloop
+ Downloading cryptography
+      Built brax @ git+https://github.com/google/brax@e92ec419b7c03679733dd6d4f0a62ce9caa41125
+ Downloading fonttools
+ Downloading orbax-checkpoint
+ Downloading pillow
+ Downloading mujoco-mjx
+ Downloading grpcio
+ Downloading mujoco-studio
+ Downloading mujoco-core
+ Downloading nvidia-cuda-cupti-cu12
+ Downloading jax-cuda12-plugin
+ Downloading matplotlib
+ Downloading numpy
+ Downloading nvidia-cuda-cccl-cu12
+ Downloading tensorstore
+ Downloading nvidia-nvjitlink-cu12
+ Downloading nvidia-cuda-nvcc-cu12
+ Downloading imageio-ffmpeg
+ Downloading nvidia-cuda-nvrtc-cu12
+ Downloading scipy
+ Downloading jaxlib
+ Downloading jax-cuda12-pjrt
+ Downloading nvidia-cufft-cu12
+ Downloading pyopengl
+ Downloading nvidia-nccl-cu12
+ Downloading nvidia-cusolver-cu12
+ Downloading nvidia-cusparse-cu12
+ Downloading nvidia-cublas-cu12
+ Downloading nvidia-cudnn-cu12
+ Downloading nvidia-nvshmem-cu12
+Installed 113 packages in 28.31s
+[run_on_pod] finished with status 0 at 2026-12-22T22:37:53Z

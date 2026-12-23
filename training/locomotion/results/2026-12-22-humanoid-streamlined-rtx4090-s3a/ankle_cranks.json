@@ -1,0 +1,92 @@
+{
+  "fell": false,
+  "seconds": 21.0,
+  "ankles": {
+    "ankle_left": {
+      "virtual_peak_nm": {
+        "roll": 74.2,
+        "pitch": 106.3
+      },
+      "both_over_cap_pct": 0.0,
+      "both_peak_of_cap": 0.81,
+      "shin_load_of_stall_peak": 0.539,
+      "shin_load_of_stall_p99": 0.333,
+      "shin_fos_est": 1.67,
+      "motors": {
+        "ankle_a_left": {
+          "motor": "myactuator-x8-120",
+          "peak_nm": 120,
+          "cap_nm": 52.5,
+          "rated_nm": 43,
+          "torque_peak_nm": 53.0,
+          "torque_p99_nm": 41.9,
+          "torque_rms_nm": 14.3,
+          "time_over_cap_pct": 0.01,
+          "time_over_rated_pct": 0.7,
+          "speed_peak_rad_s": 12.55,
+          "rated_rad_s": 13.3,
+          "no_load_rad_s": 16.55,
+          "time_over_rated_speed_pct": 0.0
+        },
+        "ankle_b_left": {
+          "motor": "myactuator-x8-120",
+          "peak_nm": 120,
+          "cap_nm": 52.5,
+          "rated_nm": 43,
+          "torque_peak_nm": 73.4,
+          "torque_p99_nm": 42.9,
+          "torque_rms_nm": 14.0,
+          "time_over_cap_pct": 0.16,
+          "time_over_rated_pct": 0.99,
+          "speed_peak_rad_s": 7.09,
+          "rated_rad_s": 13.3,
+          "no_load_rad_s": 16.55,
+          "time_over_rated_speed_pct": 0.0
+        }
+      }
+    },
+    "ankle_right": {
+      "virtual_peak_nm": {
+        "roll": 66.8,
+        "pitch": 111.4
+      },
+      "both_over_cap_pct": 0.0,
+      "both_peak_of_cap": 0.87,
+      "shin_load_of_stall_peak": 0.563,
+      "shin_load_of_stall_p99": 0.32,
+      "shin_fos_est": 1.6,
+      "motors": {
+        "ankle_a_right": {
+          "motor": "myactuator-x8-120",
+          "peak_nm": 120,
+          "cap_nm": 52.5,
+          "rated_nm": 43,
+          "torque_peak_nm": 55.8,
+          "torque_p99_nm": 40.6,
+          "torque_rms_nm": 13.4,
+          "time_over_cap_pct": 0.04,
+          "time_over_rated_pct": 0.66,
+          "speed_peak_rad_s": 12.24,
+          "rated_rad_s": 13.3,
+          "no_load_rad_s": 16.55,
+          "time_over_rated_speed_pct": 0.0
+        },
+        "ankle_b_right": {
+          "motor": "myactuator-x8-120",
+          "peak_nm": 120,
+          "cap_nm": 52.5,
+          "rated_nm": 43,
+          "torque_peak_nm": 75.3,
+          "torque_p99_nm": 47.9,
+          "torque_rms_nm": 14.4,
+          "time_over_cap_pct": 0.73,
+          "time_over_rated_pct": 1.36,
+          "speed_peak_rad_s": 7.46,
+          "rated_rad_s": 13.3,
+          "no_load_rad_s": 16.55,
+          "time_over_rated_speed_pct": 0.0
+        }
+      }
+    }
+  }
+}

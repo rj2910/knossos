@@ -1,0 +1,50 @@
+[run_on_pod] start 2026-12-22T22:56:36Z, cap 1.5 h, repo https://github.com/rj2910/knossos.git, branch main, robot robots/humanoid_streamlined.toml
+name, driver_version, memory.total [MiB]
+NVIDIA GeForce RTX 4090, 595.112.13, 24564 MiB
+W: https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/InRelease: Key is stored in legacy trusted.gpg keyring (/etc/apt/trusted.gpg), see the DEPRECATION section in apt-key(8) for details.
+[run_on_pod] commit 622c9ad
+Failed to import warp: No module named 'warp'
+Failed to import mujoco_warp: No module named 'warp'
+run folder /workspace/runs/S3a-walk_k1-cap52.5
+devices ['cuda:0']
+robot humanoid_streamlined: 12 policy joints, 46.3 kg
+W1222 23:00:09.516094    1871 cuda_timer.cc:88] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+W1222 23:00:09.621606    1835 cuda_timer.cc:88] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+W1222 23:00:10.460872    1851 cuda_timer.cc:88] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+[    119s] step           0  reward    -2.66  len     76  vel_err 0.990 m/s  sps nan
+[    404s] step  20,152,320  reward    13.19  len    281  vel_err 0.328 m/s  sps 89,507
+[    620s] step  40,304,640  reward     3.71  len    145  vel_err 0.455 m/s  sps 96,890
+[    805s] step  60,456,960  reward    41.39  len    794  vel_err 0.460 m/s  sps 114,874
+[    989s] step  80,609,280  reward    68.03  len    956  vel_err 0.238 m/s  sps 114,833
+[   1173s] step 100,761,600  reward    71.42  len    959  vel_err 0.210 m/s  sps 114,847
+[   1357s] step 120,913,920  reward    75.01  len    981  vel_err 0.190 m/s  sps 114,852
+[   1542s] step 141,066,240  reward    76.31  len    985  vel_err 0.183 m/s  sps 114,836
+[   1726s] step 161,218,560  reward    76.20  len    980  vel_err 0.185 m/s  sps 114,825
+[   1911s] step 181,370,880  reward    76.70  len    977  vel_err 0.175 m/s  sps 114,824
+[   2096s] step 201,523,200  reward    77.36  len    989  vel_err 0.184 m/s  sps 114,829
+[   2280s] step 221,675,520  reward    77.59  len    977  vel_err 0.175 m/s  sps 114,825
+[   2466s] step 241,827,840  reward    76.18  len    964  vel_err 0.178 m/s  sps 114,829
+[   2650s] step 261,980,160  reward    77.81  len    983  vel_err 0.176 m/s  sps 114,831
+[   2835s] step 282,132,480  reward    78.58  len    990  vel_err 0.174 m/s  sps 114,811
+[   3020s] step 302,284,800  reward    78.29  len    985  vel_err 0.176 m/s  sps 114,839
+[   3205s] step 322,437,120  reward    78.29  len    981  vel_err 0.172 m/s  sps 114,839
+[   3390s] step 342,589,440  reward    78.31  len    982  vel_err 0.174 m/s  sps 114,831
+[   3575s] step 362,741,760  reward    78.48  len    982  vel_err 0.174 m/s  sps 114,814
+[   3760s] step 382,894,080  reward    77.77  len    974  vel_err 0.172 m/s  sps 114,807
+[   3945s] step 403,046,400  reward    78.38  len    980  vel_err 0.173 m/s  sps 114,823
+training done in 3946 s
+/usr/lib/python3.12/subprocess.py:1885: RuntimeWarning: os.fork() was called. os.fork() is incompatible with multithreaded code, and JAX is multithreaded, so this will likely lead to a deadlock.
+  self.pid = _fork_exec(
+{
+  "fell": false,
+  "seconds": 20.98,
+  "script_seconds": 21.0,
+  "mean_abs_err_vx": 0.06975985318422318,
+  "mean_abs_err_vy": 0.03223881497979164,
+  "mean_abs_err_wz": 0.13289950788021088,
+  "mean_speed_when_moving": 0.5836373567581177,
+  "video": "rollout.mp4"
+}
+demand capture skipped: obs_history > 1 (deploy_parity.py and deploy/run_mujoco.py follow the contract)
+outputs in /workspace/runs/S3a-walk_k1-cap52.5
+[run_on_pod] finished with status 0 at 2026-12-23T00:09:44Z
