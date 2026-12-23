@@ -1,0 +1,86 @@
+{
+ "0.5": {
+  "steady_vx_m_s": 0.555,
+  "final_mode": "walk",
+  "latched": [],
+  "min_base_z": 0.663,
+  "commands_clipped": 0,
+  "crank_peak_nm": 50.5,
+  "guard_pushoff_cuts": {
+   "ankle_left": 3,
+   "ankle_right": 7
+  }
+ },
+ "1.0": {
+  "steady_vx_m_s": 1.04,
+  "final_mode": "walk",
+  "latched": [],
+  "min_base_z": 0.663,
+  "commands_clipped": 0,
+  "crank_peak_nm": 52.4,
+  "guard_pushoff_cuts": {
+   "ankle_left": 39,
+   "ankle_right": 218
+  }
+ },
+ "1.2": {
+  "steady_vx_m_s": 1.222,
+  "final_mode": "walk",
+  "latched": [],
+  "min_base_z": 0.655,
+  "commands_clipped": 0,
+  "crank_peak_nm": 51.9,
+  "guard_pushoff_cuts": {
+   "ankle_left": 129,
+   "ankle_right": 210
+  }
+ },
+ "1.5": {
+  "steady_vx_m_s": 1.417,
+  "final_mode": "walk",
+  "latched": [],
+  "min_base_z": 0.646,
+  "commands_clipped": 0,
+  "crank_peak_nm": 51.8,
+  "guard_pushoff_cuts": {
+   "ankle_left": 163,
+   "ankle_right": 151
+  }
+ },
+ "1.8": {
+  "steady_vx_m_s": 1.417,
+  "final_mode": "walk",
+  "latched": [],
+  "min_base_z": 0.646,
+  "commands_clipped": 549,
+  "crank_peak_nm": 51.8,
+  "guard_pushoff_cuts": {
+   "ankle_left": 163,
+   "ankle_right": 151
+  }
+ },
+ "-0.5": {
+  "steady_vx_m_s": -0.387,
+  "final_mode": "walk",
+  "latched": [],
+  "min_base_z": 0.663,
+  "commands_clipped": 0,
+  "crank_peak_nm": 50.5,
+  "guard_pushoff_cuts": {
+   "ankle_left": 6,
+   "ankle_right": 0
+  }
+ },
+ "-0.8": {
+  "steady_vx_m_s": -0.61,
+  "final_mode": "walk",
+  "latched": [],
+  "min_base_z": 0.663,
+  "commands_clipped": 0,
+  "crank_peak_nm": 50.7,
+  "guard_pushoff_cuts": {
+   "ankle_left": 22,
+   "ankle_right": 3
+  }
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "steps": 150,
+ "inferences": 150,
+ "rejected": 0,
+ "latched": [],
+ "commands": [
+  [
+   0.0,
+   0.0,
+   0.5
+  ],
+  [
+   0.3,
+   0.2,
+   0.0
+  ],
+  [
+   0.5,
+   0.0,
+   0.0
+  ]
+ ],
+ "max_observation_diff": 1.0728836059570312e-06,
+ "observation_diff_first_5_steps": 4.917383193969727e-07,
+ "max_action_diff": 1.0728836059570312e-06,
+ "max_target_diff_rad": 2.682209014892578e-07,
+ "pass": true
+}
