@@ -65,14 +65,15 @@ cd training/locomotion
 uv run stand_test.py --robot robots/humanoid_streamlined.toml          # PD alone holds it up?
 uv run train.py --preset smoke --robot robots/humanoid_streamlined.toml --no-video --name smoke
 uv run sim2sim.py runs/smoke --robot robots/humanoid_streamlined.toml --only training full
-cd ../.. && uv run tools/check_zmp_walk.py                           # planned-step walker, six weights, ~20 s
+cd ../.. && uv run tools/check_zmp_walk.py                           # planned-step walker, 21 weights
 ```
 
 CI (`.github/workflows/checks.yml`) runs the same on a CPU runner: fetch the inputs, two 2,560-step smoke trainings
 of the streamlined humanoid with randomisation (S1's walk, and S2's `walk_k1` with `--real-motors`), then `sim2sim.py` on that tiny policy in the training model and the
-full `scene.xml`; and the planned-step walker at 0.5 m/s over six weights (46.0-47.2 kg): the walk must stay up at
-every weight and at least 60 % of the 24 side pushes of 100 N (left and right, at 5.6 s and 8.15 s). The tiny policy barely moves; the check is that the whole loop runs and writes its files, not
-that it walks. Locally (Apple M-series CPU) the smoke training takes about 2 min, sim2sim 26 s, the walker 17 s.
+full `scene.xml`; and the planned-step walker at 0.5 m/s over 21 weights (45.2-47.4 kg, every 0.11 kg, so that it covers the 45.38 kg estimate and the 47.4 kg
+parts-list sum): the walk must stay up at
+every weight and at least 60 % of the 84 side pushes of 100 N (left and right, at 5.6 s and 8.15 s). The tiny policy barely moves; the check is that the whole loop runs and writes its files, not
+that it walks. Locally (Apple M-series CPU) the smoke training takes about 2 min, sim2sim 26 s, the walker about 85 s (`JOBS=6`).
 
 ## Exporting a policy for the robot
 

@@ -5,11 +5,13 @@
 """CI check for the planned-step walker (sim/walk_zmp.py) over the robot's weight range, on the full scene.xml.
 
 Passes when, at 0.50 m/s:
-  - the plain walk stays up at every weight (46.0, 46.24, 46.48, 46.72, 46.96, 47.2 kg), and
-  - at least 60 % of the 100 N side pushes stay up: left and right, at 5.6 s and 8.15 s, at every weight (24 pushes).
+  - the plain walk stays up at every weight (21 weights, 45.2 to 47.4 kg every 0.11 kg), and
+  - at least 60 % of the 100 N side pushes stay up: left and right, at 5.6 s and 8.15 s, at every weight (84 pushes).
 
+The range covers the robot's weight estimate (45.38 kg) and the sum of its parts list (47.4 kg).
 At about 70 % push robustness, one push at one weight passes or fails by luck; a share over the range does not.
-walk_zmp.py reads the robot mass (MASS) at import, so each weight runs in a process of its own, in parallel.
+walk_zmp.py reads the robot mass (MASS) at import, so each weight runs in a process of its own, in parallel
+(JOBS processes at a time, default one per CPU).
 sim/walk_zmp.py is not modified (it reads the scene from argv at import).
 
     uv run tools/check_zmp_walk.py                 # after python3 tools/fetch_inputs.py
@@ -25,7 +27,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SCENE = ROOT / "sim/humanoid_streamlined/scene.xml"
 GAINS = ROOT / "sim/walk_zmp_streamlined.json"
-WEIGHTS = [46.0, 46.24, 46.48, 46.72, 46.96, 47.2]
+WEIGHTS = [round(45.2 + 0.11 * i, 2) for i in range(21)]   # 45.2 ... 47.4 kg: estimate 45.38, parts list 47.4
 STEP, TS = .25, .5            # 0.50 m/s, walk_zmp.py test's "0.50" case
 PUSH_N, PUSH_AT = 100, (5.6, 8.15)
 MIN_PUSH_SHARE = 0.60
@@ -61,7 +63,8 @@ def run_weight(kg: float) -> tuple[float, dict]:
 
 def main() -> int:
     weights = [float(a) for a in sys.argv[1:]] or WEIGHTS
-    with ThreadPoolExecutor(min(len(weights), os.cpu_count() or 1)) as ex:
+    jobs = int(os.environ.get("JOBS", 0)) or os.cpu_count() or 1
+    with ThreadPoolExecutor(min(len(weights), jobs)) as ex:
         results = list(ex.map(run_weight, weights))
     print(f"planned-step walker at 0.50 m/s, {PUSH_N} N side pushes at {' and '.join(f'{t} s' for t in PUSH_AT)}")
     walks_ok, pushes_ok, pushes = 0, 0, 0
