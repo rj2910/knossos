@@ -8,9 +8,9 @@
   ],
   "icarus": {
     "repo": "https://github.com/rj2910/icarus.git",
-    "tag": "v0.3.0",
-    "commit": "df1237a07e9d918ddbf9c64f365b4d54c55d4f06",
-    "note": "robot model and spec, imported into icarus from Daedalus 571175e (Daedalus #42: covers, straps, screws). Laid out at the Daedalus paths the training code reads, with icarus's one MJCF rewrite undone (meshdir \"../meshes\" -> \"meshes\") because the meshes sit beside the XML here.",
+    "tag": "v0.4.0",
+    "commit": "49c8baf8963534e97a31f34cae3e4a14864b160e",
+    "note": "robot model and spec, imported into icarus from Daedalus 1ba3c66 (build round 2). Laid out at the Daedalus paths the training code reads, with icarus's one MJCF rewrite undone (meshdir \"../meshes\" -> \"meshes\") because the meshes sit beside the XML here.",
     "files": {
       "icarus_description/mujoco/humanoid_streamlined.xml": "sim/humanoid_streamlined/humanoid_streamlined.xml",
       "icarus_description/mujoco/scene.xml": "sim/humanoid_streamlined/scene.xml",
