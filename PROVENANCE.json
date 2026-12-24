@@ -8,7 +8,7 @@
     "date": "2026-12-22",
     "subject": "Walker: re-tuned mid and fast gains for the rebuilt model (hybrid) (#37)"
   },
-  "synced_on": "2026-12-22",
+  "synced_on": "2026-12-23",
   "paths": [
     "training/locomotion/",
     "sim/walk_zmp.py",
@@ -95,6 +95,9 @@
       "training/locomotion/results/2026-12-22-humanoid-streamlined-rtx4090-s3a/icarus-v0.3.0/capped_course.json",
       "training/locomotion/results/2026-12-22-humanoid-streamlined-rtx4090-s3a/icarus-v0.3.0/run_mujoco_course.json",
       "training/locomotion/results/2026-12-22-humanoid-streamlined-rtx4090-s3a/icarus-v0.3.0/sim2sim.json",
+      "training/locomotion/results/2026-12-22-humanoid-streamlined-rtx4090-s3a/icarus-v0.4.0/capped_course.json",
+      "training/locomotion/results/2026-12-22-humanoid-streamlined-rtx4090-s3a/icarus-v0.4.0/run_mujoco_course.json",
+      "training/locomotion/results/2026-12-22-humanoid-streamlined-rtx4090-s3a/icarus-v0.4.0/sim2sim.json",
       "training/locomotion/results/2026-12-22-humanoid-streamlined-rtx4090-s3a/knee_speed.json",
       "training/locomotion/results/2026-12-22-humanoid-streamlined-rtx4090-s3a/knee_speed.py",
       "training/locomotion/results/2026-12-22-humanoid-streamlined-rtx4090-s3a/metrics.jsonl",

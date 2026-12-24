@@ -1,0 +1,101 @@
+{
+  "training": {
+    "fell": false,
+    "seconds": 21.0,
+    "err_vx": 0.062,
+    "err_vy": 0.029,
+    "err_wz": 0.124,
+    "speed_moving": 0.58,
+    "distance_m": 10.0,
+    "peak_torque_of_limit": 0.71,
+    "new_self_contacts": []
+  },
+  "full": {
+    "fell": false,
+    "seconds": 21.0,
+    "err_vx": 0.064,
+    "err_vy": 0.029,
+    "err_wz": 0.12,
+    "speed_moving": 0.579,
+    "distance_m": 9.99,
+    "peak_torque_of_limit": 0.73,
+    "new_self_contacts": []
+  },
+  "full-default-contacts": {
+    "fell": false,
+    "seconds": 21.0,
+    "err_vx": 0.062,
+    "err_vy": 0.029,
+    "err_wz": 0.122,
+    "speed_moving": 0.576,
+    "distance_m": 9.93,
+    "peak_torque_of_limit": 0.61,
+    "new_self_contacts": []
+  },
+  "full-weak-motors-85pct": {
+    "fell": false,
+    "seconds": 21.0,
+    "err_vx": 0.059,
+    "err_vy": 0.026,
+    "err_wz": 0.125,
+    "speed_moving": 0.557,
+    "distance_m": 9.63,
+    "peak_torque_of_limit": 0.76,
+    "new_self_contacts": []
+  },
+  "full-low-friction-0.5": {
+    "fell": false,
+    "seconds": 21.0,
+    "err_vx": 0.064,
+    "err_vy": 0.029,
+    "err_wz": 0.12,
+    "speed_moving": 0.579,
+    "distance_m": 9.99,
+    "peak_torque_of_limit": 0.73,
+    "new_self_contacts": []
+  },
+  "full-shove-0.5mps-at-8s": {
+    "fell": false,
+    "seconds": 21.0,
+    "err_vx": 0.064,
+    "err_vy": 0.04,
+    "err_wz": 0.136,
+    "speed_moving": 0.577,
+    "distance_m": 9.96,
+    "peak_torque_of_limit": 0.73,
+    "new_self_contacts": []
+  },
+  "full-no-self-collision": {
+    "fell": false,
+    "seconds": 21.0,
+    "err_vx": 0.064,
+    "err_vy": 0.029,
+    "err_wz": 0.12,
+    "speed_moving": 0.579,
+    "distance_m": 9.99,
+    "peak_torque_of_limit": 0.73,
+    "new_self_contacts": []
+  },
+  "full-feet-only-contacts": {
+    "fell": false,
+    "seconds": 21.0,
+    "err_vx": 0.064,
+    "err_vy": 0.029,
+    "err_wz": 0.12,
+    "speed_moving": 0.579,
+    "distance_m": 9.99,
+    "peak_torque_of_limit": 0.73,
+    "new_self_contacts": []
+  },
+  "full-delay-20ms": {
+    "fell": false,
+    "seconds": 21.0,
+    "err_vx": 0.069,
+    "err_vy": 0.034,
+    "err_wz": 0.138,
+    "speed_moving": 0.581,
+    "distance_m": 10.03,
+    "peak_torque_of_limit": 0.61,
+    "new_self_contacts": []
+  }
+}

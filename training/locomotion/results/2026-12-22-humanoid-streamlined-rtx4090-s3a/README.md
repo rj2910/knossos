@@ -281,6 +281,22 @@ model (files in `icarus-v0.3.0/`):
 The other checks are not rerun. The push test already covered 46.0-47.2 kg; the export and contract don't depend on
 the MJCF masses. CI's planned walker runs its six weights on the new model.
 
+## On icarus v0.4.0 (23 Dec)
+
+knossos moved its model pin to icarus v0.4.0 (49c8baf, from Daedalus 1ba3c66, build round 2). The drawn model goes
+from 41.29 to 41.65 kg: pelvis +144.2 g, torso frame (`waist_frame`) +198.3 g, waist bracket +15.0 g, CoM 2.6 mm
+higher (636.6 -> 639.2 mm). Joints, limits and actuators are unchanged; sim kd follows the inertia (at most +1 %).
+Training still scales the robot to 46.3 kg. S3a re-checked on the new model (files in `icarus-v0.4.0/`):
+
+| Check | v0.3.0 | **v0.4.0** |
+|---|---|---|
+| sim2sim, 9 variants | 9/9, full model 10.07 m, peak 0.73 | **9/9**, full model 9.99 m, peak 0.73; weak motors 9.63 m (was 9.69) |
+| Capped course (cap 52.5): most time a crank is at the cap; both at once | 0.91 %; 0 %, 10.05 m | **0.89 %; 0 %**, 9.96 m |
+| theseus-sim, 21 s course | no faults, 10.08 m, crank peak 50.7 N m, push-off cuts 32 / 113 | **no faults**, 9.99 m, crank peak 51.3 N m, never over the cap, push-off cuts 29 / 111 |
+
+Distances drop by under 1 % and the crank peak rises 0.6 N m, still under the 52.5 cap. The other checks are not
+rerun, for the same reasons as on v0.3.0.
+
 ## Not checked in this run
 
 - Pushes while turning or walking sideways, on low friction, or past 400 N.
